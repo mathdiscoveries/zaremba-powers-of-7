@@ -1,0 +1,261 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Zaremba's Conjecture at Bound 5 for Powers of 7 through Odd Part 41 and Exponent 43"
+  description: >-
+    Establishes Zaremba's conjecture at bound 5 for every power 7^n whose odd part is at most 41
+    (21 explicit S1 witnesses combined with infinite F_1 doubling) and for n = 43 (47 distinct
+    explicit non-S1 witnesses), leaving n = 45 as the least unsettled exponent. At smaller bounds,
+    settles bound 4 for odd parts up to 15, bound 3 for odd parts up to 13, and gives the complete
+    exact bound-2 census on 7^1 through 7^8 (confirming non-existence at 7^7 and four witnesses at
+    7^8). Proves the classical and twisted folding lemmas, the unimodular odd-fold obstruction at
+    bound 5, Dubno S1 and Komatsu S2 doubling, and bound-6 closure for all 7^n. Pure-kernel
+    Lean 4.35 + Mathlib formalization covering all 4 of 4 proved main results (146 audited
+    declarations, 39 compared theorems, zero sorry, zero native_decide, standard axioms only).
+    Unrefereed AI-assisted work directed by Tyler B. Hughes. Companion paper and verification
+    archive: https://mathdiscoveries.org/results/zaremba-powers-of-7.
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A55", "11J70", "11Y99"]
+
+sources:
+  - title: "Zaremba's Conjecture at Bound 5 for Powers of 7 through Odd Part 41 and Exponent 43"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/zaremba-powers-of-7"
+    type: paper
+    location: "https://mathdiscoveries.org/results/zaremba-powers-of-7"
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Companion Draft 2 preprint. All 4 of 4 proved main results (Theorem 1, Proposition 2,
+      Lemma 3, and Proposition 4; Conjecture 5 is explicitly open) are formalized unconditionally
+      in pure-kernel Lean 4 (146 audited declarations in ZarembaPowersOf7.VerifyDraft2, 39 compared
+      theorems). Generated and checked by AI research agents built and directed by Tyler B. Hughes.
+      No human mathematician has yet refereed the proof.
+  - title: "Zaremba's conjecture for geometric sequences: an algorithm"
+    authors:
+      - "E. Dubno"
+    id: "https://arxiv.org/abs/2310.11279"
+    type: paper
+    location: "The American Mathematical Monthly 131 (2024), 530-535 (arXiv:2310.11279)"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: "Formalizes the S1 boundary condition and z-fold preservation used in Proposition 4(1)."
+  - title: "Radical bound for Zaremba's conjecture"
+    authors:
+      - "N. Shulga"
+    id: "https://arxiv.org/abs/2310.09801"
+    type: paper
+    location: "Bulletin of the London Mathematical Society 56 (2024), 2615-2624 (arXiv:2310.09801)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Proves bound 6 for all powers of 7; reproduced directly via S1 closure in Proposition 4(3)."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    All 39 compared theorems in comparator.json and all 146 public declarations in
+    ZarembaPowersOf7.VerifyDraft2 compile cleanly under leanprover/lean4:v4.35.0 with Mathlib,
+    zero sorry, zero native_decide, and only standard axioms [propext, Classical.choice,
+    Quot.sound]. sorry_count does not count the sorry bodies of the statements in Challenge.lean,
+    which Solution.lean proves. Exponents n = 45 and n = 86 and bound 5 for all 7^n remain open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI research agents built and directed by Tyler B. Hughes"
+      tool_setup: "AI research agents produced the proofs and Lean 4.35 formalization, and independent cross-family agents audited statement fidelity and the companion manuscript."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "Statement-first pure-kernel formalization."
+  spend_usd: "not tracked"
+  notes: "AI research agents built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None on the 4 proved main results; blind cross-family statement-fidelity audits graded all 4 main results exact (with stronger exact bound-2 numerator sets and general k >= 3 doubling bounds). Exponents n = 45 and n = 86 and bound 5 for all 7^n remain open (Conjecture 5)."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI review agents directed by Tyler B. Hughes"
+  notes: >-
+    All 4 proved main results passed independent cross-family statement-fidelity audits and
+    axiom verification in ZarembaPowersOf7/VerifyDraft2.lean (146/146 declarations). No human
+    mathematician has yet refereed the proof.
+
+alignment:
+  namespace: "ZarembaPowersOf7"
+  statements:
+    - source: "thm1_bound5_powers_of_7"
+      lean: "ZarembaPowersOf7.thm1_bound5_powers_of_7"
+      module: "Solution"
+      status: proved
+    - source: "thm1_bound5_odd_part_le_41"
+      lean: "ZarembaPowersOf7.thm1_bound5_odd_part_le_41"
+      module: "Solution"
+      status: proved
+    - source: "thm1_bound5_n43"
+      lean: "ZarembaPowersOf7.thm1_bound5_n43"
+      module: "Solution"
+      status: proved
+    - source: "thm1_bound5_all_le_44"
+      lean: "ZarembaPowersOf7.thm1_bound5_all_le_44"
+      module: "Solution"
+      status: proved
+    - source: "prop2_bound4_powers_of_7"
+      lean: "ZarembaPowersOf7.prop2_bound4_powers_of_7"
+      module: "Solution"
+      status: proved
+    - source: "prop2_bound4_all_le_16"
+      lean: "ZarembaPowersOf7.prop2_bound4_all_le_16"
+      module: "Solution"
+      status: proved
+    - source: "prop2_bound3_powers_of_7"
+      lean: "ZarembaPowersOf7.prop2_bound3_powers_of_7"
+      module: "Solution"
+      status: proved
+    - source: "prop2_bound3_all_le_14"
+      lean: "ZarembaPowersOf7.prop2_bound3_all_le_14"
+      module: "Solution"
+      status: proved
+    - source: "prop2_bound2_fails_at_7_pow_7"
+      lean: "ZarembaPowersOf7.prop2_bound2_fails_at_7_pow_7"
+      module: "Solution"
+      status: proved
+    - source: "prop2_bound2_ge3_at_7_pow_7"
+      lean: "ZarembaPowersOf7.prop2_bound2_ge3_at_7_pow_7"
+      module: "Solution"
+      status: proved
+    - source: "prop2_bound2_holds_1_to_6_and_8"
+      lean: "ZarembaPowersOf7.prop2_bound2_holds_1_to_6_and_8"
+      module: "Solution"
+      status: proved
+    - source: "prop2_bound2_exact_census"
+      lean: "ZarembaPowersOf7.prop2_bound2_exact_census"
+      module: "Solution"
+      status: proved
+    - source: "prop2_bound2_exact_counts"
+      lean: "ZarembaPowersOf7.prop2_bound2_exact_counts"
+      module: "Solution"
+      status: proved
+    - source: "lemma3_classical_fold"
+      lean: "ZarembaPowersOf7.lemma3_classical_fold"
+      module: "Solution"
+      status: proved
+    - source: "lemma3_classical_fold_max"
+      lean: "ZarembaPowersOf7.lemma3_classical_fold_max"
+      module: "Solution"
+      status: proved
+    - source: "lemma3_twisted_fold_iff"
+      lean: "ZarembaPowersOf7.lemma3_twisted_fold_iff"
+      module: "Solution"
+      status: proved
+    - source: "lemma3_twisted_fold_tail"
+      lean: "ZarembaPowersOf7.lemma3_twisted_fold_tail"
+      module: "Solution"
+      status: proved
+    - source: "lemma3_obstruction_t1"
+      lean: "ZarembaPowersOf7.lemma3_obstruction_t1"
+      module: "Solution"
+      status: proved
+    - source: "lemma3_obstruction_bound5_t"
+      lean: "ZarembaPowersOf7.lemma3_obstruction_bound5_t"
+      module: "Solution"
+      status: proved
+    - source: "lemma3_no_classical_fold_odd_power_7"
+      lean: "ZarembaPowersOf7.lemma3_no_classical_fold_odd_power_7"
+      module: "Solution"
+      status: proved
+    - source: "lemma3_twisted_fold_t1_headD"
+      lean: "ZarembaPowersOf7.lemma3_twisted_fold_t1_headD"
+      module: "Solution"
+      status: proved
+    - source: "lemma3_twisted_fold_bound5_t_gt"
+      lean: "ZarembaPowersOf7.lemma3_twisted_fold_bound5_t_gt"
+      module: "Solution"
+      status: proved
+    - source: "prop4_s1_preservation"
+      lean: "ZarembaPowersOf7.prop4_s1_preservation"
+      module: "Solution"
+      status: proved
+    - source: "prop4_s1_doubling_base"
+      lean: "ZarembaPowersOf7.prop4_s1_doubling_base"
+      module: "Solution"
+      status: proved
+    - source: "prop4_s1_doubling"
+      lean: "ZarembaPowersOf7.prop4_s1_doubling"
+      module: "Solution"
+      status: proved
+    - source: "prop4_s2_preservation"
+      lean: "ZarembaPowersOf7.prop4_s2_preservation"
+      module: "Solution"
+      status: proved
+    - source: "prop4_s2_doubling_base"
+      lean: "ZarembaPowersOf7.prop4_s2_doubling_base"
+      module: "Solution"
+      status: proved
+    - source: "prop4_s2_doubling"
+      lean: "ZarembaPowersOf7.prop4_s2_doubling"
+      module: "Solution"
+      status: proved
+    - source: "prop4_bound6_s1_all_powers_of_7"
+      lean: "ZarembaPowersOf7.prop4_bound6_s1_all_powers_of_7"
+      module: "Solution"
+      status: proved
+    - source: "prop4_bound6_closure_all_powers_of_7"
+      lean: "ZarembaPowersOf7.prop4_bound6_closure_all_powers_of_7"
+      module: "Solution"
+      status: proved
+    - source: "otherExpansion_valid"
+      lean: "ZarembaPowersOf7.otherExpansion_valid"
+      module: "Solution"
+      status: proved
+    - source: "posWord_eq_canonical_or_other"
+      lean: "ZarembaPowersOf7.posWord_eq_canonical_or_other"
+      module: "Solution"
+      status: proved
+    - source: "example_fold1_3_2"
+      lean: "ZarembaPowersOf7.example_fold1_3_2"
+      module: "Solution"
+      status: proved
+    - source: "example_fold1_iter"
+      lean: "ZarembaPowersOf7.example_fold1_iter"
+      module: "Solution"
+      status: proved
+    - source: "example_fold7_3_2"
+      lean: "ZarembaPowersOf7.example_fold7_3_2"
+      module: "Solution"
+      status: proved
+    - source: "example_five_six"
+      lean: "ZarembaPowersOf7.example_five_six"
+      module: "Solution"
+      status: proved
+    - source: "example_totient_7_7"
+      lean: "ZarembaPowersOf7.example_totient_7_7"
+      module: "Solution"
+      status: proved
+    - source: "example_totient_7_8"
+      lean: "ZarembaPowersOf7.example_totient_7_8"
+      module: "Solution"
+      status: proved
+    - source: "paper_zaremba_main_summary"
+      lean: "ZarembaPowersOf7.paper_zaremba_main_summary"
+      module: "Solution"
+      status: proved
+
+acknowledgements: "Built on Lean 4 and Mathlib."
