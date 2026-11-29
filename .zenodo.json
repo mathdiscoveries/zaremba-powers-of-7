@@ -5,8 +5,8 @@
       "orcid": "https://orcid.org/0000-0001-6221-9014"
     }
   ],
-  "title": "Zaremba's Conjecture at Bound 5 for Powers of 7 through Odd Part 41 and Exponent 43 (Lean 4 Formalization)",
-  "description": "Complete pure-kernel Lean 4.35 + Mathlib formalization covering all 4 of 4 proved main results (Theorem 1, Proposition 2, Lemma 3, Proposition 4; 146 axiom-audited public declarations in ZarembaPowersOf7.VerifyDraft2, 39 compared theorems in Challenge.lean / Solution.lean, zero sorry, zero native_decide, standard axioms propext, Classical.choice, and Quot.sound only). Exponents n = 45 and n = 86 and bound 5 for all 7^n remain unsettled. AI research agents built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof.",
+  "title": "Zaremba's Conjecture at Bound 5 for Powers of 7 through Odd Part 41 and Exponents 43 and 86 (Lean 4 Formalization)",
+  "description": "Complete pure-kernel Lean 4.35 + Mathlib formalization covering all 4 of 4 proved main results (Theorem 1 including n = 86, Proposition 2, Lemma 3, Proposition 4; 150 axiom-audited public declarations in ZarembaPowersOf7.VerifyDraft2, 43 compared theorems in Challenge.lean / Solution.lean, zero sorry, zero native_decide, standard axioms propext, Classical.choice, and Quot.sound only). Exponent n = 45, exponent n = 172, and bound 5 for all 7^n remain unsettled (n = 86 is settled by one F_1 fold). AI research agents built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",

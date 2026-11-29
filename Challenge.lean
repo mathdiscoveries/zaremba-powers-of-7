@@ -128,7 +128,7 @@ def HasS1Witness (q k : ℕ) : Prop :=
 def HasS2Witness (q k : ℕ) : Prop :=
   ∃ w : List ℕ, IsS2 w k ∧ (wordMatN w).a = q
 
-/-! ## Compared Theorems (39 total) -/
+/-! ## Compared Theorems (43 total) -/
 
 theorem thm1_bound5_powers_of_7 (n : ℕ) (hn : 1 ≤ n) (h : oddPart n ≤ 41 ∨ n = 43) :
     HasZarembaWitness (7 ^ n) 5 := by sorry

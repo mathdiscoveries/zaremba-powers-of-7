@@ -5,7 +5,7 @@ project:
   name: "Zaremba's Conjecture at Bound 5 for Powers of 7 through Odd Part 41 and Exponents 43 and 86"
   description: >-
     Establishes Zaremba's conjecture at bound 5 for every power 7^n whose odd part is at most 41
-    (21 explicit S1 witnesses combined with infinite F_1 doubling) for n = 43 (47 distinct
+    (21 explicit S1 witnesses combined with infinite F_1 doubling), for n = 43 (47 distinct
     explicit non-S1 witnesses), and for n = 86 (40 of those 47 fold once via F_1), leaving n = 45
     as the least unsettled exponent. At smaller bounds,
     settles bound 4 for odd parts up to 15, bound 3 for odd parts up to 13, and gives the complete
