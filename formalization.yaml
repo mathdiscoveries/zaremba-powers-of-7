@@ -2,17 +2,18 @@
 version: "v0.4"
 
 project:
-  name: "Zaremba's Conjecture at Bound 5 for Powers of 7 through Odd Part 41 and Exponent 43"
+  name: "Zaremba's Conjecture at Bound 5 for Powers of 7 through Odd Part 41 and Exponents 43 and 86"
   description: >-
     Establishes Zaremba's conjecture at bound 5 for every power 7^n whose odd part is at most 41
-    (21 explicit S1 witnesses combined with infinite F_1 doubling) and for n = 43 (47 distinct
-    explicit non-S1 witnesses), leaving n = 45 as the least unsettled exponent. At smaller bounds,
+    (21 explicit S1 witnesses combined with infinite F_1 doubling) for n = 43 (47 distinct
+    explicit non-S1 witnesses), and for n = 86 (40 of those 47 fold once via F_1), leaving n = 45
+    as the least unsettled exponent. At smaller bounds,
     settles bound 4 for odd parts up to 15, bound 3 for odd parts up to 13, and gives the complete
     exact bound-2 census on 7^1 through 7^8 (confirming non-existence at 7^7 and four witnesses at
     7^8). Proves the classical and twisted folding lemmas, the unimodular odd-fold obstruction at
     bound 5, Dubno S1 and Komatsu S2 doubling, and bound-6 closure for all 7^n. Pure-kernel
-    Lean 4.35 + Mathlib formalization covering all 4 of 4 proved main results (146 audited
-    declarations, 39 compared theorems, zero sorry, zero native_decide, standard axioms only).
+    Lean 4.35 + Mathlib formalization covering all 4 of 4 proved main results (150 audited
+    declarations, 43 compared theorems, zero sorry, zero native_decide, standard axioms only).
     Unrefereed AI-assisted work directed by Tyler B. Hughes. Companion paper and verification
     archive: https://mathdiscoveries.org/results/zaremba-powers-of-7.
   authors:
@@ -26,7 +27,7 @@ classification:
   msc2020: ["11A55", "11J70", "11Y99"]
 
 sources:
-  - title: "Zaremba's Conjecture at Bound 5 for Powers of 7 through Odd Part 41 and Exponent 43"
+  - title: "Zaremba's Conjecture at Bound 5 for Powers of 7 through Odd Part 41 and Exponents 43 and 86"
     authors:
       - "Tyler B. Hughes"
     id: "https://mathdiscoveries.org/results/zaremba-powers-of-7"
@@ -37,7 +38,7 @@ sources:
     note: >-
       Companion Draft 2 preprint. All 4 of 4 proved main results (Theorem 1, Proposition 2,
       Lemma 3, and Proposition 4; Conjecture 5 is explicitly open) are formalized unconditionally
-      in pure-kernel Lean 4 (146 audited declarations in ZarembaPowersOf7.VerifyDraft2, 39 compared
+      in pure-kernel Lean 4 (150 audited declarations in ZarembaPowersOf7.VerifyDraft2, 43 compared
       theorems). Generated and checked by AI research agents built and directed by Tyler B. Hughes.
       No human mathematician has yet refereed the proof.
   - title: "Zaremba's conjecture for geometric sequences: an algorithm"
@@ -63,11 +64,11 @@ related_formalizations: []
 
 status:
   scope: >-
-    All 39 compared theorems in comparator.json and all 146 public declarations in
+    All 43 compared theorems in comparator.json and all 150 public declarations in
     ZarembaPowersOf7.VerifyDraft2 compile cleanly under leanprover/lean4:v4.35.0 with Mathlib,
     zero sorry, zero native_decide, and only standard axioms [propext, Classical.choice,
     Quot.sound]. sorry_count does not count the sorry bodies of the statements in Challenge.lean,
-    which Solution.lean proves. Exponents n = 45 and n = 86 and bound 5 for all 7^n remain open.
+    which Solution.lean proves. Exponent n = 45 and bound 5 for all 7^n remain open (n = 86 is settled by one F_1 fold).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -87,7 +88,7 @@ automation:
   notes: "AI research agents built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof."
 
 fidelity:
-  divergences: "None on the 4 proved main results; blind cross-family statement-fidelity audits graded all 4 main results exact (with stronger exact bound-2 numerator sets and general k >= 3 doubling bounds). Exponents n = 45 and n = 86 and bound 5 for all 7^n remain open (Conjecture 5)."
+  divergences: "None on the 4 proved main results; blind cross-family statement-fidelity audits graded all 4 main results exact (with stronger exact bound-2 numerator sets and general k >= 3 doubling bounds). Exponent n = 45 and bound 5 for all 7^n remain open (Conjecture 5; n = 86 is settled)."
 
 review:
   status: agent-reviewed
@@ -95,7 +96,7 @@ review:
     - "AI review agents directed by Tyler B. Hughes"
   notes: >-
     All 4 proved main results passed independent cross-family statement-fidelity audits and
-    axiom verification in ZarembaPowersOf7/VerifyDraft2.lean (146/146 declarations). No human
+    axiom verification in ZarembaPowersOf7/VerifyDraft2.lean (150/150 declarations). No human
     mathematician has yet refereed the proof.
 
 alignment:
@@ -251,6 +252,22 @@ alignment:
       status: proved
     - source: "example_totient_7_8"
       lean: "ZarembaPowersOf7.example_totient_7_8"
+      module: "Solution"
+      status: proved
+    - source: "fold1_bound5_of_head5_last_le4"
+      lean: "ZarembaPowersOf7.fold1_bound5_of_head5_last_le4"
+      module: "Solution"
+      status: proved
+    - source: "bound5N43Table_forty_fold_to_n86"
+      lean: "ZarembaPowersOf7.bound5N43Table_forty_fold_to_n86"
+      module: "Solution"
+      status: proved
+    - source: "thm1_bound5_n86"
+      lean: "ZarembaPowersOf7.thm1_bound5_n86"
+      module: "Solution"
+      status: proved
+    - source: "thm1_bound5_powers_of_7_with_n86"
+      lean: "ZarembaPowersOf7.thm1_bound5_powers_of_7_with_n86"
       module: "Solution"
       status: proved
     - source: "paper_zaremba_main_summary"

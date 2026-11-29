@@ -40,6 +40,10 @@
     "ZarembaPowersOf7.example_five_six",
     "ZarembaPowersOf7.example_totient_7_7",
     "ZarembaPowersOf7.example_totient_7_8",
+    "ZarembaPowersOf7.fold1_bound5_of_head5_last_le4",
+    "ZarembaPowersOf7.bound5N43Table_forty_fold_to_n86",
+    "ZarembaPowersOf7.thm1_bound5_n86",
+    "ZarembaPowersOf7.thm1_bound5_powers_of_7_with_n86",
     "ZarembaPowersOf7.paper_zaremba_main_summary"
   ],
   "definition_names": [],
