@@ -10,3 +10,8 @@ Pure-kernel Lean 4.35 + Mathlib formalization covering **all 4 of 4 proved main 
 ```sh
 lake build ZarembaPowersOf7 Challenge Solution
 ```
+
+## Prior Work and Antecedents
+
+- **E. Dubno**, *"Zaremba's conjecture for geometric sequences: an algorithm"* (`https://arxiv.org/abs/2310.11279`) — Formalizes the S1 boundary condition and z-fold preservation used in Proposition 4(1).
+- **N. Shulga**, *"Radical bound for Zaremba's conjecture"* (`https://arxiv.org/abs/2310.09801`) — Proves bound 6 for all powers of 7; reproduced directly via S1 closure in Proposition 4(3).
