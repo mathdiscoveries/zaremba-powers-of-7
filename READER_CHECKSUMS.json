@@ -1,0 +1,73 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, the dossier-era `dossier_code_sha256` equals the shipped `per_file_code_signatures[path].code_sha256`.",
+  "files": [
+    {
+      "path": ".zenodo.json",
+      "source_sha256": "7dd2548dc30643f0be0a0fc3d63a66bc13093f10d5e95dc98c15ebfd1a8f4ff4",
+      "source_lines": 39,
+      "reader_sha256": "253d5476db0d5894a2497dfa39c0ccef85a1195d10151e64f41f91b73bf173cd",
+      "reader_lines": 69,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "b1bea05e79604037c8560e833215b77c6f5fb2ffc9eab2b04fce7a7eded59c3e",
+      "source_lines": 26,
+      "reader_sha256": "512eae48120fa631810f335b41db6137b678948572d640189dde2e3378fcf598",
+      "reader_lines": 28,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "ZarembaPowersOf7/Sanity.lean",
+      "source_sha256": "bbc0b393aca3ecc23a4ec3c7b5b807709712dfe7a4d75d29b85ef6be52e97168",
+      "source_lines": 419,
+      "reader_sha256": "bbc0b393aca3ecc23a4ec3c7b5b807709712dfe7a4d75d29b85ef6be52e97168",
+      "reader_lines": 419,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "35b617dd10c0025d6d10351d9b0525079882cbe2e211c959d110c9a48a0be424",
+      "dossier_code_sha256": "f6a447d2d7110ea2f70f4bf128eaaac72375eb29d93839815b468a22962a79ba",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          144,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ZarembaPowersOf7/fidelity.json",
+      "source_sha256": "c3a07af6325b3326e340af9479ebc39ded618605882bec366d00f5e552fbfb6d",
+      "source_lines": 1041,
+      "reader_sha256": "31090ed9e78d86081531f8814e05b3a8acc1100115907ac774952e0332b8bff7",
+      "reader_lines": 659,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "ZarembaPowersOf7/receipt.json",
+      "source_sha256": "192118edff4ffe2e9a87d1780813e8fe567103d247b744c46f667aaf559541b0",
+      "source_lines": 3722,
+      "reader_sha256": "952c51bd4e21944d0bd624d3226340ac1a7b1241acad3e1aab98d730fe134ea2",
+      "reader_lines": 3528,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "fea5b8201669c1324e48123cd5413b03874903787660908839faa2ad9a46fe06",
+      "source_lines": 406,
+      "reader_sha256": "f01f09d867abf6e7a57fceb64016b8cd7b753ea1a844b00a8e4aa0a527109909",
+      "reader_lines": 406,
+      "summary": "standalone reader metadata export"
+    }
+  ]
+}

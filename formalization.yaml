@@ -7,15 +7,15 @@ project:
     Establishes Zaremba's conjecture at bound 5 for every power 7^n whose odd part is at most 41
     (21 explicit S1 witnesses combined with infinite F_1 doubling), for n = 43 (47 distinct
     explicit non-S1 witnesses), and for n = 86 (40 of those 47 fold once via F_1), leaving n = 45
-    as the least unsettled exponent. At smaller bounds,
-    settles bound 4 for odd parts up to 15, bound 3 for odd parts up to 13, and gives the complete
-    exact bound-2 census on 7^1 through 7^8 (confirming non-existence at 7^7 and four witnesses at
-    7^8). Proves the classical and twisted folding lemmas, the unimodular odd-fold obstruction at
-    bound 5, Dubno S1 and Komatsu S2 doubling, and bound-6 closure for all 7^n. Pure-kernel
-    Lean 4.35 + Mathlib formalization covering all 4 of 4 proved main results (150 audited
-    declarations, 43 compared theorems, zero sorry, zero native_decide, standard axioms only).
-    Unrefereed AI-assisted work directed by Tyler B. Hughes. Companion paper and verification
-    archive: https://mathdiscoveries.org/results/zaremba-powers-of-7.
+    as the least unsettled exponent here. At smaller bounds, settles both bound 4 and bound 3 for
+    all odd parts up to 17 (including explicit bound-3 seeds for 7^15 of shape S2 and 7^17 of
+    shape S1, settling every 1 <= n <= 18), and gives the complete exact bound-2 census on 7^1
+    through 7^8 (confirming non-existence at 7^7 and four witnesses at 7^8). Proves classical and
+    twisted folding, the bound-5 odd-fold obstruction, Dubno S1 and Komatsu S2 doubling, and
+    bound-6 closure for all 7^n. Pure-kernel Lean 4.35 + Mathlib formalization covering all 4 of 4
+    proved main results (166 audited theorems, 54 compared theorems, zero sorry in the proof
+    library, zero native_decide, standard axioms only). Unrefereed work produced with AI
+    systems. Companion archive: https://mathdiscoveries.org/results/zaremba-powers-of-7.
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -36,11 +36,12 @@ sources:
     relationship: formalizes
     author_endorsement: participated
     note: >-
-      Companion Draft 2 preprint. All 4 of 4 proved main results (Theorem 1, Proposition 2,
-      Lemma 3, and Proposition 4; Conjecture 5 is explicitly open) are formalized unconditionally
-      in pure-kernel Lean 4 (150 audited declarations in ZarembaPowersOf7.VerifyDraft2, 43 compared
-      theorems). Generated and checked by AI systems built and directed by Tyler B. Hughes.
-      No human mathematician has yet refereed the proof.
+      Companion preprint (including Edition 5 bound-3/4 extension through odd part 17). All 4 of 4
+      proved main results (Theorem 1, Proposition 2, Lemma 3, and Proposition 4; Conjecture 5 is
+      explicitly open) are formalized unconditionally in pure-kernel Lean 4 (166 public theorems
+      and lemmas explicitly listed in ZarembaPowersOf7/Verify.lean and mirrored in
+      ZarembaPowersOf7/VerifyDraft2.lean, 54 compared theorems). Generated and checked by AI
+      systems. No human mathematician has yet refereed the proof.
   - title: "Zaremba's conjecture for geometric sequences: an algorithm"
     authors:
       - "E. Dubno"
@@ -50,44 +51,112 @@ sources:
     relationship: adapts
     author_endorsement: not-contacted
     note: "Formalizes the S1 boundary condition and z-fold preservation used in Proposition 4(1)."
+  - title: "On a Zaremba's conjecture for powers"
+    authors:
+      - "Takao Komatsu"
+    id: "https://zbmath.org/1068.11004"
+    type: paper
+    location: "Sarajevo Journal of Mathematics 1 (2005), no. 1, 9-13 (Zbl 1068.11004)"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: "Full text read. Bound 3 for 7^(c * 2^j) with c in {1, 3, 5, 7, 9, 11}, shape S2 doubling used in Proposition 4(2), seeds 5/7 and 30/49, bound-2 failure at 7^7, and all 11 printed expansions replayed in Lean."
   - title: "Radical bound for Zaremba's conjecture"
     authors:
       - "N. Shulga"
     id: "https://arxiv.org/abs/2310.09801"
     type: paper
     location: "Bulletin of the London Mathematical Society 56 (2024), 2615-2624 (arXiv:2310.09801)"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Proves bound 6 for all powers of 7; reproduced directly via S1 closure in Proposition 4(3)."
-  - title: "Expansion in SL_2(Z/qZ) and Zaremba's conjecture"
-    authors:
-      - "Xin Zhang"
-    id: "https://arxiv.org/abs/2605.02518"
-    type: paper
-    location: "https://arxiv.org/abs/2605.02518"
-    relationship: background
-    author_endorsement: n/a
-    note: "Zhang (2026, arXiv:2605.02518) establishes Zaremba's conjecture with an absolute bound M and notes in Remark 1.3 that lowering M to 5 requires a new idea."
+    note: "Proves bound 6 for all powers of 7; independently reproduced directly via S1 closure in Proposition 4(3)."
   - title: "Continued fraction expansions towards Zaremba's conjecture"
     authors:
       - "Khalil Ayadi"
       - "Takao Komatsu"
     id: "https://doi.org/10.1080/10586458.2023.2293285"
     type: paper
-    location: "https://doi.org/10.1080/10586458.2023.2293285"
+    location: "Experimental Mathematics 33 (2024), no. 4, 755-767"
     relationship: background
-    author_endorsement: n/a
-    note: "Ayadi and Komatsu (2024), Exp. Math. (DOI 10.1080/10586458.2023.2293285; published abstract consulted), study Zaremba's conjecture for small bases and recurrence families."
+    author_endorsement: not-contacted
+    note: "Bibliographic metadata verified (Crossref/OpenAlex); primary text paywalled and not read. Cited in the companion paper for background attribution only."
+  - title: "On Zaremba's conjecture"
+    authors:
+      - "Jean Bourgain"
+      - "Alex Kontorovich"
+    id: "https://doi.org/10.4007/annals.2014.180.1.3"
+    type: paper
+    location: "Annals of Mathematics 180 (2014), no. 1, 137-196; https://arxiv.org/abs/1107.3776"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Full text read (arXiv v2 PDF). Background reference on Zaremba's conjecture cited in the companion paper."
+  - title: "An improvement to Zaremba's conjecture"
+    authors:
+      - "ShinnYih Huang"
+    id: "https://doi.org/10.1007/s00039-015-0327-6"
+    type: paper
+    location: "Geometric and Functional Analysis 25 (2015), no. 3, 860-914; https://arxiv.org/abs/1310.3772"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Full text read (arXiv v4 PDF). Background reference on Zaremba's conjecture cited in the companion paper."
+  - title: "Sur les fractions continues limitées"
+    authors:
+      - "Michel Mendès France"
+    id: "https://doi.org/10.4064/aa-23-2-207-215"
+    type: paper
+    location: "Acta Arithmetica 23 (1973), no. 2, 207-215"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Full text read (IMPAN open-access scan). Background folding-lemma reference cited in the companion paper."
+  - title: "Dyadic fractions with small partial quotients"
+    authors:
+      - "Harald Niederreiter"
+    id: "https://doi.org/10.1007/BF01559394"
+    type: paper
+    location: "Monatshefte für Mathematik 101 (1986), no. 4, 309-315"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Partial full text read (pp. 309 and 311-315; p. 310 not read). Background bounds for powers of 2 and 3 cited in the companion paper."
+  - title: "On some results of Korobov and Larcher and Zaremba's conjecture"
+    authors:
+      - "Ilya D. Shkredov"
+    id: "https://arxiv.org/abs/2603.14116"
+    type: paper
+    location: "Preprint (2026), arXiv:2603.14116"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "arXiv v2 PDF statements and structure read; proofs not checked. Background reference cited in the companion paper."
+  - title: "La méthode des 'bons treillis' pour le calcul des intégrales multiples"
+    authors:
+      - "Stanisław K. Zaremba"
+    id: "https://doi.org/10.1016/B978-0-12-775950-0.50009-1"
+    type: paper
+    location: "Applications of Number Theory to Numerical Analysis, Academic Press, New York, 1972, pp. 39-119"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Bibliographic metadata verified (Crossref); primary text paywalled and not read. Cited in the companion paper for attribution only via Bourgain-Kontorovich (2014), Huang (2015), and Zhang (2026)."
+  - title: "Expansion in SL_2(Z/qZ) and Zaremba's conjecture"
+    authors:
+      - "Xin Zhang"
+    id: "https://arxiv.org/abs/2605.02518"
+    type: paper
+    location: "Preprint (2026), arXiv:2605.02518"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "arXiv v2 PDF statements and structure read; proofs not checked. Background reference cited in the companion paper."
 
 related_formalizations: []
 
 status:
   scope: >-
-    All 43 compared theorems in comparator.json and all 150 public declarations in
-    ZarembaPowersOf7.VerifyDraft2 compile cleanly under leanprover/lean4:v4.35.0 with Mathlib,
-    zero sorry, zero native_decide, and only standard axioms [propext, Classical.choice,
-    Quot.sound]. sorry_count does not count the sorry bodies of the statements in Challenge.lean,
-    which Solution.lean proves. Exponent n = 45 and bound 5 for all 7^n remain open (n = 86 is settled by one F_1 fold).
+    All 54 compared theorems in comparator.json and all 166 public theorems and lemmas explicitly
+    listed in ZarembaPowersOf7/Verify.lean (mirrored in ZarembaPowersOf7/VerifyDraft2.lean;
+    separate from the library's public definitions and structures) compile cleanly under
+    leanprover/lean4:v4.35.0 with Mathlib, zero sorry in Solution.lean and the audited library
+    modules, zero native_decide, and only standard axioms [propext, Classical.choice, Quot.sound].
+    sorry_count does not count the intentional Palomar Comparator sorry placeholders in
+    Challenge.lean, against which Comparator checks Solution.lean. Exponent n = 45 and bound 5 for
+    all 7^n remain open (n = 86 is settled by one F_1 fold; bound 3 and bound 4 are settled through
+    odd part 17, hence all 1 <= n <= 18).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -96,27 +165,23 @@ automation:
   methods:
     - method: agent
       models: []
-      framework: "AI systems built and directed by Tyler B. Hughes"
-      tool_setup: "AI systems produced the proofs and Lean 4.35 formalization, and independent cross-family agents audited statement fidelity and the companion manuscript."
+      framework: "AI systems"
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
-        hardware: "local machine"
-      prompting_notes: "Statement-first pure-kernel formalization."
+        hardware: "cloud / local machine"
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical verification was performed by the Lean 4 kernel and local Comparator checks."
   spend_usd: "not tracked"
-  notes: "AI systems built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
-  divergences: "None on the 4 proved main results; blind cross-family statement-fidelity audits graded all 4 main results exact (with stronger exact bound-2 numerator sets and general k >= 3 doubling bounds). Exponent n = 45 and bound 5 for all 7^n remain open (Conjecture 5; n = 86 is settled)."
+  divergences: "None; locked blind cross-family statement-fidelity audit graded all 54 of 54 compared claims exact (0 reds, 0 yellows), including all 4 proved main results, all 10 Edition 5 claims C44-C53 for bound-3/4 odd-part <= 17, and C54 (bound5N43Table_forty_fold_to_n86_exact) exposing both bound5N43Table.length = 47 and the direct per-entry canonical bound-5 witness linkage for foldWord r.w 1 while retaining legacy C40 (bound5N43Table_forty_fold_to_n86) backward-compatibly. Exponent n = 45 and bound 5 for all 7^n remain open (Conjecture 5; n = 86 is settled)."
 
 review:
-  status: agent-reviewed
-  reviewers:
-    - "AI review agents directed by Tyler B. Hughes"
-  notes: >-
-    All 4 proved main results passed independent cross-family statement-fidelity audits and
-    axiom verification in ZarembaPowersOf7/VerifyDraft2.lean (150/150 declarations). No human
-    mathematician has yet refereed the proof.
+  status: unchecked
+  reviewers: []
+  notes: "Checked via ZarembaPowersOf7/Verify.lean and mirrored in ZarembaPowersOf7/VerifyDraft2.lean (zero sorry in Solution.lean and the audited library modules, zero native_decide, standard axioms only). No separate automated or human review is claimed beyond mechanical Lean verification. No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "ZarembaPowersOf7"
@@ -291,6 +356,50 @@ alignment:
       status: proved
     - source: "paper_zaremba_main_summary"
       lean: "ZarembaPowersOf7.paper_zaremba_main_summary"
+      module: "Solution"
+      status: proved
+    - source: "prop2_bound3_seed_7_pow_15_s2"
+      lean: "ZarembaPowersOf7.prop2_bound3_seed_7_pow_15_s2"
+      module: "Solution"
+      status: proved
+    - source: "prop2_bound3_seed_7_pow_17_s1"
+      lean: "ZarembaPowersOf7.prop2_bound3_seed_7_pow_17_s1"
+      module: "Solution"
+      status: proved
+    - source: "prop2_bound3_doubling_15"
+      lean: "ZarembaPowersOf7.prop2_bound3_doubling_15"
+      module: "Solution"
+      status: proved
+    - source: "prop2_bound3_doubling_17"
+      lean: "ZarembaPowersOf7.prop2_bound3_doubling_17"
+      module: "Solution"
+      status: proved
+    - source: "prop2_bound3_powers_of_7_odd_part_le_17"
+      lean: "ZarembaPowersOf7.prop2_bound3_powers_of_7_odd_part_le_17"
+      module: "Solution"
+      status: proved
+    - source: "prop2_bound3_all_le_18"
+      lean: "ZarembaPowersOf7.prop2_bound3_all_le_18"
+      module: "Solution"
+      status: proved
+    - source: "prop2_bound4_odd_part_le_17"
+      lean: "ZarembaPowersOf7.prop2_bound4_odd_part_le_17"
+      module: "Solution"
+      status: proved
+    - source: "prop2_bound4_powers_of_7_odd_part_le_17"
+      lean: "ZarembaPowersOf7.prop2_bound4_powers_of_7_odd_part_le_17"
+      module: "Solution"
+      status: proved
+    - source: "prop2_bound4_all_le_18"
+      lean: "ZarembaPowersOf7.prop2_bound4_all_le_18"
+      module: "Solution"
+      status: proved
+    - source: "paper_zaremba_main_summary_edition5"
+      lean: "ZarembaPowersOf7.paper_zaremba_main_summary_edition5"
+      module: "Solution"
+      status: proved
+    - source: "bound5N43Table_forty_fold_to_n86_exact"
+      lean: "ZarembaPowersOf7.bound5N43Table_forty_fold_to_n86_exact"
       module: "Solution"
       status: proved
 

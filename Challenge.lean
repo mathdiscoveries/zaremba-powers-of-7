@@ -128,7 +128,7 @@ def HasS1Witness (q k : ℕ) : Prop :=
 def HasS2Witness (q k : ℕ) : Prop :=
   ∃ w : List ℕ, IsS2 w k ∧ (wordMatN w).a = q
 
-/-! ## Compared Theorems (43 total) -/
+/-! ## Compared Theorems (54 total) -/
 
 theorem thm1_bound5_powers_of_7 (n : ℕ) (hn : 1 ≤ n) (h : oddPart n ≤ 41 ∨ n = 43) :
     HasZarembaWitness (7 ^ n) 5 := by sorry
@@ -449,5 +449,66 @@ theorem paper_zaremba_main_summary :
     (¬ HasZarembaWitness (7 ^ 7) 2) ∧
     (∀ n ∈ ([1, 2, 3, 4, 5, 6, 8] : List ℕ), HasZarembaWitness (7 ^ n) 2) ∧
     (∀ n : ℕ, 1 ≤ n → HasZarembaWitness (7 ^ n) 6) := by sorry
+
+/-! ### Edition 5 Extension — Bound-3 Seeds (`7^15` S2, `7^17` S1) and Odd Part ≤ 17 Frontier -/
+
+theorem prop2_bound3_seed_7_pow_15_s2 :
+    0 < 2934154380156 ∧ 2934154380156 < 7 ^ 15 ∧
+    Nat.Coprime 2934154380156 (7 ^ 15) ∧
+    maxQuot 2934154380156 (7 ^ 15) = 3 ∧
+    IsS2 (cfEuclid 2934154380156 (7 ^ 15)) 3 ∧
+    (cfEuclid 2934154380156 (7 ^ 15)).length = 44 ∧
+    HasS2Witness (7 ^ 15) 3 ∧ HasZarembaWitness (7 ^ 15) 3 := by sorry
+
+theorem prop2_bound3_seed_7_pow_17_s1 :
+    0 < 96358713938786 ∧ 96358713938786 < 7 ^ 17 ∧
+    Nat.Coprime 96358713938786 (7 ^ 17) ∧
+    maxQuot 96358713938786 (7 ^ 17) = 3 ∧
+    IsS1 (cfEuclid 96358713938786 (7 ^ 17)) 3 ∧
+    (cfEuclid 96358713938786 (7 ^ 17)).length = 43 ∧
+    HasS1Witness (7 ^ 17) 3 ∧ HasZarembaWitness (7 ^ 17) 3 := by sorry
+
+theorem prop2_bound3_doubling_15 (j : ℕ) :
+    HasS2Witness (7 ^ (15 * 2 ^ j)) 3 ∧ HasZarembaWitness (7 ^ (15 * 2 ^ j)) 3 := by sorry
+
+theorem prop2_bound3_doubling_17 (j : ℕ) :
+    HasS1Witness (7 ^ (17 * 2 ^ j)) 3 ∧ HasZarembaWitness (7 ^ (17 * 2 ^ j)) 3 := by sorry
+
+theorem prop2_bound3_powers_of_7_odd_part_le_17 (n : ℕ) (hn : 1 ≤ n) (hle : oddPart n ≤ 17) :
+    HasZarembaWitness (7 ^ n) 3 := by sorry
+
+theorem prop2_bound3_all_le_18 (n : ℕ) (hn1 : 1 ≤ n) (hn18 : n ≤ 18) :
+    HasZarembaWitness (7 ^ n) 3 := by sorry
+
+theorem prop2_bound4_odd_part_le_17 (c j : ℕ) (hodd : Odd c) (hle : c ≤ 17) :
+    HasS1Witness (7 ^ (c * 2 ^ j)) 4 ∧ HasZarembaWitness (7 ^ (c * 2 ^ j)) 4 := by sorry
+
+theorem prop2_bound4_powers_of_7_odd_part_le_17 (n : ℕ) (hn : 1 ≤ n) (hle : oddPart n ≤ 17) :
+    HasZarembaWitness (7 ^ n) 4 := by sorry
+
+theorem prop2_bound4_all_le_18 (n : ℕ) (hn1 : 1 ≤ n) (hn18 : n ≤ 18) :
+    HasZarembaWitness (7 ^ n) 4 := by sorry
+
+theorem paper_zaremba_main_summary_edition5 :
+    (∀ n : ℕ, 1 ≤ n → (oddPart n ≤ 41 ∨ n = 43 ∨ n = 86) → HasZarembaWitness (7 ^ n) 5) ∧
+    (∀ n : ℕ, 1 ≤ n → oddPart n ≤ 17 → HasZarembaWitness (7 ^ n) 4) ∧
+    (∀ n : ℕ, 1 ≤ n → oddPart n ≤ 17 → HasZarembaWitness (7 ^ n) 3) ∧
+    (¬ HasZarembaWitness (7 ^ 7) 2) ∧
+    (∀ n ∈ ([1, 2, 3, 4, 5, 6, 8] : List ℕ), HasZarembaWitness (7 ^ n) 2) ∧
+    (∀ n : ℕ, 1 ≤ n → HasZarembaWitness (7 ^ n) 6) := by sorry
+
+theorem bound5N43Table_forty_fold_to_n86_exact :
+    bound5N43Table.length = 47 ∧
+    (bound5N43Table.filter (fun r => Nat.ble (r.w.getLastD 0) 4)).length = 40 ∧
+    ∀ r ∈ bound5N43Table, r.w.getLastD 0 ≤ 4 →
+      let w' := foldWord r.w 1
+      let a' := (wordMatN w').c
+      IsCanonical w' ∧
+      (wordMatN w').a = 7 ^ 86 ∧
+      maxList w' ≤ 5 ∧
+      w'.getLastD 0 = 5 ∧
+      0 < a' ∧ a' < 7 ^ 86 ∧ Nat.Coprime a' (7 ^ 86) ∧
+      cfEuclid a' (7 ^ 86) = w' ∧
+      maxQuot a' (7 ^ 86) ≤ 5 := by sorry
 
 end ZarembaPowersOf7

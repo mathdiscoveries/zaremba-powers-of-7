@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 type: software
-message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below. Generated and checked by AI research agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof."
+message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
 title: "Zaremba's Conjecture at Bound 5 for Powers of 7 through Odd Part 41 and Exponents 43 and 86 (Lean 4 Formalization)"
-abstract: "Complete pure-kernel Lean 4.35 + Mathlib formalization covering all 4 of 4 proved main results (150 audited declarations, 43 compared theorems, zero sorry, zero native_decide, standard axioms only). Exponent n = 45, exponent n = 172, and bound 5 for all 7^n remain unsettled (n = 86 is settled by one F_1 fold). Generated and checked by AI research agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof."
+abstract: "Complete pure-kernel Lean 4.35 + Mathlib formalization covering all 4 of 4 proved main results (including Edition 5 bound-3/4 odd-part <= 17 extension via explicit 7^15 S2 and 7^17 S1 bound-3 seeds; 165 public theorems and lemmas explicitly listed in ZarembaPowersOf7/Verify.lean and mirrored in ZarembaPowersOf7/VerifyDraft2.lean, 53 compared theorems proved in Solution.lean and checked against Challenge.lean placeholders, zero sorry in Solution.lean and the audited library modules, zero native_decide, standard axioms only). Exponent n = 45, exponent n = 172, and bound 5 for all 7^n remain unsettled (n = 86 is settled by one F_1 fold). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
 authors:
   - family-names: "Hughes"
     given-names: "Tyler B."

@@ -130,6 +130,20 @@ import ZarembaPowersOf7
 #print axioms ZarembaPowersOf7.hasS2Witness_bound3_odd_3_to_13
 #print axioms ZarembaPowersOf7.prop2_bound3_powers_of_7
 #print axioms ZarembaPowersOf7.prop2_bound3_all_le_14
+#print axioms ZarembaPowersOf7.hasS1Witness_mono
+#print axioms ZarembaPowersOf7.hasZarembaWitness_mono
+#print axioms ZarembaPowersOf7.bound3Seed15Word_valid
+#print axioms ZarembaPowersOf7.bound3Seed17Word_valid
+#print axioms ZarembaPowersOf7.prop2_bound3_seed_7_pow_15_s2
+#print axioms ZarembaPowersOf7.prop2_bound3_seed_7_pow_17_s1
+#print axioms ZarembaPowersOf7.prop2_bound3_doubling_15
+#print axioms ZarembaPowersOf7.prop2_bound3_doubling_17
+#print axioms ZarembaPowersOf7.prop2_bound3_powers_of_7_odd_part_le_17
+#print axioms ZarembaPowersOf7.prop2_bound3_all_le_18
+#print axioms ZarembaPowersOf7.hasS1Witness_bound4_odd_le_17
+#print axioms ZarembaPowersOf7.prop2_bound4_odd_part_le_17
+#print axioms ZarembaPowersOf7.prop2_bound4_powers_of_7_odd_part_le_17
+#print axioms ZarembaPowersOf7.prop2_bound4_all_le_18
 #print axioms ZarembaPowersOf7.komatsu2005_all_11_verified
 #print axioms ZarembaPowersOf7.bound2_canonical_tail_bounds
 #print axioms ZarembaPowersOf7.collectBound2Aux_complete
@@ -149,7 +163,7 @@ import ZarembaPowersOf7
 #print axioms ZarembaPowersOf7.prop2_bound2_exact_census
 #print axioms ZarembaPowersOf7.prop2_bound2_exact_counts
 
--- PaperDraft2.lean (16 theorems: sanity witnesses, exact Table 1 K, n=43 route ranges/median, otherExpansion_valid, n=86 folding, bundled wrappers)
+-- PaperDraft2.lean (18 theorems: sanity witnesses, exact Table 1 K, n=43 route ranges/median, otherExpansion_valid, n=86 folding, exact per-entry fold linkage, bundled wrappers, Edition 5 summary)
 #print axioms ZarembaPowersOf7.example_fold1_3_2
 #print axioms ZarembaPowersOf7.example_fold1_iter
 #print axioms ZarembaPowersOf7.example_fold7_3_2
@@ -163,6 +177,8 @@ import ZarembaPowersOf7
 #print axioms ZarembaPowersOf7.lemma3_twisted_fold_bound5_t_gt
 #print axioms ZarembaPowersOf7.fold1_bound5_of_head5_last_le4
 #print axioms ZarembaPowersOf7.bound5N43Table_forty_fold_to_n86
+#print axioms ZarembaPowersOf7.bound5N43Table_forty_fold_to_n86_exact
 #print axioms ZarembaPowersOf7.thm1_bound5_n86
 #print axioms ZarembaPowersOf7.thm1_bound5_powers_of_7_with_n86
 #print axioms ZarembaPowersOf7.paper_zaremba_main_summary
+#print axioms ZarembaPowersOf7.paper_zaremba_main_summary_edition5

@@ -206,6 +206,154 @@ theorem prop2_bound3_all_le_14 (n : ℕ) (hn1 : 1 ≤ n) (hn14 : n ≤ 14) :
     rw [heq, h7]
     omega
 
+/-! ## Section 2b: Edition 5 Extension — Bound-3 Seeds for `7^15` (S2) and `7^17` (S1) -/
+
+/-- Monotonicity of `HasS1Witness` in the partial-quotient bound `k`. -/
+theorem hasS1Witness_mono {q k₁ k₂ : ℕ} (hk : k₁ ≤ k₂) (h : HasS1Witness q k₁) :
+    HasS1Witness q k₂ := by
+  rcases h with ⟨w, ⟨hcan, hlen, hmax, hh1, hh2, hl1, hl2⟩, hq⟩
+  exact ⟨w, ⟨hcan, hlen, le_trans hmax hk, hh1, by omega, hl1, by omega⟩, hq⟩
+
+/-- Monotonicity of `HasZarembaWitness` in the partial-quotient bound `k`. -/
+theorem hasZarembaWitness_mono {q k₁ k₂ : ℕ} (hk : k₁ ≤ k₂) (h : HasZarembaWitness q k₁) :
+    HasZarembaWitness q k₂ := by
+  rcases h with ⟨a, ha0, hlt, hcop, hmax⟩
+  exact ⟨a, ha0, hlt, hcop, le_trans hmax hk⟩
+
+/-- Explicit S2 bound-3 continued fraction word for `2934154380156 / 7^15` (length 44, starts `(1, 1)`, ends `2`). -/
+def bound3Seed15Word : List ℕ :=
+  [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 1, 3, 1, 1, 1, 2, 2, 3, 2,
+   1, 3, 2, 3, 2, 1, 1, 2, 2, 3, 2, 3, 2]
+
+/-- Explicit S1 bound-3 continued fraction word for `96358713938786 / 7^17` (length 43, ends `(2, 2)`). -/
+def bound3Seed17Word : List ℕ :=
+  [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 2, 1, 2, 3, 3, 1, 3, 3, 2, 1, 3, 2, 1, 1, 1, 1, 2,
+   1, 1, 2, 1, 1, 1, 3, 1, 2, 3, 1, 2]
+
+set_option maxRecDepth 32768 in
+theorem bound3Seed15Word_valid :
+    checkS2Witness (7 ^ 15) 2934154380156 3 bound3Seed15Word = true := rfl
+
+set_option maxRecDepth 32768 in
+theorem bound3Seed17Word_valid :
+    checkS1Witness (7 ^ 17) 96358713938786 3 bound3Seed17Word = true := rfl
+
+/-- Explicit S2 bound-3 seed for `7^15`: `a = 2,934,154,380,156`, `gcd(a, 7^15) = 1`,
+continued fraction length 44, exact maximum partial quotient 3, shape S2 (`(1, 1)` to `2`). -/
+theorem prop2_bound3_seed_7_pow_15_s2 :
+    0 < 2934154380156 ∧ 2934154380156 < 7 ^ 15 ∧
+    Nat.Coprime 2934154380156 (7 ^ 15) ∧
+    maxQuot 2934154380156 (7 ^ 15) = 3 ∧
+    IsS2 (cfEuclid 2934154380156 (7 ^ 15)) 3 ∧
+    (cfEuclid 2934154380156 (7 ^ 15)).length = 44 ∧
+    HasS2Witness (7 ^ 15) 3 ∧ HasZarembaWitness (7 ^ 15) 3 := by
+  have hv := isS2_of_checkS2Witness bound3Seed15Word_valid
+  have hcf := cfEuclid_of_canonical hv.1.1
+  rw [hv.2.1, hv.2.2] at hcf
+  have hmax : maxQuot 2934154380156 (7 ^ 15) = 3 := by
+    unfold maxQuot; rw [hcf.2.2.2.1]; rfl
+  have hlen : bound3Seed15Word.length = 44 := rfl
+  refine ⟨hcf.1, hcf.2.1, hcf.2.2.1, hmax, ?_, ?_, ⟨bound3Seed15Word, hv.1, hv.2.1⟩,
+    ⟨2934154380156, hcf.1, hcf.2.1, hcf.2.2.1, le_of_eq hmax⟩⟩
+  · rw [hcf.2.2.2.1]; exact hv.1
+  · rw [hcf.2.2.2.1]; exact hlen
+
+/-- Explicit S1 bound-3 seed for `7^17`: `a = 96,358,713,938,786`, `gcd(a, 7^17) = 1`,
+continued fraction length 43, exact maximum partial quotient 3, shape S1 (endpoints `(2, 2)`). -/
+theorem prop2_bound3_seed_7_pow_17_s1 :
+    0 < 96358713938786 ∧ 96358713938786 < 7 ^ 17 ∧
+    Nat.Coprime 96358713938786 (7 ^ 17) ∧
+    maxQuot 96358713938786 (7 ^ 17) = 3 ∧
+    IsS1 (cfEuclid 96358713938786 (7 ^ 17)) 3 ∧
+    (cfEuclid 96358713938786 (7 ^ 17)).length = 43 ∧
+    HasS1Witness (7 ^ 17) 3 ∧ HasZarembaWitness (7 ^ 17) 3 := by
+  have hv := isS1_of_checkS1Witness bound3Seed17Word_valid
+  have hcf := cfEuclid_of_canonical hv.1.1
+  rw [hv.2.1, hv.2.2.1] at hcf
+  have hmax : maxQuot 96358713938786 (7 ^ 17) = 3 := by
+    unfold maxQuot; rw [hcf.2.2.2.1]; rfl
+  have hlen : bound3Seed17Word.length = 43 := rfl
+  refine ⟨hcf.1, hcf.2.1, hcf.2.2.1, hmax, ?_, ?_, ⟨bound3Seed17Word, hv.1, hv.2.1⟩,
+    ⟨96358713938786, hcf.1, hcf.2.1, hcf.2.2.1, le_of_eq hmax⟩⟩
+  · rw [hcf.2.2.2.1]; exact hv.1
+  · rw [hcf.2.2.2.1]; exact hlen
+
+/-- Infinite S2 doubling corollary at bound 3 for `7^(15 * 2^j)` (`j ≥ 0`). -/
+theorem prop2_bound3_doubling_15 (j : ℕ) :
+    HasS2Witness (7 ^ (15 * 2 ^ j)) 3 ∧ HasZarembaWitness (7 ^ (15 * 2 ^ j)) 3 := by
+  have hs2 := prop4_s2_doubling prop2_bound3_seed_7_pow_15_s2.2.2.2.2.2.2.1 j
+  exact ⟨hs2, hasZarembaWitness_of_hasS2Witness hs2⟩
+
+/-- Infinite S1 doubling corollary at bound 3 for `7^(17 * 2^j)` (`j ≥ 0`). -/
+theorem prop2_bound3_doubling_17 (j : ℕ) :
+    HasS1Witness (7 ^ (17 * 2 ^ j)) 3 ∧ HasZarembaWitness (7 ^ (17 * 2 ^ j)) 3 := by
+  have hs1 := prop4_s1_doubling (by omega) prop2_bound3_seed_7_pow_17_s1.2.2.2.2.2.2.1 j
+  exact ⟨hs1, hasZarembaWitness_of_hasS1Witness hs1⟩
+
+/-- **Proposition 2(2) (Edition 5, Bound 3 through Odd Part 17)**: for every `n ≥ 1` with
+`oddPart n ≤ 17`, `7^n` admits a coprime numerator with `K(a / 7^n) ≤ 3`. -/
+theorem prop2_bound3_powers_of_7_odd_part_le_17 (n : ℕ) (hn : 1 ≤ n) (hle : oddPart n ≤ 17) :
+    HasZarembaWitness (7 ^ n) 3 := by
+  have hodd : Odd (oddPart n) := odd_oddPart (by omega)
+  have hmul : oddPart n * 2 ^ n.factorization 2 = n := oddPart_mul_two_pow n
+  by_cases h13 : oddPart n ≤ 13
+  · exact prop2_bound3_powers_of_7 n hn h13
+  · have hcases : oddPart n = 15 ∨ oddPart n = 17 := by
+      rcases hodd with ⟨k, hk⟩
+      omega
+    rcases hcases with h15 | h17
+    · rw [← hmul, h15]
+      exact (prop2_bound3_doubling_15 (n.factorization 2)).2
+    · rw [← hmul, h17]
+      exact (prop2_bound3_doubling_17 (n.factorization 2)).2
+
+/-- **Proposition 2(2) Corollary (Edition 5)**: every `1 ≤ n ≤ 18` is settled at bound 3
+(least unsettled exponent is `n = 19`). -/
+theorem prop2_bound3_all_le_18 (n : ℕ) (hn1 : 1 ≤ n) (hn18 : n ≤ 18) :
+    HasZarembaWitness (7 ^ n) 3 := by
+  apply prop2_bound3_powers_of_7_odd_part_le_17 n hn1
+  by_cases h17 : n ≤ 17
+  · exact le_trans (Nat.div_le_self n _) h17
+  · have h18 : n = 18 := by omega
+    subst h18
+    have h9 : oddPart (9 * 2 ^ 1) = 9 := oddPart_mul_pow_two ⟨4, by omega⟩
+    have heq : (18 : ℕ) = 9 * 2 ^ 1 := rfl
+    rw [heq, h9]
+    omega
+
+/-- S1 bound-4 witnesses for every odd `c ≤ 17` (combining `bound4S1Table` through `c = 15`
+with the S1 bound-3 seed at `c = 17`). -/
+theorem hasS1Witness_bound4_odd_le_17 {c : ℕ} (hodd : Odd c) (hle : c ≤ 17) :
+    HasS1Witness (7 ^ c) 4 := by
+  by_cases h15 : c ≤ 15
+  · exact hasS1Witness_bound4_odd_le_15 hodd h15
+  · have h17 : c = 17 := by rcases hodd with ⟨k, hk⟩; omega
+    subst h17
+    exact hasS1Witness_mono (by omega) prop2_bound3_seed_7_pow_17_s1.2.2.2.2.2.2.1
+
+/-- **Proposition 2(1) Doubling Family (Edition 5, Bound 4 through Odd Part 17)**: for every odd
+`c ≤ 17` and every `j ≥ 0`, `7^(c * 2^j)` admits both an S1 bound-4 witness and a Zaremba
+bound-4 witness. -/
+theorem prop2_bound4_odd_part_le_17 (c j : ℕ) (hodd : Odd c) (hle : c ≤ 17) :
+    HasS1Witness (7 ^ (c * 2 ^ j)) 4 ∧ HasZarembaWitness (7 ^ (c * 2 ^ j)) 4 := by
+  have hs1 := prop4_s1_doubling (by omega) (hasS1Witness_bound4_odd_le_17 hodd hle) j
+  exact ⟨hs1, hasZarembaWitness_of_hasS1Witness hs1⟩
+
+/-- **Proposition 2(1) (Edition 5, Bound 4 through Odd Part 17)**: for every `n ≥ 1` with
+`oddPart n ≤ 17`, `7^n` admits a coprime numerator with `K(a / 7^n) ≤ 4`. -/
+theorem prop2_bound4_powers_of_7_odd_part_le_17 (n : ℕ) (hn : 1 ≤ n) (hle : oddPart n ≤ 17) :
+    HasZarembaWitness (7 ^ n) 4 := by
+  have hodd : Odd (oddPart n) := odd_oddPart (by omega)
+  have hmul : oddPart n * 2 ^ n.factorization 2 = n := oddPart_mul_two_pow n
+  rw [← hmul]
+  exact (prop2_bound4_odd_part_le_17 (oddPart n) (n.factorization 2) hodd hle).2
+
+/-- **Proposition 2(1) Corollary (Edition 5)**: every `1 ≤ n ≤ 18` is settled at bound 4
+(least unsettled exponent is `n = 19`). -/
+theorem prop2_bound4_all_le_18 (n : ℕ) (hn1 : 1 ≤ n) (hn18 : n ≤ 18) :
+    HasZarembaWitness (7 ^ n) 4 :=
+  hasZarembaWitness_mono (by omega) (prop2_bound3_all_le_18 n hn1 hn18)
+
 /-- All 11 printed expansions in Komatsu (2005) for powers of 7 verified in pure kernel. -/
 def komatsu2005Table : List (ℕ × ℕ × List ℕ) := [
   (7, 5, [1, 2, 2]),

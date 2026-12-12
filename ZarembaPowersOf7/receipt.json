@@ -1,0 +1,3528 @@
+{
+  "status": "PASS",
+  "verify_file": "ZarembaPowersOf7/Verify.lean",
+  "declarations_verified": 166,
+  "axioms_stdout_sha256": "c1acd70fc1f3474d7d3aa082169a05a578573711771bca5947f0b0eacab6893e",
+  "kernel_bound": true,
+  "spec_footguns": [
+    {
+      "file": "Challenge.lean",
+      "line": 116,
+      "kind": "nat_truncating_sub",
+      "declaration": "ZarembaPowersOf7.IsS1",
+      "snippet": "2 ≤ w.headD 0 ∧ w.headD 0 ≤ k - 1 ∧",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 68,
+      "kind": "division_operator",
+      "declaration": "ZarembaPowersOf7.cfEuclidAux",
+      "snippet": "| y + 1 => (x / (y + 1)) :: cfEuclidAux (y + 1) (x % (y + 1))",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "division_operator",
+      "declaration": "ZarembaPowersOf7.cfEuclidAux.eq_def",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "modulo_operator",
+      "declaration": "ZarembaPowersOf7.cfEuclidAux.eq_def",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 112,
+      "kind": "nat_truncating_sub",
+      "declaration": "ZarembaPowersOf7.foldWord",
+      "snippet": "List.casesOn w.reverse [] (fun last revInit => normalizeZeros (w ++ [z - 1, 1, last - 1] ++ revInit))",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 193,
+      "kind": "division_operator",
+      "declaration": "ZarembaPowersOf7.lemma3_classical_fold",
+      "snippet": "cfVal (foldWord w z) = (a : ℚ) / (q : ℚ) + (-1 : ℚ) ^ w.length / ((z : ℚ) * (q : ℚ) ^ 2)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 197,
+      "kind": "nat_truncating_sub",
+      "declaration": "ZarembaPowersOf7.lemma3_classical_fold_max",
+      "snippet": "(2 ≤ z → maxList (foldWord (init ++ [last]) z) = max (maxList (init ++ [last])) (z - 1)) ∧",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 230,
+      "kind": "division_operator",
+      "declaration": "ZarembaPowersOf7.lemma3_obstruction_bound5_t",
+      "snippet": "(hu1_le : (7 ^ j * q - t * (wordMatN w).b) / (t * q) ≤ 5) :",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat",
+        "HDiv.hDiv at Rat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 230,
+      "kind": "nat_truncating_sub",
+      "declaration": "ZarembaPowersOf7.lemma3_obstruction_bound5_t",
+      "snippet": "(hu1_le : (7 ^ j * q - t * (wordMatN w).b) / (t * q) ≤ 5) :",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 224,
+      "kind": "division_operator",
+      "declaration": "ZarembaPowersOf7.lemma3_obstruction_t1",
+      "snippet": "(7 ^ j * q - 1 * (wordMatN w).b) / (1 * q) = 7 ^ j - 1 ∧",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 224,
+      "kind": "nat_truncating_sub",
+      "declaration": "ZarembaPowersOf7.lemma3_obstruction_t1",
+      "snippet": "(7 ^ j * q - 1 * (wordMatN w).b) / (1 * q) = 7 ^ j - 1 ∧",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 254,
+      "kind": "nat_truncating_sub",
+      "declaration": "ZarembaPowersOf7.lemma3_twisted_fold_bound5_t_gt",
+      "snippet": "(hA_eq : (A : ℤ) = (a : ℤ) * 7 ^ j * q - (t : ℤ) * ((a : ℤ) * (wordMatN w).b - (wordMatN w).d * q))",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 209,
+      "kind": "nat_truncating_sub",
+      "declaration": "ZarembaPowersOf7.lemma3_twisted_fold_iff",
+      "snippet": "(A : ℤ) = (a : ℤ) * z * q - (t : ℤ) * ((a : ℤ) * (wordMatN w).b - (wordMatN w).d * q))",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 246,
+      "kind": "nat_truncating_sub",
+      "declaration": "ZarembaPowersOf7.lemma3_twisted_fold_t1_headD",
+      "snippet": "(hA_eq : (A : ℤ) = (a : ℤ) * 7 ^ j * q - 1 * ((a : ℤ) * (wordMatN w).b - (wordMatN w).d * q)) :",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 219,
+      "kind": "division_operator",
+      "declaration": "ZarembaPowersOf7.lemma3_twisted_fold_tail",
+      "snippet": "u.headD 0 = (z * q - t * (wordMatN w).b) / (t * q) ∧",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat",
+        "HDiv.hDiv at Rat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 216,
+      "kind": "nat_truncating_sub",
+      "declaration": "ZarembaPowersOf7.lemma3_twisted_fold_tail",
+      "snippet": "(hA_eq : (A : ℤ) = (a : ℤ) * z * q - (t : ℤ) * ((a : ℤ) * (wordMatN w).b - (wordMatN w).d * q)) :",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 123,
+      "kind": "division_operator",
+      "declaration": "ZarembaPowersOf7.oddPart",
+      "snippet": "def oddPart (n : ℕ) : ℕ := n / 2 ^ n.factorization 2",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 94,
+      "kind": "nat_truncating_sub",
+      "declaration": "ZarembaPowersOf7.otherExpansion",
+      "snippet": "List.casesOn w.reverse [] (fun last revInit => revInit.reverse ++ [last - 1, 1])",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    }
+  ],
+  "fidelity": {
+    "ok": true,
+    "file": "fidelity.json",
+    "schema_version": 2,
+    "strict": true,
+    "kernel_bound": true,
+    "total_claims": 54,
+    "exact_lean_claims": 54,
+    "lean_coverage_pct": 100.0,
+    "counts_by_fidelity": {
+      "exact": 54,
+      "weaker": 0,
+      "different": 0,
+      "unformalized": 0
+    },
+    "errors": []
+  },
+  "kernel_audit": {
+    "ok": true,
+    "theorem_types": {
+      "ZarembaPowersOf7.Mat2N.transpose_one": "Eq ZarembaPowersOf7.Mat2N.one.transpose ZarembaPowersOf7.Mat2N.one",
+      "ZarembaPowersOf7.Mat2N.transpose_M": "∀ (k : Nat), Eq (ZarembaPowersOf7.Mat2N.M k).transpose (ZarembaPowersOf7.Mat2N.M k)",
+      "ZarembaPowersOf7.Mat2Z.transpose_one": "Eq ZarembaPowersOf7.Mat2Z.one.transpose ZarembaPowersOf7.Mat2Z.one",
+      "ZarembaPowersOf7.Mat2Z.transpose_M": "∀ (k : Int), Eq (ZarembaPowersOf7.Mat2Z.M k).transpose (ZarembaPowersOf7.Mat2Z.M k)",
+      "ZarembaPowersOf7.Mat2N.toZ_one": "Eq ZarembaPowersOf7.Mat2N.one.toZ ZarembaPowersOf7.Mat2Z.one",
+      "ZarembaPowersOf7.Mat2N.toZ_M": "∀ (k : Nat), Eq (ZarembaPowersOf7.Mat2N.M k).toZ (ZarembaPowersOf7.Mat2Z.M k.cast)",
+      "ZarembaPowersOf7.Mat2N.toZ_transpose": "∀ (X : ZarembaPowersOf7.Mat2N), Eq X.transpose.toZ X.toZ.transpose",
+      "ZarembaPowersOf7.getLastD_singleton_nat": "∀ (a d : Nat), Eq ((List.cons a List.nil).getLastD d) a",
+      "ZarembaPowersOf7.getLastD_append_singleton": "∀ (l : List Nat) (a d : Nat), Eq ((instHAppendOfAppend.hAppend l (List.cons a List.nil)).getLastD d) a",
+      "ZarembaPowersOf7.maxList_eq_zero_of_nil": "Eq (ZarembaPowersOf7.maxList List.nil) 0",
+      "ZarembaPowersOf7.bound5S1Table_length": "Eq ZarembaPowersOf7.bound5S1Table.length 21",
+      "ZarembaPowersOf7.bound5S1Table_exponents": "Eq (List.map Prod.fst ZarembaPowersOf7.bound5S1Table)   (List.cons 1     (List.cons 3       (List.cons 5         (List.cons 7           (List.cons 9             (List.cons 11               (List.cons 13                 (List.cons 15                   (List.cons 17                     (List.cons 19                       (List.cons 21                         (List.cons 23                           (List.cons 25                             (List.cons 27                               (List.cons 29                                 (List.cons 31                                   (List.cons 33                                     (List.cons 35                                       (List.cons 37 (List.cons 39 (List.cons 41 List.nil)))))))))))))))))))))",
+      "ZarembaPowersOf7.bound5N43Table_nodup": "(List.map ZarembaPowersOf7.N43Witness.a ZarembaPowersOf7.bound5N43Table).Nodup",
+      "ZarembaPowersOf7.bound4S1Table_exponents": "Eq (List.map Prod.fst ZarembaPowersOf7.bound4S1Table)   (List.cons 1     (List.cons 3 (List.cons 5 (List.cons 7 (List.cons 9 (List.cons 11 (List.cons 13 (List.cons 15 List.nil))))))))",
+      "ZarembaPowersOf7.bound3S2Table_exponents": "Eq (List.map Prod.fst ZarembaPowersOf7.bound3S2Table)   (List.cons 3 (List.cons 5 (List.cons 7 (List.cons 9 (List.cons 11 (List.cons 13 List.nil))))))",
+      "ZarembaPowersOf7.hasZarembaWitness_mono": "∀ {q k₁ k₂ : Nat},   instLENat.le k₁ k₂ → ZarembaPowersOf7.HasZarembaWitness q k₁ → ZarembaPowersOf7.HasZarembaWitness q k₂",
+      "ZarembaPowersOf7.komatsu2005_all_11_verified": "And (Eq ZarembaPowersOf7.komatsu2005Table.length 11)   (Eq (ZarembaPowersOf7.komatsu2005Table.all fun r => ZarembaPowersOf7.checkCanonWitness r.fst r.snd.fst 3 r.snd.snd)     Bool.true)",
+      "ZarembaPowersOf7.prop2_bound2_exact_counts": "And (List.cons 5 List.nil).Nodup   (And (Eq (List.cons 5 List.nil).length 1)     (And (List.cons 30 (List.cons 31 (List.cons 19 (List.cons 18 List.nil)))).Nodup       (And (Eq (List.cons 30 (List.cons 31 (List.cons 19 (List.cons 18 List.nil)))).length 4)         (And (List.cons 212 (List.cons 199 (List.cons 131 (List.cons 144 List.nil)))).Nodup           (And (Eq (List.cons 212 (List.cons 199 (List.cons 131 (List.cons 144 List.nil)))).length 4)             (And (List.cons 1699 List.nil).Nodup               (And (Eq (List.cons 1699 List.nil).length 1)                 (And                   (List.cons 10286 (List.cons 9861 (List.cons 11891 (List.cons 6521 (List.cons 6946 List.nil))))).Nodup                   (And                     (Eq                       (List.cons 10286                           (List.cons 9861 (List.cons 11891 (List.cons 6521 (List.cons 6946 List.nil))))).length                       5)                     (And (List.cons 82700 List.nil).Nodup                       (And (Eq (List.cons 82700 List.nil).length 1)                         (And List.nil.Nodup                           (And (Eq List.nil.length 0)                             (And                               (List.cons 3562112                                   (List.cons 3645753 (List.cons 2202689 (List.cons 2119048 List.nil)))).Nodup                               (Eq                                 (List.cons 3562112                                     (List.cons 3645753 (List.cons 2202689 (List.cons 2119048 List.nil)))).length                                 4)))))))))))))))",
+      "ZarembaPowersOf7.bound5S1Table_exact_max_quotients": "Eq (List.map (fun r => ZarembaPowersOf7.maxList r.snd.snd) ZarembaPowersOf7.bound5S1Table)   (List.cons 3     (List.cons 4       (List.cons 5         (List.cons 5           (List.cons 5             (List.cons 5               (List.cons 5                 (List.cons 4                   (List.cons 5                     (List.cons 5                       (List.cons 5                         (List.cons 5                           (List.cons 5                             (List.cons 5                               (List.cons 5                                 (List.cons 5                                   (List.cons 5                                     (List.cons 5 (List.cons 5 (List.cons 5 (List.cons 5 List.nil)))))))))))))))))))))",
+      "ZarembaPowersOf7.bound5N43Table_route_lengths_and_median": "And   (Eq     ((List.filter (fun r => r.isRouteA) ZarembaPowersOf7.bound5N43Table).all fun r =>       (Nat.ble 90 r.w.length).and (r.w.length.ble 102))     Bool.true)   (And     (Eq       ((List.filter (fun r => r.isRouteA) ZarembaPowersOf7.bound5N43Table).any fun r =>         instBEqOfDecidableEq.beq r.w.length 90)       Bool.true)     (And       (Eq         ((List.filter (fun r => r.isRouteA) ZarembaPowersOf7.bound5N43Table).any fun r =>           instBEqOfDecidableEq.beq r.w.length 102)         Bool.true)       (And         (Eq           ((List.filter (fun r => r.isRouteA.not) ZarembaPowersOf7.bound5N43Table).all fun r =>             (Nat.ble 97 r.w.length).and (r.w.length.ble 111))           Bool.true)         (And           (Eq             ((List.filter (fun r => r.isRouteA.not) ZarembaPowersOf7.bound5N43Table).any fun r =>               instBEqOfDecidableEq.beq r.w.length 97)             Bool.true)           (And             (Eq               ((List.filter (fun r => r.isRouteA.not) ZarembaPowersOf7.bound5N43Table).any fun r =>                 instBEqOfDecidableEq.beq r.w.length 111)               Bool.true)             (And (Eq (List.filter (fun r => r.w.length.ble 99) ZarembaPowersOf7.bound5N43Table).length 25)               (And (Eq (List.filter (fun r => Nat.ble 99 r.w.length) ZarembaPowersOf7.bound5N43Table).length 27)                 (Eq                   (ZarembaPowersOf7.bound5N43Table.all fun r =>                     ite (Eq r.isRouteA Bool.true)                       ((instBEqOfDecidableEq.beq r.pexp 17).and (instBEqOfDecidableEq.beq r.j 9))                       ((instBEqOfDecidableEq.beq r.pexp 18).and (instBEqOfDecidableEq.beq r.j 7)))                   Bool.true))))))))",
+      "ZarembaPowersOf7.Mat2N.one_mul": "∀ (X : ZarembaPowersOf7.Mat2N), Eq (ZarembaPowersOf7.Mat2N.one.mul X) X",
+      "ZarembaPowersOf7.Mat2N.mul_one": "∀ (X : ZarembaPowersOf7.Mat2N), Eq (X.mul ZarembaPowersOf7.Mat2N.one) X",
+      "ZarembaPowersOf7.Mat2N.mul_assoc": "∀ (X Y Z : ZarembaPowersOf7.Mat2N), Eq ((X.mul Y).mul Z) (X.mul (Y.mul Z))",
+      "ZarembaPowersOf7.Mat2N.transpose_mul": "∀ (X Y : ZarembaPowersOf7.Mat2N), Eq (X.mul Y).transpose (Y.transpose.mul X.transpose)",
+      "ZarembaPowersOf7.Mat2N.M_zero_merge": "∀ (x y : Nat),   Eq (((ZarembaPowersOf7.Mat2N.M x).mul (ZarembaPowersOf7.Mat2N.M 0)).mul (ZarembaPowersOf7.Mat2N.M y))     (ZarembaPowersOf7.Mat2N.M (instHAdd.hAdd x y))",
+      "ZarembaPowersOf7.Mat2Z.one_mul": "∀ (X : ZarembaPowersOf7.Mat2Z), Eq (ZarembaPowersOf7.Mat2Z.one.mul X) X",
+      "ZarembaPowersOf7.Mat2Z.mul_one": "∀ (X : ZarembaPowersOf7.Mat2Z), Eq (X.mul ZarembaPowersOf7.Mat2Z.one) X",
+      "ZarembaPowersOf7.Mat2Z.mul_assoc": "∀ (X Y Z : ZarembaPowersOf7.Mat2Z), Eq ((X.mul Y).mul Z) (X.mul (Y.mul Z))",
+      "ZarembaPowersOf7.Mat2Z.det_one": "Eq ZarembaPowersOf7.Mat2Z.one.det 1",
+      "ZarembaPowersOf7.Mat2Z.det_M": "∀ (k : Int), Eq (ZarembaPowersOf7.Mat2Z.M k).det (-1)",
+      "ZarembaPowersOf7.Mat2Z.det_mul": "∀ (X Y : ZarembaPowersOf7.Mat2Z), Eq (X.mul Y).det (instHMul.hMul X.det Y.det)",
+      "ZarembaPowersOf7.Mat2Z.transpose_mul": "∀ (X Y : ZarembaPowersOf7.Mat2Z), Eq (X.mul Y).transpose (Y.transpose.mul X.transpose)",
+      "ZarembaPowersOf7.Mat2Z.M_zero_merge": "∀ (x y : Int),   Eq (((ZarembaPowersOf7.Mat2Z.M x).mul (ZarembaPowersOf7.Mat2Z.M 0)).mul (ZarembaPowersOf7.Mat2Z.M y))     (ZarembaPowersOf7.Mat2Z.M (instHAdd.hAdd x y))",
+      "ZarembaPowersOf7.Mat2N.toZ_mul": "∀ (X Y : ZarembaPowersOf7.Mat2N), Eq (X.mul Y).toZ (X.toZ.mul Y.toZ)",
+      "ZarembaPowersOf7.wordFirstCol_eq_wordMatN": "∀ (w : List Nat),   Eq (ZarembaPowersOf7.wordFirstCol w)     { fst := (ZarembaPowersOf7.wordMatN w).a, snd := (ZarembaPowersOf7.wordMatN w).c }",
+      "ZarembaPowersOf7.wordMatN_append": "∀ (u v : List Nat),   Eq (ZarembaPowersOf7.wordMatN (instHAppendOfAppend.hAppend u v))     ((ZarembaPowersOf7.wordMatN u).mul (ZarembaPowersOf7.wordMatN v))",
+      "ZarembaPowersOf7.wordMatZ_append": "∀ (u v : List Int),   Eq (ZarembaPowersOf7.wordMatZ (instHAppendOfAppend.hAppend u v))     ((ZarembaPowersOf7.wordMatZ u).mul (ZarembaPowersOf7.wordMatZ v))",
+      "ZarembaPowersOf7.wordMatN_toZ": "∀ (w : List Nat), Eq (ZarembaPowersOf7.wordMatN w).toZ (ZarembaPowersOf7.wordMatZ (List.map Int.ofNat w))",
+      "ZarembaPowersOf7.wordMatN_reverse": "∀ (w : List Nat), Eq (ZarembaPowersOf7.wordMatN w.reverse) (ZarembaPowersOf7.wordMatN w).transpose",
+      "ZarembaPowersOf7.det_wordMatZ": "∀ (w : List Int), Eq (ZarembaPowersOf7.wordMatZ w).det (instHPow.hPow (-1) w.length)",
+      "ZarembaPowersOf7.det_wordMatN": "∀ (w : List Nat),   Eq     (instHSub.hSub (instHMul.hMul (ZarembaPowersOf7.wordMatN w).a.cast (ZarembaPowersOf7.wordMatN w).d.cast)       (instHMul.hMul (ZarembaPowersOf7.wordMatN w).b.cast (ZarembaPowersOf7.wordMatN w).c.cast))     (instHPow.hPow (-1) w.length)",
+      "ZarembaPowersOf7.coprime_wordMatN_firstCol": "∀ (w : List Nat), (ZarembaPowersOf7.wordMatN w).c.Coprime (ZarembaPowersOf7.wordMatN w).a",
+      "ZarembaPowersOf7.coprime_wordMatN_topRow": "∀ (w : List Nat), (ZarembaPowersOf7.wordMatN w).b.Coprime (ZarembaPowersOf7.wordMatN w).a",
+      "ZarembaPowersOf7.getLastD_append_cons_nat": "∀ (l₁ l₂ : List Nat) (a d : Nat),   Eq ((instHAppendOfAppend.hAppend l₁ (List.cons a l₂)).getLastD d) ((List.cons a l₂).getLastD d)",
+      "ZarembaPowersOf7.maxList_append": "∀ (u v : List Nat),   Eq (ZarembaPowersOf7.maxList (instHAppendOfAppend.hAppend u v))     (Nat.instMax.max (ZarembaPowersOf7.maxList u) (ZarembaPowersOf7.maxList v))",
+      "ZarembaPowersOf7.maxList_reverse": "∀ (w : List Nat), Eq (ZarembaPowersOf7.maxList w.reverse) (ZarembaPowersOf7.maxList w)",
+      "ZarembaPowersOf7.maxList_le_iff": "∀ {w : List Nat} {k : Nat},   Iff (instLENat.le (ZarembaPowersOf7.maxList w) k) (∀ (x : Nat), List.instMembership.mem w x → instLENat.le x k)",
+      "ZarembaPowersOf7.le_maxList_of_mem": "∀ {w : List Nat} {x : Nat}, List.instMembership.mem w x → instLENat.le x (ZarembaPowersOf7.maxList w)",
+      "ZarembaPowersOf7.oddPart_mul_two_pow": "∀ (n : Nat),   Eq (instHMul.hMul (ZarembaPowersOf7.oddPart n) (instHPow.hPow 2 (Finsupp.instFunLike.coe n.factorization 2))) n",
+      "ZarembaPowersOf7.odd_oddPart": "∀ {n : Nat}, instLTNat.lt 0 n → Odd (ZarembaPowersOf7.oddPart n)",
+      "ZarembaPowersOf7.oddPart_mul_pow_two": "∀ {c j : Nat}, Odd c → Eq (ZarembaPowersOf7.oddPart (instHMul.hMul c (instHPow.hPow 2 j))) c",
+      "ZarembaPowersOf7.wordMatN_pos_bounds": "∀ {w : List Nat},   (∀ (c : Nat), List.instMembership.mem w c → instLENat.le 1 c) →     And (instLENat.le 1 (ZarembaPowersOf7.wordMatN w).a)       (instLENat.le (ZarembaPowersOf7.wordMatN w).c (ZarembaPowersOf7.wordMatN w).a)",
+      "ZarembaPowersOf7.wordMatN_pos_c_pos": "∀ {w : List Nat}, ZarembaPowersOf7.IsPosWord w → instLENat.le 1 (ZarembaPowersOf7.wordMatN w).c",
+      "ZarembaPowersOf7.wordMatN_pos_c_lt_a_of_canonical": "∀ {w : List Nat},   ZarembaPowersOf7.IsCanonical w → instLTNat.lt (ZarembaPowersOf7.wordMatN w).c (ZarembaPowersOf7.wordMatN w).a",
+      "ZarembaPowersOf7.wordMatN_pos_c_lt_a_of_a_ge_two": "∀ {w : List Nat},   ZarembaPowersOf7.IsPosWord w →     instLENat.le 2 (ZarembaPowersOf7.wordMatN w).a →       instLTNat.lt (ZarembaPowersOf7.wordMatN w).c (ZarembaPowersOf7.wordMatN w).a",
+      "ZarembaPowersOf7.wordMatN_pos_b_bounds": "∀ {w : List Nat},   ZarembaPowersOf7.IsPosWord w →     instLENat.le 2 (ZarembaPowersOf7.wordMatN w).a →       And (instLENat.le 1 (ZarembaPowersOf7.wordMatN w).b)         (instLTNat.lt (ZarembaPowersOf7.wordMatN w).b (ZarembaPowersOf7.wordMatN w).a)",
+      "ZarembaPowersOf7.cfVal_eq_wordMatN": "∀ {w : List Nat},   (∀ (c : Nat), List.instMembership.mem w c → instLENat.le 1 c) →     Eq (ZarembaPowersOf7.cfVal w)       (instHDiv.hDiv (ZarembaPowersOf7.wordMatN w).c.cast (ZarembaPowersOf7.wordMatN w).a.cast)",
+      "ZarembaPowersOf7.cfEuclidAux_step": "∀ {k q a : Nat},   instLTNat.lt 0 q →     instLTNat.lt a q →       Eq (ZarembaPowersOf7.cfEuclidAux (instHAdd.hAdd (instHMul.hMul k q) a) q)         (List.cons k (ZarembaPowersOf7.cfEuclidAux q a))",
+      "ZarembaPowersOf7.cfEuclid_of_canonical": "∀ {w : List Nat},   ZarembaPowersOf7.IsCanonical w →     And (instLTNat.lt 0 (ZarembaPowersOf7.wordMatN w).c)       (And (instLTNat.lt (ZarembaPowersOf7.wordMatN w).c (ZarembaPowersOf7.wordMatN w).a)         (And ((ZarembaPowersOf7.wordMatN w).c.Coprime (ZarembaPowersOf7.wordMatN w).a)           (And (Eq (ZarembaPowersOf7.cfEuclid (ZarembaPowersOf7.wordMatN w).c (ZarembaPowersOf7.wordMatN w).a) w)             (Eq (ZarembaPowersOf7.cfVal w)               (instHDiv.hDiv (ZarembaPowersOf7.wordMatN w).c.cast (ZarembaPowersOf7.wordMatN w).a.cast)))))",
+      "ZarembaPowersOf7.wordMatN_cfEuclidAux": "∀ (y x : Nat),   instLTNat.lt 0 y →     instLTNat.lt y x →       And (ZarembaPowersOf7.IsCanonical (ZarembaPowersOf7.cfEuclidAux x y))         (And (Eq (instHMul.hMul (ZarembaPowersOf7.wordMatN (ZarembaPowersOf7.cfEuclidAux x y)).a (x.gcd y)) x)           (Eq (instHMul.hMul (ZarembaPowersOf7.wordMatN (ZarembaPowersOf7.cfEuclidAux x y)).c (x.gcd y)) y))",
+      "ZarembaPowersOf7.wordMatN_cfEuclid": "∀ {a q : Nat},   instLTNat.lt 0 a →     instLTNat.lt a q →       a.Coprime q →         And (ZarembaPowersOf7.IsCanonical (ZarembaPowersOf7.cfEuclid a q))           (And (Eq (ZarembaPowersOf7.wordMatN (ZarembaPowersOf7.cfEuclid a q)).a q)             (And (Eq (ZarembaPowersOf7.wordMatN (ZarembaPowersOf7.cfEuclid a q)).c a)               (Eq (ZarembaPowersOf7.cfVal (ZarembaPowersOf7.cfEuclid a q)) (instHDiv.hDiv a.cast q.cast))))",
+      "ZarembaPowersOf7.wordMatN_normalizeZerosAux": "∀ (acc rest : List Nat),   Eq (ZarembaPowersOf7.wordMatN (ZarembaPowersOf7.normalizeZerosAux acc rest))     (ZarembaPowersOf7.wordMatN (instHAppendOfAppend.hAppend acc.reverse rest))",
+      "ZarembaPowersOf7.wordMatN_normalizeZeros": "∀ (w : List Nat), Eq (ZarembaPowersOf7.wordMatN (ZarembaPowersOf7.normalizeZeros w)) (ZarembaPowersOf7.wordMatN w)",
+      "ZarembaPowersOf7.normalizeZeros_of_pos": "∀ {w : List Nat},   (∀ (x : Nat), List.instMembership.mem w x → instLENat.le 1 x) → Eq (ZarembaPowersOf7.normalizeZeros w) w",
+      "ZarembaPowersOf7.wordFirstCol_mergeTrailingOnesRev": "∀ (xs : List Nat),   Eq (ZarembaPowersOf7.wordFirstCol (ZarembaPowersOf7.mergeTrailingOnesRev xs).reverse)     (ZarembaPowersOf7.wordFirstCol xs.reverse)",
+      "ZarembaPowersOf7.wordFirstCol_canonicalize": "∀ (w : List Nat), Eq (ZarembaPowersOf7.wordFirstCol (ZarembaPowersOf7.canonicalize w)) (ZarembaPowersOf7.wordFirstCol w)",
+      "ZarembaPowersOf7.wordMatN_firstCol_canonicalize": "∀ (w : List Nat),   And (Eq (ZarembaPowersOf7.wordMatN (ZarembaPowersOf7.canonicalize w)).a (ZarembaPowersOf7.wordMatN w).a)     (Eq (ZarembaPowersOf7.wordMatN (ZarembaPowersOf7.canonicalize w)).c (ZarembaPowersOf7.wordMatN w).c)",
+      "ZarembaPowersOf7.canonicalize_of_isCanonical": "∀ {w : List Nat}, ZarembaPowersOf7.IsCanonical w → Eq (ZarembaPowersOf7.canonicalize w) w",
+      "ZarembaPowersOf7.posWord_eq_canonical_or_other": "∀ {w : List Nat} {a q : Nat},   ZarembaPowersOf7.IsPosWord w →     Eq (ZarembaPowersOf7.wordMatN w).a q →       Eq (ZarembaPowersOf7.wordMatN w).c a →         instLTNat.lt a q →           Or (Eq w (ZarembaPowersOf7.cfEuclid a q))             (Eq w (ZarembaPowersOf7.otherExpansion (ZarembaPowersOf7.cfEuclid a q)))",
+      "ZarembaPowersOf7.canonicalize_eq_cfEuclid": "∀ {w : List Nat},   ZarembaPowersOf7.IsPosWord w →     instLENat.le 2 (ZarembaPowersOf7.wordMatN w).a →       And (ZarembaPowersOf7.IsCanonical (ZarembaPowersOf7.canonicalize w))         (Eq (ZarembaPowersOf7.canonicalize w)           (ZarembaPowersOf7.cfEuclid (ZarembaPowersOf7.wordMatN w).c (ZarembaPowersOf7.wordMatN w).a))",
+      "ZarembaPowersOf7.convergentDenomsAux_eq_map_prefix": "∀ (qPrev qCurr : Nat) (w u v : List Nat),   Eq w (instHAppendOfAppend.hAppend u v) →     Ne u List.nil →       Eq qPrev (ZarembaPowersOf7.wordMatN List.nil).b →         Eq qCurr (ZarembaPowersOf7.wordMatN List.nil).a →           List.instMembership.mem (ZarembaPowersOf7.convergentDenoms w) (ZarembaPowersOf7.wordMatN u).a",
+      "ZarembaPowersOf7.normalizeZerosAux_of_pos_append": "∀ {acc u v : List Nat},   (∀ (h : Nat) (t : List Nat), Eq acc (List.cons h t) → instLENat.le 1 h) →     (∀ (x : Nat), List.instMembership.mem u x → instLENat.le 1 x) →       Eq (ZarembaPowersOf7.normalizeZerosAux acc (instHAppendOfAppend.hAppend u v))         (ZarembaPowersOf7.normalizeZerosAux (instHAppendOfAppend.hAppend u.reverse acc) v)",
+      "ZarembaPowersOf7.normalizeZerosAux_of_pos": "∀ {acc rest : List Nat},   (∀ (h : Nat) (t : List Nat), Eq acc (List.cons h t) → instLENat.le 1 h) →     (∀ (x : Nat), List.instMembership.mem rest x → instLENat.le 1 x) →       Eq (ZarembaPowersOf7.normalizeZerosAux acc rest) (instHAppendOfAppend.hAppend acc.reverse rest)",
+      "ZarembaPowersOf7.foldWord_eq_of_ge_two": "∀ {init : List Nat} {last z : Nat},   (∀ (x : Nat), List.instMembership.mem init x → instLENat.le 1 x) →     instLENat.le 2 last →       instLENat.le 2 z →         Eq (ZarembaPowersOf7.foldWord (instHAppendOfAppend.hAppend init (List.cons last List.nil)) z)           (instHAppendOfAppend.hAppend             (instHAppendOfAppend.hAppend init               (List.cons last                 (List.cons (instHSub.hSub z 1) (List.cons 1 (List.cons (instHSub.hSub last 1) List.nil)))))             init.reverse)",
+      "ZarembaPowersOf7.foldWord_eq_of_z_one_ge_two": "∀ {init : List Nat} {last : Nat},   (∀ (x : Nat), List.instMembership.mem init x → instLENat.le 1 x) →     instLENat.le 2 last →       Eq (ZarembaPowersOf7.foldWord (instHAppendOfAppend.hAppend init (List.cons last List.nil)) 1)         (instHAppendOfAppend.hAppend           (instHAppendOfAppend.hAppend init             (List.cons (instHAdd.hAdd last 1) (List.cons (instHSub.hSub last 1) List.nil)))           init.reverse)",
+      "ZarembaPowersOf7.foldWord_eq_of_ge_two_last_one": "∀ {init2 : List Nat} {pen z : Nat},   (∀ (x : Nat), List.instMembership.mem init2 x → instLENat.le 1 x) →     instLENat.le 1 pen →       instLENat.le 2 z →         Eq (ZarembaPowersOf7.foldWord (instHAppendOfAppend.hAppend init2 (List.cons pen (List.cons 1 List.nil))) z)           (instHAppendOfAppend.hAppend             (instHAppendOfAppend.hAppend init2               (List.cons pen (List.cons 1 (List.cons (instHSub.hSub z 1) (List.cons (instHAdd.hAdd 1 pen) List.nil)))))             init2.reverse)",
+      "ZarembaPowersOf7.foldWord_eq_of_z_one_last_one": "∀ {init2 : List Nat} {pen : Nat},   (∀ (x : Nat), List.instMembership.mem init2 x → instLENat.le 1 x) →     instLENat.le 1 pen →       Eq (ZarembaPowersOf7.foldWord (instHAppendOfAppend.hAppend init2 (List.cons pen (List.cons 1 List.nil))) 1)         (instHAppendOfAppend.hAppend           (instHAppendOfAppend.hAppend init2 (List.cons pen (List.cons (instHAdd.hAdd 2 pen) List.nil))) init2.reverse)",
+      "ZarembaPowersOf7.wordMatZ_foldWord": "∀ {w : List Nat} {z : Nat},   ZarembaPowersOf7.IsPosWord w →     instLENat.le 1 z →       Eq (ZarembaPowersOf7.wordMatN (ZarembaPowersOf7.foldWord w z)).toZ         (((ZarembaPowersOf7.wordMatN w).toZ.mul { a := z.cast, b := -1, c := 1, d := 0 }).mul           (ZarembaPowersOf7.wordMatN w).toZ.transpose)",
+      "ZarembaPowersOf7.lemma3_classical_fold": "∀ {w : List Nat} {a q z : Nat},   ZarembaPowersOf7.IsPosWord w →     Eq (ZarembaPowersOf7.wordMatN w).a q →       Eq (ZarembaPowersOf7.wordMatN w).c a →         instLENat.le 2 q →           instLENat.le 1 z →             And (ZarembaPowersOf7.IsPosWord (ZarembaPowersOf7.foldWord w z))               (And                 (Eq (ZarembaPowersOf7.wordMatN (ZarembaPowersOf7.foldWord w z)).a (instHMul.hMul z (instHPow.hPow q 2)))                 (And                   (Eq (ZarembaPowersOf7.wordMatN (ZarembaPowersOf7.foldWord w z)).c.cast                     (instHAdd.hAdd (instHMul.hMul (instHMul.hMul z.cast a.cast) q.cast) (instHPow.hPow (-1) w.length)))                   (And (instLTNat.lt 0 (ZarembaPowersOf7.wordMatN (ZarembaPowersOf7.foldWord w z)).c)                     (And                       (instLTNat.lt (ZarembaPowersOf7.wordMatN (ZarembaPowersOf7.foldWord w z)).c                         (instHMul.hMul z (instHPow.hPow q 2)))                       (And                         ((ZarembaPowersOf7.wordMatN (ZarembaPowersOf7.foldWord w z)).c.Coprime                           (instHMul.hMul z (instHPow.hPow q 2)))                         (Eq (ZarembaPowersOf7.cfVal (ZarembaPowersOf7.foldWord w z))                           (instHAdd.hAdd (instHDiv.hDiv a.cast q.cast)                             (instHDiv.hDiv (instHPow.hPow (-1) w.length)                               (instHMul.hMul z.cast (instHPow.hPow q.cast 2))))))))))",
+      "ZarembaPowersOf7.lemma3_classical_fold_max": "∀ {init : List Nat} {last z : Nat},   (∀ (x : Nat), List.instMembership.mem init x → instLENat.le 1 x) →     instLENat.le 2 last →       instLENat.le 1 z →         And           (instLENat.le 2 z →             Eq               (ZarembaPowersOf7.maxList                 (ZarembaPowersOf7.foldWord (instHAppendOfAppend.hAppend init (List.cons last List.nil)) z))               (Nat.instMax.max (ZarembaPowersOf7.maxList (instHAppendOfAppend.hAppend init (List.cons last List.nil)))                 (instHSub.hSub z 1)))           (Eq z 1 →             Eq               (ZarembaPowersOf7.maxList                 (ZarembaPowersOf7.foldWord (instHAppendOfAppend.hAppend init (List.cons last List.nil)) 1))               (Nat.instMax.max (ZarembaPowersOf7.maxList init) (instHAdd.hAdd last 1)))",
+      "ZarembaPowersOf7.lemma3_twisted_fold_iff": "∀ {w : List Nat} {a q z A : Nat},   ZarembaPowersOf7.IsPosWord w →     Eq (ZarembaPowersOf7.wordMatN w).a q →       Eq (ZarembaPowersOf7.wordMatN w).c a →         instLENat.le 2 q →           instLENat.le 2 z →             Iff               (Exists fun u =>                 And (ZarembaPowersOf7.IsPosWord u)                   (And                     (Eq (ZarembaPowersOf7.wordMatN (instHAppendOfAppend.hAppend w u)).a                       (instHMul.hMul z (instHPow.hPow q 2)))                     (Eq (ZarembaPowersOf7.wordMatN (instHAppendOfAppend.hAppend w u)).c A)))               (Exists fun t =>                 And (instLENat.le 1 t)                   (And                     (instLTNat.lt (instHMul.hMul t (instHAdd.hAdd q (ZarembaPowersOf7.wordMatN w).b))                       (instHMul.hMul z q))                     (And (t.Coprime (instHMul.hMul z q))                       (Eq A.cast                         (instHSub.hSub (instHMul.hMul (instHMul.hMul a.cast z.cast) q.cast)                           (instHMul.hMul t.cast                             (instHSub.hSub (instHMul.hMul a.cast (ZarembaPowersOf7.wordMatN w).b.cast)                               (instHMul.hMul (ZarembaPowersOf7.wordMatN w).d.cast q.cast))))))))",
+      "ZarembaPowersOf7.lemma3_twisted_fold_tail": "∀ {w u : List Nat} {a q z t A : Nat},   ZarembaPowersOf7.IsPosWord w →     ZarembaPowersOf7.IsPosWord u →       Eq (ZarembaPowersOf7.wordMatN w).a q →         Eq (ZarembaPowersOf7.wordMatN w).c a →           instLENat.le 2 q →             Eq (ZarembaPowersOf7.wordMatN (instHAppendOfAppend.hAppend w u)).a (instHMul.hMul z (instHPow.hPow q 2)) →               Eq (ZarembaPowersOf7.wordMatN (instHAppendOfAppend.hAppend w u)).c A →                 Eq A.cast                     (instHSub.hSub (instHMul.hMul (instHMul.hMul a.cast z.cast) q.cast)                       (instHMul.hMul t.cast                         (instHSub.hSub (instHMul.hMul a.cast (ZarembaPowersOf7.wordMatN w).b.cast)                           (instHMul.hMul (ZarembaPowersOf7.wordMatN w).d.cast q.cast)))) →                   And                     (Eq (ZarembaPowersOf7.wordMatN u).a                       (instHSub.hSub (instHMul.hMul z q) (instHMul.hMul t (ZarembaPowersOf7.wordMatN w).b)))                     (And (Eq (ZarembaPowersOf7.wordMatN u).c (instHMul.hMul t q))                       (And                         (Eq (u.headD 0)                           (instHDiv.hDiv                             (instHSub.hSub (instHMul.hMul z q) (instHMul.hMul t (ZarembaPowersOf7.wordMatN w).b))                             (instHMul.hMul t q)))                         (Eq (u.headD 0).cast                           (Int.floor                             (instHSub.hSub (instHDiv.hDiv z.cast t.cast)                               (instHDiv.hDiv (ZarembaPowersOf7.wordMatN w).b.cast q.cast))))))",
+      "ZarembaPowersOf7.lemma3_obstruction_t1": "∀ {w : List Nat} {q j : Nat},   ZarembaPowersOf7.IsPosWord w →     Eq (ZarembaPowersOf7.wordMatN w).a q →       instLENat.le 2 q →         instLENat.le 1 j →           And             (Eq               (instHDiv.hDiv                 (instHSub.hSub (instHMul.hMul (instHPow.hPow 7 j) q) (instHMul.hMul 1 (ZarembaPowersOf7.wordMatN w).b))                 (instHMul.hMul 1 q))               (instHSub.hSub (instHPow.hPow 7 j) 1))             (instLENat.le 6 (instHSub.hSub (instHPow.hPow 7 j) 1))",
+      "ZarembaPowersOf7.lemma3_obstruction_bound5_t": "∀ {w : List Nat} {q j t : Nat},   ZarembaPowersOf7.IsPosWord w →     Eq (ZarembaPowersOf7.wordMatN w).a q →       instLENat.le 2 q →         instLENat.le 1 j →           instLENat.le 1 t →             instLTNat.lt (instHMul.hMul t (instHAdd.hAdd q (ZarembaPowersOf7.wordMatN w).b))                 (instHMul.hMul (instHPow.hPow 7 j) q) →               instLENat.le                   (instHDiv.hDiv                     (instHSub.hSub (instHMul.hMul (instHPow.hPow 7 j) q)                       (instHMul.hMul t (ZarembaPowersOf7.wordMatN w).b))                     (instHMul.hMul t q))                   5 →                 And (instLTNat.lt (instHPow.hPow 7 (instHSub.hSub j 1)) t)                   (And (instLENat.le 2 t)                     (And                       (Rat.instLT.lt                         (instHDiv.hDiv (instHPow.hPow 7 j)                           (instHAdd.hAdd 6 (instHDiv.hDiv (ZarembaPowersOf7.wordMatN w).b.cast q.cast)))                         t.cast)                       (Rat.instLT.lt (instHDiv.hDiv (instHPow.hPow 7 j) 7)                         (instHDiv.hDiv (instHPow.hPow 7 j)                           (instHAdd.hAdd 6 (instHDiv.hDiv (ZarembaPowersOf7.wordMatN w).b.cast q.cast))))))",
+      "ZarembaPowersOf7.mem_canonicalize_foldWord_sub_one": "∀ {w : List Nat} {z : Nat},   ZarembaPowersOf7.IsPosWord w →     instLENat.le 2 (ZarembaPowersOf7.wordMatN w).a →       instLENat.le 2 z →         List.instMembership.mem (ZarembaPowersOf7.canonicalize (ZarembaPowersOf7.foldWord w z)) (instHSub.hSub z 1)",
+      "ZarembaPowersOf7.lemma3_no_classical_fold_odd_power_7": "∀ {w : List Nat} {a q z n : Nat},   ZarembaPowersOf7.IsPosWord w →     Eq (ZarembaPowersOf7.wordMatN w).a q →       Eq (ZarembaPowersOf7.wordMatN w).c a →         instLENat.le 2 q →           instLENat.le 1 z →             Odd n →               Eq (instHMul.hMul z (instHPow.hPow q 2)) (instHPow.hPow 7 n) →                 instLENat.le 6                   (ZarembaPowersOf7.maxQuot (ZarembaPowersOf7.wordMatN (ZarembaPowersOf7.foldWord w z)).c                     (instHPow.hPow 7 n))",
+      "ZarembaPowersOf7.hasZarembaWitness_of_hasS1Witness": "∀ {q k : Nat}, ZarembaPowersOf7.HasS1Witness q k → ZarembaPowersOf7.HasZarembaWitness q k",
+      "ZarembaPowersOf7.hasZarembaWitness_of_hasS2Witness": "∀ {q k : Nat}, ZarembaPowersOf7.HasS2Witness q k → ZarembaPowersOf7.HasZarembaWitness q k",
+      "ZarembaPowersOf7.prop4_s1_preservation": "∀ {w : List Nat} {k z : Nat},   ZarembaPowersOf7.IsS1 w k →     instLENat.le 3 k →       instLENat.le 1 z →         instLENat.le z (instHAdd.hAdd k 1) →           And (ZarembaPowersOf7.IsS1 (ZarembaPowersOf7.foldWord w z) k)             (And (Eq (ZarembaPowersOf7.canonicalize (ZarembaPowersOf7.foldWord w z)) (ZarembaPowersOf7.foldWord w z))               (And (Eq ((ZarembaPowersOf7.foldWord w z).headD 0) (w.headD 0))                 (And (Eq ((ZarembaPowersOf7.foldWord w z).getLastD 0) (w.headD 0))                   (Eq (ZarembaPowersOf7.wordMatN (ZarembaPowersOf7.foldWord w z)).a                     (instHMul.hMul z (instHPow.hPow (ZarembaPowersOf7.wordMatN w).a 2))))))",
+      "ZarembaPowersOf7.prop4_s1_doubling_base": "∀ {q k : Nat},   instLENat.le 3 k →     ZarembaPowersOf7.HasS1Witness q k →       ∀ (j : Nat), ZarembaPowersOf7.HasS1Witness (instHPow.hPow q (instHPow.hPow 2 j)) k",
+      "ZarembaPowersOf7.prop4_s1_doubling": "∀ {c k : Nat},   instLENat.le 3 k →     ZarembaPowersOf7.HasS1Witness (instHPow.hPow 7 c) k →       ∀ (j : Nat), ZarembaPowersOf7.HasS1Witness (instHPow.hPow 7 (instHMul.hMul c (instHPow.hPow 2 j))) k",
+      "ZarembaPowersOf7.prop4_s2_preservation": "∀ {w : List Nat} {k : Nat},   ZarembaPowersOf7.IsS2 w k →     And (ZarembaPowersOf7.IsS2 (ZarembaPowersOf7.canonicalize (ZarembaPowersOf7.foldWord w 1)) k)       (Eq (ZarembaPowersOf7.wordMatN (ZarembaPowersOf7.canonicalize (ZarembaPowersOf7.foldWord w 1))).a         (instHPow.hPow (ZarembaPowersOf7.wordMatN w).a 2))",
+      "ZarembaPowersOf7.prop4_s2_doubling_base": "∀ {q k : Nat},   ZarembaPowersOf7.HasS2Witness q k → ∀ (j : Nat), ZarembaPowersOf7.HasS2Witness (instHPow.hPow q (instHPow.hPow 2 j)) k",
+      "ZarembaPowersOf7.prop4_s2_doubling": "∀ {c k : Nat},   ZarembaPowersOf7.HasS2Witness (instHPow.hPow 7 c) k →     ∀ (j : Nat), ZarembaPowersOf7.HasS2Witness (instHPow.hPow 7 (instHMul.hMul c (instHPow.hPow 2 j))) k",
+      "ZarembaPowersOf7.base_witness_7_s1_6": "ZarembaPowersOf7.HasS1Witness (instHPow.hPow 7 1) 6",
+      "ZarembaPowersOf7.prop4_bound6_s1_all_powers_of_7": "∀ (n : Nat), instLENat.le 1 n → ZarembaPowersOf7.HasS1Witness (instHPow.hPow 7 n) 6",
+      "ZarembaPowersOf7.prop4_bound6_closure_all_powers_of_7": "∀ (n : Nat), instLENat.le 1 n → ZarembaPowersOf7.HasZarembaWitness (instHPow.hPow 7 n) 6",
+      "ZarembaPowersOf7.isS1_of_checkS1Witness": "∀ {q a k : Nat} {w : List Nat},   Eq (ZarembaPowersOf7.checkS1Witness q a k w) Bool.true →     And (ZarembaPowersOf7.IsS1 w k)       (And (Eq (ZarembaPowersOf7.wordMatN w).a q)         (And (Eq (ZarembaPowersOf7.wordMatN w).c a)           (And (instLTNat.lt 0 a)             (And (instLTNat.lt a q)               (And (a.Coprime q)                 (And (Eq (ZarembaPowersOf7.cfEuclid a q) w) (instLENat.le (ZarembaPowersOf7.maxQuot a q) k)))))))",
+      "ZarembaPowersOf7.canonWitness_of_checkCanonWitness": "∀ {q a k : Nat} {w : List Nat},   Eq (ZarembaPowersOf7.checkCanonWitness q a k w) Bool.true →     And (ZarembaPowersOf7.IsCanonical w)       (And (Eq (ZarembaPowersOf7.wordMatN w).a q)         (And (Eq (ZarembaPowersOf7.wordMatN w).c a)           (And (instLTNat.lt 0 a)             (And (instLTNat.lt a q)               (And (a.Coprime q)                 (And (Eq (ZarembaPowersOf7.cfEuclid a q) w) (instLENat.le (ZarembaPowersOf7.maxQuot a q) k)))))))",
+      "ZarembaPowersOf7.bound5S1Table_all_valid": "Eq   (ZarembaPowersOf7.bound5S1Table.all fun row =>     ZarembaPowersOf7.checkS1Witness (instHPow.hPow 7 row.fst) row.snd.fst 5 row.snd.snd)   Bool.true",
+      "ZarembaPowersOf7.bound5S1Table_stats": "And   (Eq (List.map (fun r => r.snd.snd.length) ZarembaPowersOf7.bound5S1Table)     (List.cons 2       (List.cons 5         (List.cons 9           (List.cons 13             (List.cons 22               (List.cons 23                 (List.cons 32                   (List.cons 38                     (List.cons 41                       (List.cons 46                         (List.cons 51                           (List.cons 49                             (List.cons 59                               (List.cons 68                                 (List.cons 69                                   (List.cons 61                                     (List.cons 73                                       (List.cons 73                                         (List.cons 83 (List.cons 90 (List.cons 90 List.nil))))))))))))))))))))))   (And (Eq (List.map (fun r => r.snd.snd.length) ZarembaPowersOf7.bound5S1Table).sum 997)     (And (Eq (List.map (fun r => List.count 1 r.snd.snd) ZarembaPowersOf7.bound5S1Table).sum 422)       (And (Eq (List.map (fun r => List.count 2 r.snd.snd) ZarembaPowersOf7.bound5S1Table).sum 224)         (And (Eq (List.map (fun r => List.count 3 r.snd.snd) ZarembaPowersOf7.bound5S1Table).sum 153)           (And (Eq (List.map (fun r => List.count 4 r.snd.snd) ZarembaPowersOf7.bound5S1Table).sum 126)             (Eq (List.map (fun r => List.count 5 r.snd.snd) ZarembaPowersOf7.bound5S1Table).sum 72))))))",
+      "ZarembaPowersOf7.bound5S1Table_twoStep_convergents": "Eq ZarembaPowersOf7.twoStepFoldCheck Bool.true",
+      "ZarembaPowersOf7.hasS1Witness_bound5_odd_le_41": "∀ {c : Nat}, Odd c → instLENat.le c 41 → ZarembaPowersOf7.HasS1Witness (instHPow.hPow 7 c) 5",
+      "ZarembaPowersOf7.bound5N43Table_all_valid": "Eq (ZarembaPowersOf7.bound5N43Table.all ZarembaPowersOf7.checkN43Row) Bool.true",
+      "ZarembaPowersOf7.bound5N43Table_stats": "And (Eq ZarembaPowersOf7.bound5N43Table.length 47)   (And (Eq (List.filter (fun r => r.isRouteA) ZarembaPowersOf7.bound5N43Table).length 34)     (And (Eq (List.filter (fun r => r.isRouteA.not) ZarembaPowersOf7.bound5N43Table).length 13)       (And         (Eq           (List.filter               (fun r => (instBEqOfDecidableEq.beq (r.w.headD 0) 5).and (instBEqOfDecidableEq.beq (r.w.getLastD 0) 2))               ZarembaPowersOf7.bound5N43Table).length           20)         (And           (Eq             (List.filter                 (fun r => (instBEqOfDecidableEq.beq (r.w.headD 0) 5).and (instBEqOfDecidableEq.beq (r.w.getLastD 0) 3))                 ZarembaPowersOf7.bound5N43Table).length             10)           (And             (Eq               (List.filter                   (fun r =>                     (instBEqOfDecidableEq.beq (r.w.headD 0) 5).and (instBEqOfDecidableEq.beq (r.w.getLastD 0) 4))                   ZarembaPowersOf7.bound5N43Table).length               10)             (And               (Eq                 (List.filter                     (fun r =>                       (instBEqOfDecidableEq.beq (r.w.headD 0) 5).and (instBEqOfDecidableEq.beq (r.w.getLastD 0) 5))                     ZarembaPowersOf7.bound5N43Table).length                 7)               (And (Eq (List.map (fun r => r.w.length) ZarembaPowersOf7.bound5N43Table).sum 4632)                 (And (Eq (List.map (fun r => List.count 1 r.w) ZarembaPowersOf7.bound5N43Table).sum 2032)                   (And (Eq (List.map (fun r => List.count 2 r.w) ZarembaPowersOf7.bound5N43Table).sum 1042)                     (And (Eq (List.map (fun r => List.count 3 r.w) ZarembaPowersOf7.bound5N43Table).sum 694)                       (And (Eq (List.map (fun r => List.count 4 r.w) ZarembaPowersOf7.bound5N43Table).sum 465)                         (Eq (List.map (fun r => List.count 5 r.w) ZarembaPowersOf7.bound5N43Table).sum 399))))))))))))",
+      "ZarembaPowersOf7.bound5N43Table_every_valid_not_s1": "∀ (r : ZarembaPowersOf7.N43Witness),   List.instMembership.mem ZarembaPowersOf7.bound5N43Table r →     And (instLTNat.lt 0 r.a)       (And (instLTNat.lt r.a (instHPow.hPow 7 43))         (And (r.a.Coprime (instHPow.hPow 7 43))           (And (Eq (ZarembaPowersOf7.cfEuclid r.a (instHPow.hPow 7 43)) r.w)             (And (instLENat.le (ZarembaPowersOf7.maxQuot r.a (instHPow.hPow 7 43)) 5)               (Not (ZarembaPowersOf7.IsS1 (ZarembaPowersOf7.cfEuclid r.a (instHPow.hPow 7 43)) 5))))))",
+      "ZarembaPowersOf7.thm1_bound5_odd_part_le_41": "∀ (c j : Nat),   Odd c →     instLENat.le c 41 →       And (ZarembaPowersOf7.HasS1Witness (instHPow.hPow 7 (instHMul.hMul c (instHPow.hPow 2 j))) 5)         (ZarembaPowersOf7.HasZarembaWitness (instHPow.hPow 7 (instHMul.hMul c (instHPow.hPow 2 j))) 5)",
+      "ZarembaPowersOf7.thm1_bound5_n43": "ZarembaPowersOf7.HasZarembaWitness (instHPow.hPow 7 43) 5",
+      "ZarembaPowersOf7.thm1_bound5_powers_of_7": "∀ (n : Nat),   instLENat.le 1 n →     Or (instLENat.le (ZarembaPowersOf7.oddPart n) 41) (Eq n 43) →       ZarembaPowersOf7.HasZarembaWitness (instHPow.hPow 7 n) 5",
+      "ZarembaPowersOf7.thm1_bound5_all_le_44": "∀ (n : Nat), instLENat.le 1 n → instLENat.le n 44 → ZarembaPowersOf7.HasZarembaWitness (instHPow.hPow 7 n) 5",
+      "ZarembaPowersOf7.bound4S1Table_all_valid": "Eq   (ZarembaPowersOf7.bound4S1Table.all fun r =>     ZarembaPowersOf7.checkS1Witness (instHPow.hPow 7 r.fst) r.snd.fst 4 r.snd.snd)   Bool.true",
+      "ZarembaPowersOf7.hasS1Witness_bound4_odd_le_15": "∀ {c : Nat}, Odd c → instLENat.le c 15 → ZarembaPowersOf7.HasS1Witness (instHPow.hPow 7 c) 4",
+      "ZarembaPowersOf7.prop2_bound4_powers_of_7": "∀ (n : Nat),   instLENat.le 1 n →     instLENat.le (ZarembaPowersOf7.oddPart n) 15 → ZarembaPowersOf7.HasZarembaWitness (instHPow.hPow 7 n) 4",
+      "ZarembaPowersOf7.prop2_bound4_all_le_16": "∀ (n : Nat), instLENat.le 1 n → instLENat.le n 16 → ZarembaPowersOf7.HasZarembaWitness (instHPow.hPow 7 n) 4",
+      "ZarembaPowersOf7.isS2_of_checkS2Witness": "∀ {q a k : Nat} {w : List Nat},   Eq (ZarembaPowersOf7.checkS2Witness q a k w) Bool.true →     And (ZarembaPowersOf7.IsS2 w k) (And (Eq (ZarembaPowersOf7.wordMatN w).a q) (Eq (ZarembaPowersOf7.wordMatN w).c a))",
+      "ZarembaPowersOf7.bound3S2Table_all_valid": "Eq   (ZarembaPowersOf7.bound3S2Table.all fun r =>     ZarembaPowersOf7.checkS2Witness (instHPow.hPow 7 r.fst) r.snd.fst 3 r.snd.snd)   Bool.true",
+      "ZarembaPowersOf7.komatsu_seed_5_7": "ZarembaPowersOf7.HasZarembaWitness (instHPow.hPow 7 1) 3",
+      "ZarembaPowersOf7.komatsu_seed_30_49": "ZarembaPowersOf7.HasS2Witness (instHPow.hPow 7 2) 3",
+      "ZarembaPowersOf7.hasS2Witness_bound3_odd_3_to_13": "∀ {c : Nat}, Odd c → instLENat.le 3 c → instLENat.le c 13 → ZarembaPowersOf7.HasS2Witness (instHPow.hPow 7 c) 3",
+      "ZarembaPowersOf7.prop2_bound3_powers_of_7": "∀ (n : Nat),   instLENat.le 1 n →     instLENat.le (ZarembaPowersOf7.oddPart n) 13 → ZarembaPowersOf7.HasZarembaWitness (instHPow.hPow 7 n) 3",
+      "ZarembaPowersOf7.prop2_bound3_all_le_14": "∀ (n : Nat), instLENat.le 1 n → instLENat.le n 14 → ZarembaPowersOf7.HasZarembaWitness (instHPow.hPow 7 n) 3",
+      "ZarembaPowersOf7.hasS1Witness_mono": "∀ {q k₁ k₂ : Nat}, instLENat.le k₁ k₂ → ZarembaPowersOf7.HasS1Witness q k₁ → ZarembaPowersOf7.HasS1Witness q k₂",
+      "ZarembaPowersOf7.bound3Seed15Word_valid": "Eq (ZarembaPowersOf7.checkS2Witness (instHPow.hPow 7 15) 2934154380156 3 ZarembaPowersOf7.bound3Seed15Word) Bool.true",
+      "ZarembaPowersOf7.bound3Seed17Word_valid": "Eq (ZarembaPowersOf7.checkS1Witness (instHPow.hPow 7 17) 96358713938786 3 ZarembaPowersOf7.bound3Seed17Word) Bool.true",
+      "ZarembaPowersOf7.prop2_bound3_seed_7_pow_15_s2": "And (instLTNat.lt 0 2934154380156)   (And (instLTNat.lt 2934154380156 (instHPow.hPow 7 15))     (And (Nat.Coprime 2934154380156 (instHPow.hPow 7 15))       (And (Eq (ZarembaPowersOf7.maxQuot 2934154380156 (instHPow.hPow 7 15)) 3)         (And (ZarembaPowersOf7.IsS2 (ZarembaPowersOf7.cfEuclid 2934154380156 (instHPow.hPow 7 15)) 3)           (And (Eq (ZarembaPowersOf7.cfEuclid 2934154380156 (instHPow.hPow 7 15)).length 44)             (And (ZarembaPowersOf7.HasS2Witness (instHPow.hPow 7 15) 3)               (ZarembaPowersOf7.HasZarembaWitness (instHPow.hPow 7 15) 3)))))))",
+      "ZarembaPowersOf7.prop2_bound3_seed_7_pow_17_s1": "And (instLTNat.lt 0 96358713938786)   (And (instLTNat.lt 96358713938786 (instHPow.hPow 7 17))     (And (Nat.Coprime 96358713938786 (instHPow.hPow 7 17))       (And (Eq (ZarembaPowersOf7.maxQuot 96358713938786 (instHPow.hPow 7 17)) 3)         (And (ZarembaPowersOf7.IsS1 (ZarembaPowersOf7.cfEuclid 96358713938786 (instHPow.hPow 7 17)) 3)           (And (Eq (ZarembaPowersOf7.cfEuclid 96358713938786 (instHPow.hPow 7 17)).length 43)             (And (ZarembaPowersOf7.HasS1Witness (instHPow.hPow 7 17) 3)               (ZarembaPowersOf7.HasZarembaWitness (instHPow.hPow 7 17) 3)))))))",
+      "ZarembaPowersOf7.prop2_bound3_doubling_15": "∀ (j : Nat),   And (ZarembaPowersOf7.HasS2Witness (instHPow.hPow 7 (instHMul.hMul 15 (instHPow.hPow 2 j))) 3)     (ZarembaPowersOf7.HasZarembaWitness (instHPow.hPow 7 (instHMul.hMul 15 (instHPow.hPow 2 j))) 3)",
+      "ZarembaPowersOf7.prop2_bound3_doubling_17": "∀ (j : Nat),   And (ZarembaPowersOf7.HasS1Witness (instHPow.hPow 7 (instHMul.hMul 17 (instHPow.hPow 2 j))) 3)     (ZarembaPowersOf7.HasZarembaWitness (instHPow.hPow 7 (instHMul.hMul 17 (instHPow.hPow 2 j))) 3)",
+      "ZarembaPowersOf7.prop2_bound3_powers_of_7_odd_part_le_17": "∀ (n : Nat),   instLENat.le 1 n →     instLENat.le (ZarembaPowersOf7.oddPart n) 17 → ZarembaPowersOf7.HasZarembaWitness (instHPow.hPow 7 n) 3",
+      "ZarembaPowersOf7.prop2_bound3_all_le_18": "∀ (n : Nat), instLENat.le 1 n → instLENat.le n 18 → ZarembaPowersOf7.HasZarembaWitness (instHPow.hPow 7 n) 3",
+      "ZarembaPowersOf7.hasS1Witness_bound4_odd_le_17": "∀ {c : Nat}, Odd c → instLENat.le c 17 → ZarembaPowersOf7.HasS1Witness (instHPow.hPow 7 c) 4",
+      "ZarembaPowersOf7.prop2_bound4_odd_part_le_17": "∀ (c j : Nat),   Odd c →     instLENat.le c 17 →       And (ZarembaPowersOf7.HasS1Witness (instHPow.hPow 7 (instHMul.hMul c (instHPow.hPow 2 j))) 4)         (ZarembaPowersOf7.HasZarembaWitness (instHPow.hPow 7 (instHMul.hMul c (instHPow.hPow 2 j))) 4)",
+      "ZarembaPowersOf7.prop2_bound4_powers_of_7_odd_part_le_17": "∀ (n : Nat),   instLENat.le 1 n →     instLENat.le (ZarembaPowersOf7.oddPart n) 17 → ZarembaPowersOf7.HasZarembaWitness (instHPow.hPow 7 n) 4",
+      "ZarembaPowersOf7.prop2_bound4_all_le_18": "∀ (n : Nat), instLENat.le 1 n → instLENat.le n 18 → ZarembaPowersOf7.HasZarembaWitness (instHPow.hPow 7 n) 4",
+      "ZarembaPowersOf7.bound2_canonical_tail_bounds": "∀ {u : List Nat},   ZarembaPowersOf7.IsCanonical u →     instLENat.le (ZarembaPowersOf7.maxList u) 2 →       And (instLENat.le 1 (ZarembaPowersOf7.wordMatN u).c)         (And (instLENat.le 2 (ZarembaPowersOf7.wordMatN u).a)           (And             (instLENat.le (instHMul.hMul 4 (ZarembaPowersOf7.wordMatN u).c)               (instHMul.hMul 3 (ZarembaPowersOf7.wordMatN u).a))             (instLENat.le (instHMul.hMul 4 (ZarembaPowersOf7.wordMatN u).a)               (instHMul.hMul 11 (ZarembaPowersOf7.wordMatN u).c))))",
+      "ZarembaPowersOf7.collectBound2Aux_complete": "∀ {Q : Nat},   Nat.instDvd.dvd 7 Q →     ∀ (fuel : Nat) (w u acc res : List Nat),       ZarembaPowersOf7.IsCanonical (instHAppendOfAppend.hAppend w u) →         instLENat.le (ZarembaPowersOf7.maxList (instHAppendOfAppend.hAppend w u)) 2 →           Eq (ZarembaPowersOf7.wordMatN (instHAppendOfAppend.hAppend w u)).a Q →             (ZarembaPowersOf7.wordMatN (instHAppendOfAppend.hAppend w u)).c.Coprime Q →               Eq                   (ZarembaPowersOf7.collectBound2Aux Q fuel (ZarembaPowersOf7.wordMatN w).a                     (ZarembaPowersOf7.wordMatN w).b (ZarembaPowersOf7.wordMatN w).c (ZarembaPowersOf7.wordMatN w).d                     (instBEqOfDecidableEq.beq (instHMod.hMod w.length 2) 1) (w.getLastD 0) acc)                   (Option.some res) →                 List.instMembership.mem res (ZarembaPowersOf7.wordMatN (instHAppendOfAppend.hAppend w u)).c",
+      "ZarembaPowersOf7.collectBound2_complete": "∀ {Q fuel : Nat} {hits : List Nat},   Nat.instDvd.dvd 7 Q →     Eq (ZarembaPowersOf7.collectBound2 Q fuel) (Option.some hits) →       ∀ {a : Nat},         instLTNat.lt 0 a →           instLTNat.lt a Q →             a.Coprime Q → instLENat.le (ZarembaPowersOf7.maxQuot a Q) 2 → List.instMembership.mem hits a",
+      "ZarembaPowersOf7.collectBound2_7_pow_1": "Eq (ZarembaPowersOf7.collectBound2 (instHPow.hPow 7 1) 36) (Option.some (List.cons 5 List.nil))",
+      "ZarembaPowersOf7.collectBound2_7_pow_2": "Eq (ZarembaPowersOf7.collectBound2 (instHPow.hPow 7 2) 36)   (Option.some (List.cons 30 (List.cons 31 (List.cons 19 (List.cons 18 List.nil)))))",
+      "ZarembaPowersOf7.collectBound2_7_pow_3": "Eq (ZarembaPowersOf7.collectBound2 (instHPow.hPow 7 3) 36)   (Option.some (List.cons 212 (List.cons 199 (List.cons 131 (List.cons 144 List.nil)))))",
+      "ZarembaPowersOf7.collectBound2_7_pow_4": "Eq (ZarembaPowersOf7.collectBound2 (instHPow.hPow 7 4) 36) (Option.some (List.cons 1699 List.nil))",
+      "ZarembaPowersOf7.collectBound2_7_pow_5": "Eq (ZarembaPowersOf7.collectBound2 (instHPow.hPow 7 5) 36)   (Option.some (List.cons 10286 (List.cons 9861 (List.cons 11891 (List.cons 6521 (List.cons 6946 List.nil))))))",
+      "ZarembaPowersOf7.collectBound2_7_pow_6": "Eq (ZarembaPowersOf7.collectBound2 (instHPow.hPow 7 6) 36) (Option.some (List.cons 82700 List.nil))",
+      "ZarembaPowersOf7.collectBound2_7_pow_7": "Eq (ZarembaPowersOf7.collectBound2 (instHPow.hPow 7 7) 36) (Option.some List.nil)",
+      "ZarembaPowersOf7.collectBound2_7_pow_8": "Eq (ZarembaPowersOf7.collectBound2 (instHPow.hPow 7 8) 36)   (Option.some (List.cons 3562112 (List.cons 3645753 (List.cons 2202689 (List.cons 2119048 List.nil)))))",
+      "ZarembaPowersOf7.bound2WitnessTable_all_valid": "Eq   (ZarembaPowersOf7.bound2WitnessTable.all fun r =>     ZarembaPowersOf7.checkCanonWitness (instHPow.hPow 7 r.fst) r.snd.fst 2 r.snd.snd)   Bool.true",
+      "ZarembaPowersOf7.prop2_bound2_fails_at_7_pow_7": "Not (ZarembaPowersOf7.HasZarembaWitness (instHPow.hPow 7 7) 2)",
+      "ZarembaPowersOf7.prop2_bound2_ge3_at_7_pow_7": "∀ (a : Nat),   instLTNat.lt 0 a →     instLTNat.lt a (instHPow.hPow 7 7) →       a.Coprime (instHPow.hPow 7 7) → instLENat.le 3 (ZarembaPowersOf7.maxQuot a (instHPow.hPow 7 7))",
+      "ZarembaPowersOf7.prop2_bound2_holds_1_to_6_and_8": "∀ (n : Nat),   List.instMembership.mem       (List.cons 1 (List.cons 2 (List.cons 3 (List.cons 4 (List.cons 5 (List.cons 6 (List.cons 8 List.nil))))))) n →     ZarembaPowersOf7.HasZarembaWitness (instHPow.hPow 7 n) 2",
+      "ZarembaPowersOf7.prop2_bound2_exact_census": "And   (∀ (a : Nat),     Iff       (And (instLTNat.lt 0 a)         (And (instLTNat.lt a (instHPow.hPow 7 1))           (And (a.Coprime (instHPow.hPow 7 1)) (instLENat.le (ZarembaPowersOf7.maxQuot a (instHPow.hPow 7 1)) 2))))       (List.instMembership.mem (List.cons 5 List.nil) a))   (And     (∀ (a : Nat),       Iff         (And (instLTNat.lt 0 a)           (And (instLTNat.lt a (instHPow.hPow 7 2))             (And (a.Coprime (instHPow.hPow 7 2)) (instLENat.le (ZarembaPowersOf7.maxQuot a (instHPow.hPow 7 2)) 2))))         (List.instMembership.mem (List.cons 30 (List.cons 31 (List.cons 19 (List.cons 18 List.nil)))) a))     (And       (∀ (a : Nat),         Iff           (And (instLTNat.lt 0 a)             (And (instLTNat.lt a (instHPow.hPow 7 3))               (And (a.Coprime (instHPow.hPow 7 3)) (instLENat.le (ZarembaPowersOf7.maxQuot a (instHPow.hPow 7 3)) 2))))           (List.instMembership.mem (List.cons 212 (List.cons 199 (List.cons 131 (List.cons 144 List.nil)))) a))       (And         (∀ (a : Nat),           Iff             (And (instLTNat.lt 0 a)               (And (instLTNat.lt a (instHPow.hPow 7 4))                 (And (a.Coprime (instHPow.hPow 7 4))                   (instLENat.le (ZarembaPowersOf7.maxQuot a (instHPow.hPow 7 4)) 2))))             (List.instMembership.mem (List.cons 1699 List.nil) a))         (And           (∀ (a : Nat),             Iff               (And (instLTNat.lt 0 a)                 (And (instLTNat.lt a (instHPow.hPow 7 5))                   (And (a.Coprime (instHPow.hPow 7 5))                     (instLENat.le (ZarembaPowersOf7.maxQuot a (instHPow.hPow 7 5)) 2))))               (List.instMembership.mem                 (List.cons 10286 (List.cons 9861 (List.cons 11891 (List.cons 6521 (List.cons 6946 List.nil))))) a))           (And             (∀ (a : Nat),               Iff                 (And (instLTNat.lt 0 a)                   (And (instLTNat.lt a (instHPow.hPow 7 6))                     (And (a.Coprime (instHPow.hPow 7 6))                       (instLENat.le (ZarembaPowersOf7.maxQuot a (instHPow.hPow 7 6)) 2))))                 (List.instMembership.mem (List.cons 82700 List.nil) a))             (And               (∀ (a : Nat),                 Iff                   (And (instLTNat.lt 0 a)                     (And (instLTNat.lt a (instHPow.hPow 7 7))                       (And (a.Coprime (instHPow.hPow 7 7))                         (instLENat.le (ZarembaPowersOf7.maxQuot a (instHPow.hPow 7 7)) 2))))                   (List.instMembership.mem List.nil a))               (∀ (a : Nat),                 Iff                   (And (instLTNat.lt 0 a)                     (And (instLTNat.lt a (instHPow.hPow 7 8))                       (And (a.Coprime (instHPow.hPow 7 8))                         (instLENat.le (ZarembaPowersOf7.maxQuot a (instHPow.hPow 7 8)) 2))))                   (List.instMembership.mem                     (List.cons 3562112 (List.cons 3645753 (List.cons 2202689 (List.cons 2119048 List.nil)))) a))))))))",
+      "ZarembaPowersOf7.example_fold1_3_2": "And   (Eq (ZarembaPowersOf7.foldWord (List.cons 3 (List.cons 2 List.nil)) 1)     (List.cons 3 (List.cons 3 (List.cons 1 (List.cons 3 List.nil)))))   (And (Eq (ZarembaPowersOf7.wordMatN (List.cons 3 (List.cons 3 (List.cons 1 (List.cons 3 List.nil))))).a 49)     (Eq (ZarembaPowersOf7.wordMatN (List.cons 3 (List.cons 3 (List.cons 1 (List.cons 3 List.nil))))).c 15))",
+      "ZarembaPowersOf7.example_fold1_iter": "And   (Eq     (ZarembaPowersOf7.canonicalize       (ZarembaPowersOf7.foldWord (List.cons 3 (List.cons 3 (List.cons 1 (List.cons 3 List.nil)))) 1))     (List.cons 3       (List.cons 3 (List.cons 1 (List.cons 4 (List.cons 2 (List.cons 1 (List.cons 3 (List.cons 3 List.nil)))))))))   (And     (Eq       (ZarembaPowersOf7.wordMatN           (List.cons 3             (List.cons 3               (List.cons 1 (List.cons 4 (List.cons 2 (List.cons 1 (List.cons 3 (List.cons 3 List.nil))))))))).a       (instHPow.hPow 7 4))     (Eq       (ZarembaPowersOf7.wordMatN           (List.cons 3             (List.cons 3               (List.cons 1 (List.cons 4 (List.cons 2 (List.cons 1 (List.cons 3 (List.cons 3 List.nil))))))))).c       736))",
+      "ZarembaPowersOf7.example_fold7_3_2": "And   (Eq (ZarembaPowersOf7.foldWord (List.cons 3 (List.cons 2 List.nil)) 7)     (List.cons 3 (List.cons 2 (List.cons 6 (List.cons 1 (List.cons 1 (List.cons 3 List.nil)))))))   (And     (Eq       (ZarembaPowersOf7.wordMatN           (List.cons 3 (List.cons 2 (List.cons 6 (List.cons 1 (List.cons 1 (List.cons 3 List.nil))))))).a       343)     (Eq       (ZarembaPowersOf7.wordMatN           (List.cons 3 (List.cons 2 (List.cons 6 (List.cons 1 (List.cons 1 (List.cons 3 List.nil))))))).c       99))",
+      "ZarembaPowersOf7.example_five_six": "And (Eq (ZarembaPowersOf7.cfEuclid 5 6) (List.cons 1 (List.cons 5 List.nil)))   (And     (Eq (ZarembaPowersOf7.otherExpansion (List.cons 1 (List.cons 5 List.nil)))       (List.cons 1 (List.cons 4 (List.cons 1 List.nil))))     (And (Eq (ZarembaPowersOf7.wordMatN (List.cons 1 (List.cons 5 List.nil))).a 6)       (And (Eq (ZarembaPowersOf7.wordMatN (List.cons 1 (List.cons 5 List.nil))).c 5)         (And (Eq (ZarembaPowersOf7.wordMatN (List.cons 1 (List.cons 4 (List.cons 1 List.nil)))).a 6)           (Eq (ZarembaPowersOf7.wordMatN (List.cons 1 (List.cons 4 (List.cons 1 List.nil)))).c 5)))))",
+      "ZarembaPowersOf7.example_totient_7_7": "Eq (instHPow.hPow 7 7).totient 705894",
+      "ZarembaPowersOf7.example_totient_7_8": "Eq (instHPow.hPow 7 8).totient 4941258",
+      "ZarembaPowersOf7.otherExpansion_valid": "∀ {w : List Nat},   ZarembaPowersOf7.IsCanonical w →     And (ZarembaPowersOf7.IsPosWord (ZarembaPowersOf7.otherExpansion w))       (And (Ne (ZarembaPowersOf7.otherExpansion w) w)         (And (Eq (ZarembaPowersOf7.wordMatN (ZarembaPowersOf7.otherExpansion w)).a (ZarembaPowersOf7.wordMatN w).a)           (Eq (ZarembaPowersOf7.wordMatN (ZarembaPowersOf7.otherExpansion w)).c (ZarembaPowersOf7.wordMatN w).c)))",
+      "ZarembaPowersOf7.lemma3_twisted_fold_t1_headD": "∀ {w u : List Nat} {a q j A : Nat},   ZarembaPowersOf7.IsPosWord w →     ZarembaPowersOf7.IsPosWord u →       Eq (ZarembaPowersOf7.wordMatN w).a q →         Eq (ZarembaPowersOf7.wordMatN w).c a →           instLENat.le 2 q →             instLENat.le 1 j →               Eq (ZarembaPowersOf7.wordMatN (instHAppendOfAppend.hAppend w u)).a                   (instHMul.hMul (instHPow.hPow 7 j) (instHPow.hPow q 2)) →                 Eq (ZarembaPowersOf7.wordMatN (instHAppendOfAppend.hAppend w u)).c A →                   Eq A.cast                       (instHSub.hSub (instHMul.hMul (instHMul.hMul a.cast (instHPow.hPow 7 j)) q.cast)                         (instHMul.hMul 1                           (instHSub.hSub (instHMul.hMul a.cast (ZarembaPowersOf7.wordMatN w).b.cast)                             (instHMul.hMul (ZarembaPowersOf7.wordMatN w).d.cast q.cast)))) →                     And (Eq (u.headD 0) (instHSub.hSub (instHPow.hPow 7 j) 1)) (instLENat.le 6 (u.headD 0))",
+      "ZarembaPowersOf7.lemma3_twisted_fold_bound5_t_gt": "∀ {w u : List Nat} {a q j t A : Nat},   ZarembaPowersOf7.IsPosWord w →     ZarembaPowersOf7.IsPosWord u →       Eq (ZarembaPowersOf7.wordMatN w).a q →         Eq (ZarembaPowersOf7.wordMatN w).c a →           instLENat.le 2 q →             instLENat.le 1 j →               Eq (ZarembaPowersOf7.wordMatN (instHAppendOfAppend.hAppend w u)).a                   (instHMul.hMul (instHPow.hPow 7 j) (instHPow.hPow q 2)) →                 Eq (ZarembaPowersOf7.wordMatN (instHAppendOfAppend.hAppend w u)).c A →                   Eq A.cast                       (instHSub.hSub (instHMul.hMul (instHMul.hMul a.cast (instHPow.hPow 7 j)) q.cast)                         (instHMul.hMul t.cast                           (instHSub.hSub (instHMul.hMul a.cast (ZarembaPowersOf7.wordMatN w).b.cast)                             (instHMul.hMul (ZarembaPowersOf7.wordMatN w).d.cast q.cast)))) →                     instLENat.le (ZarembaPowersOf7.maxList (instHAppendOfAppend.hAppend w u)) 5 →                       And (instLTNat.lt (instHPow.hPow 7 (instHSub.hSub j 1)) t) (instLENat.le 2 t)",
+      "ZarembaPowersOf7.fold1_bound5_of_head5_last_le4": "∀ {w : List Nat} {q : Nat},   ZarembaPowersOf7.IsCanonical w →     instLENat.le 2 w.length →       Eq (ZarembaPowersOf7.wordMatN w).a q →         instLENat.le 2 q →           instLENat.le (ZarembaPowersOf7.maxList w) 5 →             Eq (w.headD 0) 5 →               instLENat.le (w.getLastD 0) 4 →                 And (ZarembaPowersOf7.HasZarembaWitness (instHPow.hPow q 2) 5)                   (Eq ((ZarembaPowersOf7.foldWord w 1).getLastD 0) 5)",
+      "ZarembaPowersOf7.bound5N43Table_forty_fold_to_n86": "And (Eq (List.filter (fun r => (r.w.getLastD 0).ble 4) ZarembaPowersOf7.bound5N43Table).length 40)   (∀ (r : ZarembaPowersOf7.N43Witness),     List.instMembership.mem ZarembaPowersOf7.bound5N43Table r →       instLENat.le (r.w.getLastD 0) 4 →         And (ZarembaPowersOf7.HasZarembaWitness (instHPow.hPow 7 86) 5)           (Eq ((ZarembaPowersOf7.foldWord r.w 1).getLastD 0) 5))",
+      "ZarembaPowersOf7.bound5N43Table_forty_fold_to_n86_exact": "And (Eq ZarembaPowersOf7.bound5N43Table.length 47)   (And (Eq (List.filter (fun r => (r.w.getLastD 0).ble 4) ZarembaPowersOf7.bound5N43Table).length 40)     (∀ (r : ZarembaPowersOf7.N43Witness),       List.instMembership.mem ZarembaPowersOf7.bound5N43Table r →         instLENat.le (r.w.getLastD 0) 4 →           have w' := ZarembaPowersOf7.foldWord r.w 1;           have a' := (ZarembaPowersOf7.wordMatN w').c;           And (ZarembaPowersOf7.IsCanonical w')             (And (Eq (ZarembaPowersOf7.wordMatN w').a (instHPow.hPow 7 86))               (And (instLENat.le (ZarembaPowersOf7.maxList w') 5)                 (And (Eq (w'.getLastD 0) 5)                   (And (instLTNat.lt 0 a')                     (And (instLTNat.lt a' (instHPow.hPow 7 86))                       (And (a'.Coprime (instHPow.hPow 7 86))                         (And (Eq (ZarembaPowersOf7.cfEuclid a' (instHPow.hPow 7 86)) w')                           (instLENat.le (ZarembaPowersOf7.maxQuot a' (instHPow.hPow 7 86)) 5))))))))))",
+      "ZarembaPowersOf7.thm1_bound5_n86": "ZarembaPowersOf7.HasZarembaWitness (instHPow.hPow 7 86) 5",
+      "ZarembaPowersOf7.thm1_bound5_powers_of_7_with_n86": "∀ (n : Nat),   instLENat.le 1 n →     Or (instLENat.le (ZarembaPowersOf7.oddPart n) 41) (Or (Eq n 43) (Eq n 86)) →       ZarembaPowersOf7.HasZarembaWitness (instHPow.hPow 7 n) 5",
+      "ZarembaPowersOf7.paper_zaremba_main_summary": "And   (∀ (n : Nat),     instLENat.le 1 n →       Or (instLENat.le (ZarembaPowersOf7.oddPart n) 41) (Or (Eq n 43) (Eq n 86)) →         ZarembaPowersOf7.HasZarembaWitness (instHPow.hPow 7 n) 5)   (And     (∀ (n : Nat),       instLENat.le 1 n →         instLENat.le (ZarembaPowersOf7.oddPart n) 15 → ZarembaPowersOf7.HasZarembaWitness (instHPow.hPow 7 n) 4)     (And       (∀ (n : Nat),         instLENat.le 1 n →           instLENat.le (ZarembaPowersOf7.oddPart n) 13 → ZarembaPowersOf7.HasZarembaWitness (instHPow.hPow 7 n) 3)       (And (Not (ZarembaPowersOf7.HasZarembaWitness (instHPow.hPow 7 7) 2))         (And           (∀ (n : Nat),             List.instMembership.mem                 (List.cons 1                   (List.cons 2 (List.cons 3 (List.cons 4 (List.cons 5 (List.cons 6 (List.cons 8 List.nil)))))))                 n →               ZarembaPowersOf7.HasZarembaWitness (instHPow.hPow 7 n) 2)           (∀ (n : Nat), instLENat.le 1 n → ZarembaPowersOf7.HasZarembaWitness (instHPow.hPow 7 n) 6)))))",
+      "ZarembaPowersOf7.paper_zaremba_main_summary_edition5": "And   (∀ (n : Nat),     instLENat.le 1 n →       Or (instLENat.le (ZarembaPowersOf7.oddPart n) 41) (Or (Eq n 43) (Eq n 86)) →         ZarembaPowersOf7.HasZarembaWitness (instHPow.hPow 7 n) 5)   (And     (∀ (n : Nat),       instLENat.le 1 n →         instLENat.le (ZarembaPowersOf7.oddPart n) 17 → ZarembaPowersOf7.HasZarembaWitness (instHPow.hPow 7 n) 4)     (And       (∀ (n : Nat),         instLENat.le 1 n →           instLENat.le (ZarembaPowersOf7.oddPart n) 17 → ZarembaPowersOf7.HasZarembaWitness (instHPow.hPow 7 n) 3)       (And (Not (ZarembaPowersOf7.HasZarembaWitness (instHPow.hPow 7 7) 2))         (And           (∀ (n : Nat),             List.instMembership.mem                 (List.cons 1                   (List.cons 2 (List.cons 3 (List.cons 4 (List.cons 5 (List.cons 6 (List.cons 8 List.nil)))))))                 n →               ZarembaPowersOf7.HasZarembaWitness (instHPow.hPow 7 n) 2)           (∀ (n : Nat), instLENat.le 1 n → ZarembaPowersOf7.HasZarembaWitness (instHPow.hPow 7 n) 6)))))"
+    },
+    "verify_axiom_queries_count": 166,
+    "trusted_definition_surface": [
+      "ZarembaPowersOf7.HasS1Witness (ZarembaPowersOf7.Doubling)",
+      "ZarembaPowersOf7.HasS2Witness (ZarembaPowersOf7.Doubling)",
+      "ZarembaPowersOf7.HasZarembaWitness (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.IsCanonical (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.IsPosWord (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.IsS1 (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.IsS2 (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.Mat2N (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.Mat2N.M (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.Mat2N.a (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.Mat2N.b (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.Mat2N.c (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.Mat2N.d (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.Mat2N.mk (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.Mat2N.mul (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.Mat2N.one (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.Mat2N.toZ (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.Mat2N.transpose (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.Mat2Z (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.Mat2Z.M (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.Mat2Z.a (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.Mat2Z.b (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.Mat2Z.c (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.Mat2Z.d (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.Mat2Z.det (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.Mat2Z.mk (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.Mat2Z.mul (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.Mat2Z.one (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.Mat2Z.transpose (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.N43Witness (ZarembaPowersOf7.WitnessesBound5)",
+      "ZarembaPowersOf7.N43Witness.a (ZarembaPowersOf7.WitnessesBound5)",
+      "ZarembaPowersOf7.N43Witness.isRouteA (ZarembaPowersOf7.WitnessesBound5)",
+      "ZarembaPowersOf7.N43Witness.j (ZarembaPowersOf7.WitnessesBound5)",
+      "ZarembaPowersOf7.N43Witness.mk (ZarembaPowersOf7.WitnessesBound5)",
+      "ZarembaPowersOf7.N43Witness.pexp (ZarembaPowersOf7.WitnessesBound5)",
+      "ZarembaPowersOf7.N43Witness.pnum (ZarembaPowersOf7.WitnessesBound5)",
+      "ZarembaPowersOf7.N43Witness.signPos (ZarembaPowersOf7.WitnessesBound5)",
+      "ZarembaPowersOf7.N43Witness.t (ZarembaPowersOf7.WitnessesBound5)",
+      "ZarembaPowersOf7.N43Witness.w (ZarembaPowersOf7.WitnessesBound5)",
+      "ZarembaPowersOf7.bound2WitnessTable (ZarembaPowersOf7.SmallerBounds)",
+      "ZarembaPowersOf7.bound3S2Table (ZarembaPowersOf7.SmallerBounds)",
+      "ZarembaPowersOf7.bound3Seed15Word (ZarembaPowersOf7.SmallerBounds)",
+      "ZarembaPowersOf7.bound3Seed17Word (ZarembaPowersOf7.SmallerBounds)",
+      "ZarembaPowersOf7.bound4S1Table (ZarembaPowersOf7.SmallerBounds)",
+      "ZarembaPowersOf7.bound5N43Table (ZarembaPowersOf7.WitnessesBound5)",
+      "ZarembaPowersOf7.bound5S1Table (ZarembaPowersOf7.WitnessesBound5)",
+      "ZarembaPowersOf7.canonicalize (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.cfEuclid (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.cfEuclidAux (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.cfEuclidAux._unary (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.cfEuclidAux._unary._proof_1 (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.cfEuclidAux.match_1 (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.cfVal (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.cfVal._f (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.checkCanonWitness (ZarembaPowersOf7.WitnessesBound5)",
+      "ZarembaPowersOf7.checkN43Row (ZarembaPowersOf7.WitnessesBound5)",
+      "ZarembaPowersOf7.checkS1Witness (ZarembaPowersOf7.WitnessesBound5)",
+      "ZarembaPowersOf7.checkS2Witness (ZarembaPowersOf7.SmallerBounds)",
+      "ZarembaPowersOf7.collectBound2 (ZarembaPowersOf7.SmallerBounds)",
+      "ZarembaPowersOf7.collectBound2Aux (ZarembaPowersOf7.SmallerBounds)",
+      "ZarembaPowersOf7.collectBound2Aux._f (ZarembaPowersOf7.SmallerBounds)",
+      "ZarembaPowersOf7.collectBound2Aux.match_1 (ZarembaPowersOf7.SmallerBounds)",
+      "ZarembaPowersOf7.collectBound2Aux.match_3 (ZarembaPowersOf7.SmallerBounds)",
+      "ZarembaPowersOf7.convergentDenoms (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.convergentDenomsAux (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.convergentDenomsAux._f (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.foldWord (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.komatsu2005Table (ZarembaPowersOf7.SmallerBounds)",
+      "ZarembaPowersOf7.maxList (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.maxList._f (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.maxQuot (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.mergeTrailingOnesRev (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.mergeTrailingOnesRev._proof_1 (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.mergeTrailingOnesRev.match_1 (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.normalizeZeros (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.normalizeZerosAux (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.normalizeZerosAux._f (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.normalizeZerosAux._sparseCasesOn_1 (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.normalizeZerosAux.match_1 (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.oddPart (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.otherExpansion (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.twoStepFoldCheck (ZarembaPowersOf7.WitnessesBound5)",
+      "ZarembaPowersOf7.twoStepFoldCheck.match_1 (ZarembaPowersOf7.WitnessesBound5)",
+      "ZarembaPowersOf7.twoStepFoldCheck.match_3 (ZarembaPowersOf7.WitnessesBound5)",
+      "ZarembaPowersOf7.wordFirstCol (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.wordFirstCol._f (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.wordMatN (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.wordMatN._f (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.wordMatN.match_1 (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.wordMatZ (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.wordMatZ._f (ZarembaPowersOf7.Defs)",
+      "ZarembaPowersOf7.wordMatZ.match_1 (ZarembaPowersOf7.Defs)"
+    ],
+    "custom_definition_count": 92,
+    "spec_comparator_checked": 97,
+    "spec_comparator_theorems_checked": 54,
+    "spec_comparator_definitions_checked": 43,
+    "spec_mismatches": []
+  },
+  "kernel_fidelity": {
+    "ok": true,
+    "errors": [],
+    "spec_module": "Challenge",
+    "statements": {
+      "ZarembaPowersOf7.thm1_bound5_powers_of_7": "∀ (n : ℕ), 1 ≤ n → ZarembaPowersOf7.oddPart n ≤ 41 ∨ n = 43 → ZarembaPowersOf7.HasZarembaWitness (7 ^ n) 5",
+      "ZarembaPowersOf7.thm1_bound5_odd_part_le_41": "∀ (c j : ℕ), Odd c → c ≤ 41 → ZarembaPowersOf7.HasS1Witness (7 ^ (c * 2 ^ j)) 5 ∧ ZarembaPowersOf7.HasZarembaWitness (7 ^ (c * 2 ^ j)) 5",
+      "ZarembaPowersOf7.thm1_bound5_n43": "ZarembaPowersOf7.HasZarembaWitness (7 ^ 43) 5",
+      "ZarembaPowersOf7.thm1_bound5_all_le_44": "∀ (n : ℕ), 1 ≤ n → n ≤ 44 → ZarembaPowersOf7.HasZarembaWitness (7 ^ n) 5",
+      "ZarembaPowersOf7.prop2_bound4_powers_of_7": "∀ (n : ℕ), 1 ≤ n → ZarembaPowersOf7.oddPart n ≤ 15 → ZarembaPowersOf7.HasZarembaWitness (7 ^ n) 4",
+      "ZarembaPowersOf7.prop2_bound4_all_le_16": "∀ (n : ℕ), 1 ≤ n → n ≤ 16 → ZarembaPowersOf7.HasZarembaWitness (7 ^ n) 4",
+      "ZarembaPowersOf7.prop2_bound3_powers_of_7": "∀ (n : ℕ), 1 ≤ n → ZarembaPowersOf7.oddPart n ≤ 13 → ZarembaPowersOf7.HasZarembaWitness (7 ^ n) 3",
+      "ZarembaPowersOf7.prop2_bound3_all_le_14": "∀ (n : ℕ), 1 ≤ n → n ≤ 14 → ZarembaPowersOf7.HasZarembaWitness (7 ^ n) 3",
+      "ZarembaPowersOf7.prop2_bound2_fails_at_7_pow_7": "¬ZarembaPowersOf7.HasZarembaWitness (7 ^ 7) 2",
+      "ZarembaPowersOf7.prop2_bound2_ge3_at_7_pow_7": "∀ (a : ℕ), 0 < a → a < 7 ^ 7 → a.Coprime (7 ^ 7) → 3 ≤ ZarembaPowersOf7.maxQuot a (7 ^ 7)",
+      "ZarembaPowersOf7.prop2_bound2_holds_1_to_6_and_8": "∀ n ∈ [1, 2, 3, 4, 5, 6, 8], ZarembaPowersOf7.HasZarembaWitness (7 ^ n) 2",
+      "ZarembaPowersOf7.prop2_bound2_exact_census": "(∀ (a : ℕ), 0 < a ∧ a < 7 ^ 1 ∧ a.Coprime (7 ^ 1) ∧ ZarembaPowersOf7.maxQuot a (7 ^ 1) ≤ 2 ↔ a ∈ [5]) ∧ (∀ (a : ℕ), 0 < a ∧ a < 7 ^ 2 ∧ a.Coprime (7 ^ 2) ∧ ZarembaPowersOf7.maxQuot a (7 ^ 2) ≤ 2 ↔ a ∈ [30, 31, 19, 18]) ∧ (∀ (a : ℕ), 0 < a ∧ a < 7 ^ 3 ∧ a.Coprime (7 ^ 3) ∧ ZarembaPowersOf7.maxQuot a (7 ^ 3) ≤ 2 ↔ a ∈ [212, 199, 131, 144]) ∧ (∀ (a : ℕ), 0 < a ∧ a < 7 ^ 4 ∧ a.Coprime (7 ^ 4) ∧ ZarembaPowersOf7.maxQuot a (7 ^ 4) ≤ 2 ↔ a ∈ [1699]) ∧ (∀ (a : ℕ), 0 < a ∧ a < 7 ^ 5 ∧ a.Coprime (7 ^ 5) ∧ ZarembaPowersOf7.maxQuot a (7 ^ 5) ≤ 2 ↔ a ∈ [10286, 9861, 11891, 6521, 6946]) ∧ (∀ (a : ℕ), 0 < a ∧ a < 7 ^ 6 ∧ a.Coprime (7 ^ 6) ∧ ZarembaPowersOf7.maxQuot a (7 ^ 6) ≤ 2 ↔ a ∈ [82700]) ∧ (∀ (a : ℕ), 0 < a ∧ a < 7 ^ 7 ∧ a.Coprime (7 ^ 7) ∧ ZarembaPowersOf7.maxQuot a (7 ^ 7) ≤ 2 ↔ a ∈ []) ∧ ∀ (a : ℕ), 0 < a ∧ a < 7 ^ 8 ∧ a.Coprime (7 ^ 8) ∧ ZarembaPowersOf7.maxQuot a (7 ^ 8) ≤ 2 ↔ a ∈ [3562112, 3645753, 2202689, 2119048]",
+      "ZarembaPowersOf7.prop2_bound2_exact_counts": "[5].Nodup ∧ [5].length = 1 ∧ [30, 31, 19, 18].Nodup ∧ [30, 31, 19, 18].length = 4 ∧ [212, 199, 131, 144].Nodup ∧ [212, 199, 131, 144].length = 4 ∧ [1699].Nodup ∧ [1699].length = 1 ∧ [10286, 9861, 11891, 6521, 6946].Nodup ∧ [10286, 9861, 11891, 6521, 6946].length = 5 ∧ [82700].Nodup ∧ [82700].length = 1 ∧ [].Nodup ∧ [].length = 0 ∧ [3562112, 3645753, 2202689, 2119048].Nodup ∧ [3562112, 3645753, 2202689, 2119048].length = 4",
+      "ZarembaPowersOf7.lemma3_classical_fold": "∀ {w : List ℕ} {a q z : ℕ}, ZarembaPowersOf7.IsPosWord w → (ZarembaPowersOf7.wordMatN w).a = q → (ZarembaPowersOf7.wordMatN w).c = a → 2 ≤ q → 1 ≤ z → ZarembaPowersOf7.IsPosWord (ZarembaPowersOf7.foldWord w z) ∧ (ZarembaPowersOf7.wordMatN (ZarembaPowersOf7.foldWord w z)).a = z * q ^ 2 ∧ ↑(ZarembaPowersOf7.wordMatN (ZarembaPowersOf7.foldWord w z)).c = ↑z * ↑a * ↑q + (-1) ^ w.length ∧ 0 < (ZarembaPowersOf7.wordMatN (ZarembaPowersOf7.foldWord w z)).c ∧ (ZarembaPowersOf7.wordMatN (ZarembaPowersOf7.foldWord w z)).c < z * q ^ 2 ∧ (ZarembaPowersOf7.wordMatN (ZarembaPowersOf7.foldWord w z)).c.Coprime (z * q ^ 2) ∧ ZarembaPowersOf7.cfVal (ZarembaPowersOf7.foldWord w z) = ↑a / ↑q + (-1) ^ w.length / (↑z * ↑q ^ 2)",
+      "ZarembaPowersOf7.lemma3_classical_fold_max": "∀ {init : List ℕ} {last z : ℕ}, (∀ x ∈ init, 1 ≤ x) → 2 ≤ last → 1 ≤ z → (2 ≤ z → ZarembaPowersOf7.maxList (ZarembaPowersOf7.foldWord (init ++ [last]) z) = max (ZarembaPowersOf7.maxList (init ++ [last])) (z - 1)) ∧ (z = 1 → ZarembaPowersOf7.maxList (ZarembaPowersOf7.foldWord (init ++ [last]) 1) = max (ZarembaPowersOf7.maxList init) (last + 1))",
+      "ZarembaPowersOf7.lemma3_twisted_fold_iff": "∀ {w : List ℕ} {a q z A : ℕ}, ZarembaPowersOf7.IsPosWord w → (ZarembaPowersOf7.wordMatN w).a = q → (ZarembaPowersOf7.wordMatN w).c = a → 2 ≤ q → 2 ≤ z → ((∃ (u : List ℕ), ZarembaPowersOf7.IsPosWord u ∧ (ZarembaPowersOf7.wordMatN (w ++ u)).a = z * q ^ 2 ∧ (ZarembaPowersOf7.wordMatN (w ++ u)).c = A) ↔ ∃ (t : ℕ), 1 ≤ t ∧ t * (q + (ZarembaPowersOf7.wordMatN w).b) < z * q ∧ t.Coprime (z * q) ∧ ↑A = ↑a * ↑z * ↑q - ↑t * (↑a * ↑(ZarembaPowersOf7.wordMatN w).b - ↑(ZarembaPowersOf7.wordMatN w).d * ↑q))",
+      "ZarembaPowersOf7.lemma3_twisted_fold_tail": "∀ {w u : List ℕ} {a q z t A : ℕ}, ZarembaPowersOf7.IsPosWord w → ZarembaPowersOf7.IsPosWord u → (ZarembaPowersOf7.wordMatN w).a = q → (ZarembaPowersOf7.wordMatN w).c = a → 2 ≤ q → (ZarembaPowersOf7.wordMatN (w ++ u)).a = z * q ^ 2 → (ZarembaPowersOf7.wordMatN (w ++ u)).c = A → ↑A = ↑a * ↑z * ↑q - ↑t * (↑a * ↑(ZarembaPowersOf7.wordMatN w).b - ↑(ZarembaPowersOf7.wordMatN w).d * ↑q) → (ZarembaPowersOf7.wordMatN u).a = z * q - t * (ZarembaPowersOf7.wordMatN w).b ∧ (ZarembaPowersOf7.wordMatN u).c = t * q ∧ u.headD 0 = (z * q - t * (ZarembaPowersOf7.wordMatN w).b) / (t * q) ∧ ↑(u.headD 0) = ⌊↑z / ↑t - ↑(ZarembaPowersOf7.wordMatN w).b / ↑q⌋",
+      "ZarembaPowersOf7.lemma3_obstruction_t1": "∀ {w : List ℕ} {q j : ℕ}, ZarembaPowersOf7.IsPosWord w → (ZarembaPowersOf7.wordMatN w).a = q → 2 ≤ q → 1 ≤ j → (7 ^ j * q - 1 * (ZarembaPowersOf7.wordMatN w).b) / (1 * q) = 7 ^ j - 1 ∧ 6 ≤ 7 ^ j - 1",
+      "ZarembaPowersOf7.lemma3_obstruction_bound5_t": "∀ {w : List ℕ} {q j t : ℕ}, ZarembaPowersOf7.IsPosWord w → (ZarembaPowersOf7.wordMatN w).a = q → 2 ≤ q → 1 ≤ j → 1 ≤ t → t * (q + (ZarembaPowersOf7.wordMatN w).b) < 7 ^ j * q → (7 ^ j * q - t * (ZarembaPowersOf7.wordMatN w).b) / (t * q) ≤ 5 → 7 ^ (j - 1) < t ∧ 2 ≤ t ∧ 7 ^ j / (6 + ↑(ZarembaPowersOf7.wordMatN w).b / ↑q) < ↑t ∧ 7 ^ j / 7 < 7 ^ j / (6 + ↑(ZarembaPowersOf7.wordMatN w).b / ↑q)",
+      "ZarembaPowersOf7.lemma3_no_classical_fold_odd_power_7": "∀ {w : List ℕ} {a q z n : ℕ}, ZarembaPowersOf7.IsPosWord w → (ZarembaPowersOf7.wordMatN w).a = q → (ZarembaPowersOf7.wordMatN w).c = a → 2 ≤ q → 1 ≤ z → Odd n → z * q ^ 2 = 7 ^ n → 6 ≤ ZarembaPowersOf7.maxQuot (ZarembaPowersOf7.wordMatN (ZarembaPowersOf7.foldWord w z)).c (7 ^ n)",
+      "ZarembaPowersOf7.lemma3_twisted_fold_t1_headD": "∀ {w u : List ℕ} {a q j A : ℕ}, ZarembaPowersOf7.IsPosWord w → ZarembaPowersOf7.IsPosWord u → (ZarembaPowersOf7.wordMatN w).a = q → (ZarembaPowersOf7.wordMatN w).c = a → 2 ≤ q → 1 ≤ j → (ZarembaPowersOf7.wordMatN (w ++ u)).a = 7 ^ j * q ^ 2 → (ZarembaPowersOf7.wordMatN (w ++ u)).c = A → ↑A = ↑a * 7 ^ j * ↑q - 1 * (↑a * ↑(ZarembaPowersOf7.wordMatN w).b - ↑(ZarembaPowersOf7.wordMatN w).d * ↑q) → u.headD 0 = 7 ^ j - 1 ∧ 6 ≤ u.headD 0",
+      "ZarembaPowersOf7.lemma3_twisted_fold_bound5_t_gt": "∀ {w u : List ℕ} {a q j t A : ℕ}, ZarembaPowersOf7.IsPosWord w → ZarembaPowersOf7.IsPosWord u → (ZarembaPowersOf7.wordMatN w).a = q → (ZarembaPowersOf7.wordMatN w).c = a → 2 ≤ q → 1 ≤ j → (ZarembaPowersOf7.wordMatN (w ++ u)).a = 7 ^ j * q ^ 2 → (ZarembaPowersOf7.wordMatN (w ++ u)).c = A → ↑A = ↑a * 7 ^ j * ↑q - ↑t * (↑a * ↑(ZarembaPowersOf7.wordMatN w).b - ↑(ZarembaPowersOf7.wordMatN w).d * ↑q) → ZarembaPowersOf7.maxList (w ++ u) ≤ 5 → 7 ^ (j - 1) < t ∧ 2 ≤ t",
+      "ZarembaPowersOf7.prop4_s1_preservation": "∀ {w : List ℕ} {k z : ℕ}, ZarembaPowersOf7.IsS1 w k → 3 ≤ k → 1 ≤ z → z ≤ k + 1 → ZarembaPowersOf7.IsS1 (ZarembaPowersOf7.foldWord w z) k ∧ ZarembaPowersOf7.canonicalize (ZarembaPowersOf7.foldWord w z) = ZarembaPowersOf7.foldWord w z ∧ (ZarembaPowersOf7.foldWord w z).headD 0 = w.headD 0 ∧ (ZarembaPowersOf7.foldWord w z).getLastD 0 = w.headD 0 ∧ (ZarembaPowersOf7.wordMatN (ZarembaPowersOf7.foldWord w z)).a = z * (ZarembaPowersOf7.wordMatN w).a ^ 2",
+      "ZarembaPowersOf7.prop4_s1_doubling_base": "∀ {q k : ℕ}, 3 ≤ k → ZarembaPowersOf7.HasS1Witness q k → ∀ (j : ℕ), ZarembaPowersOf7.HasS1Witness (q ^ 2 ^ j) k",
+      "ZarembaPowersOf7.prop4_s1_doubling": "∀ {c k : ℕ}, 3 ≤ k → ZarembaPowersOf7.HasS1Witness (7 ^ c) k → ∀ (j : ℕ), ZarembaPowersOf7.HasS1Witness (7 ^ (c * 2 ^ j)) k",
+      "ZarembaPowersOf7.prop4_s2_preservation": "∀ {w : List ℕ} {k : ℕ}, ZarembaPowersOf7.IsS2 w k → ZarembaPowersOf7.IsS2 (ZarembaPowersOf7.canonicalize (ZarembaPowersOf7.foldWord w 1)) k ∧ (ZarembaPowersOf7.wordMatN (ZarembaPowersOf7.canonicalize (ZarembaPowersOf7.foldWord w 1))).a = (ZarembaPowersOf7.wordMatN w).a ^ 2",
+      "ZarembaPowersOf7.prop4_s2_doubling_base": "∀ {q k : ℕ}, ZarembaPowersOf7.HasS2Witness q k → ∀ (j : ℕ), ZarembaPowersOf7.HasS2Witness (q ^ 2 ^ j) k",
+      "ZarembaPowersOf7.prop4_s2_doubling": "∀ {c k : ℕ}, ZarembaPowersOf7.HasS2Witness (7 ^ c) k → ∀ (j : ℕ), ZarembaPowersOf7.HasS2Witness (7 ^ (c * 2 ^ j)) k",
+      "ZarembaPowersOf7.prop4_bound6_s1_all_powers_of_7": "∀ (n : ℕ), 1 ≤ n → ZarembaPowersOf7.HasS1Witness (7 ^ n) 6",
+      "ZarembaPowersOf7.prop4_bound6_closure_all_powers_of_7": "∀ (n : ℕ), 1 ≤ n → ZarembaPowersOf7.HasZarembaWitness (7 ^ n) 6",
+      "ZarembaPowersOf7.otherExpansion_valid": "∀ {w : List ℕ}, ZarembaPowersOf7.IsCanonical w → ZarembaPowersOf7.IsPosWord (ZarembaPowersOf7.otherExpansion w) ∧ ZarembaPowersOf7.otherExpansion w ≠ w ∧ (ZarembaPowersOf7.wordMatN (ZarembaPowersOf7.otherExpansion w)).a = (ZarembaPowersOf7.wordMatN w).a ∧ (ZarembaPowersOf7.wordMatN (ZarembaPowersOf7.otherExpansion w)).c = (ZarembaPowersOf7.wordMatN w).c",
+      "ZarembaPowersOf7.posWord_eq_canonical_or_other": "∀ {w : List ℕ} {a q : ℕ}, ZarembaPowersOf7.IsPosWord w → (ZarembaPowersOf7.wordMatN w).a = q → (ZarembaPowersOf7.wordMatN w).c = a → a < q → w = ZarembaPowersOf7.cfEuclid a q ∨ w = ZarembaPowersOf7.otherExpansion (ZarembaPowersOf7.cfEuclid a q)",
+      "ZarembaPowersOf7.example_fold1_3_2": "ZarembaPowersOf7.foldWord [3, 2] 1 = [3, 3, 1, 3] ∧ (ZarembaPowersOf7.wordMatN [3, 3, 1, 3]).a = 49 ∧ (ZarembaPowersOf7.wordMatN [3, 3, 1, 3]).c = 15",
+      "ZarembaPowersOf7.example_fold1_iter": "ZarembaPowersOf7.canonicalize (ZarembaPowersOf7.foldWord [3, 3, 1, 3] 1) = [3, 3, 1, 4, 2, 1, 3, 3] ∧ (ZarembaPowersOf7.wordMatN [3, 3, 1, 4, 2, 1, 3, 3]).a = 7 ^ 4 ∧ (ZarembaPowersOf7.wordMatN [3, 3, 1, 4, 2, 1, 3, 3]).c = 736",
+      "ZarembaPowersOf7.example_fold7_3_2": "ZarembaPowersOf7.foldWord [3, 2] 7 = [3, 2, 6, 1, 1, 3] ∧ (ZarembaPowersOf7.wordMatN [3, 2, 6, 1, 1, 3]).a = 343 ∧ (ZarembaPowersOf7.wordMatN [3, 2, 6, 1, 1, 3]).c = 99",
+      "ZarembaPowersOf7.example_five_six": "ZarembaPowersOf7.cfEuclid 5 6 = [1, 5] ∧ ZarembaPowersOf7.otherExpansion [1, 5] = [1, 4, 1] ∧ (ZarembaPowersOf7.wordMatN [1, 5]).a = 6 ∧ (ZarembaPowersOf7.wordMatN [1, 5]).c = 5 ∧ (ZarembaPowersOf7.wordMatN [1, 4, 1]).a = 6 ∧ (ZarembaPowersOf7.wordMatN [1, 4, 1]).c = 5",
+      "ZarembaPowersOf7.example_totient_7_7": "(7 ^ 7).totient = 705894",
+      "ZarembaPowersOf7.example_totient_7_8": "(7 ^ 8).totient = 4941258",
+      "ZarembaPowersOf7.fold1_bound5_of_head5_last_le4": "∀ {w : List ℕ} {q : ℕ}, ZarembaPowersOf7.IsCanonical w → 2 ≤ w.length → (ZarembaPowersOf7.wordMatN w).a = q → 2 ≤ q → ZarembaPowersOf7.maxList w ≤ 5 → w.headD 0 = 5 → w.getLastD 0 ≤ 4 → ZarembaPowersOf7.HasZarembaWitness (q ^ 2) 5 ∧ (ZarembaPowersOf7.foldWord w 1).getLastD 0 = 5",
+      "ZarembaPowersOf7.bound5N43Table_forty_fold_to_n86": "(List.filter (fun (r : ZarembaPowersOf7.N43Witness) => (r.w.getLastD 0).ble 4) ZarembaPowersOf7.bound5N43Table).length = 40 ∧ ∀ r ∈ ZarembaPowersOf7.bound5N43Table, r.w.getLastD 0 ≤ 4 → ZarembaPowersOf7.HasZarembaWitness (7 ^ 86) 5 ∧ (ZarembaPowersOf7.foldWord r.w 1).getLastD 0 = 5",
+      "ZarembaPowersOf7.thm1_bound5_n86": "ZarembaPowersOf7.HasZarembaWitness (7 ^ 86) 5",
+      "ZarembaPowersOf7.thm1_bound5_powers_of_7_with_n86": "∀ (n : ℕ), 1 ≤ n → ZarembaPowersOf7.oddPart n ≤ 41 ∨ n = 43 ∨ n = 86 → ZarembaPowersOf7.HasZarembaWitness (7 ^ n) 5",
+      "ZarembaPowersOf7.paper_zaremba_main_summary": "(∀ (n : ℕ), 1 ≤ n → ZarembaPowersOf7.oddPart n ≤ 41 ∨ n = 43 ∨ n = 86 → ZarembaPowersOf7.HasZarembaWitness (7 ^ n) 5) ∧ (∀ (n : ℕ), 1 ≤ n → ZarembaPowersOf7.oddPart n ≤ 15 → ZarembaPowersOf7.HasZarembaWitness (7 ^ n) 4) ∧ (∀ (n : ℕ), 1 ≤ n → ZarembaPowersOf7.oddPart n ≤ 13 → ZarembaPowersOf7.HasZarembaWitness (7 ^ n) 3) ∧ ¬ZarembaPowersOf7.HasZarembaWitness (7 ^ 7) 2 ∧ (∀ n ∈ [1, 2, 3, 4, 5, 6, 8], ZarembaPowersOf7.HasZarembaWitness (7 ^ n) 2) ∧ ∀ (n : ℕ), 1 ≤ n → ZarembaPowersOf7.HasZarembaWitness (7 ^ n) 6",
+      "ZarembaPowersOf7.prop2_bound3_seed_7_pow_15_s2": "0 < 2934154380156 ∧ 2934154380156 < 7 ^ 15 ∧ Nat.Coprime 2934154380156 (7 ^ 15) ∧ ZarembaPowersOf7.maxQuot 2934154380156 (7 ^ 15) = 3 ∧ ZarembaPowersOf7.IsS2 (ZarembaPowersOf7.cfEuclid 2934154380156 (7 ^ 15)) 3 ∧ (ZarembaPowersOf7.cfEuclid 2934154380156 (7 ^ 15)).length = 44 ∧ ZarembaPowersOf7.HasS2Witness (7 ^ 15) 3 ∧ ZarembaPowersOf7.HasZarembaWitness (7 ^ 15) 3",
+      "ZarembaPowersOf7.prop2_bound3_seed_7_pow_17_s1": "0 < 96358713938786 ∧ 96358713938786 < 7 ^ 17 ∧ Nat.Coprime 96358713938786 (7 ^ 17) ∧ ZarembaPowersOf7.maxQuot 96358713938786 (7 ^ 17) = 3 ∧ ZarembaPowersOf7.IsS1 (ZarembaPowersOf7.cfEuclid 96358713938786 (7 ^ 17)) 3 ∧ (ZarembaPowersOf7.cfEuclid 96358713938786 (7 ^ 17)).length = 43 ∧ ZarembaPowersOf7.HasS1Witness (7 ^ 17) 3 ∧ ZarembaPowersOf7.HasZarembaWitness (7 ^ 17) 3",
+      "ZarembaPowersOf7.prop2_bound3_doubling_15": "∀ (j : ℕ), ZarembaPowersOf7.HasS2Witness (7 ^ (15 * 2 ^ j)) 3 ∧ ZarembaPowersOf7.HasZarembaWitness (7 ^ (15 * 2 ^ j)) 3",
+      "ZarembaPowersOf7.prop2_bound3_doubling_17": "∀ (j : ℕ), ZarembaPowersOf7.HasS1Witness (7 ^ (17 * 2 ^ j)) 3 ∧ ZarembaPowersOf7.HasZarembaWitness (7 ^ (17 * 2 ^ j)) 3",
+      "ZarembaPowersOf7.prop2_bound3_powers_of_7_odd_part_le_17": "∀ (n : ℕ), 1 ≤ n → ZarembaPowersOf7.oddPart n ≤ 17 → ZarembaPowersOf7.HasZarembaWitness (7 ^ n) 3",
+      "ZarembaPowersOf7.prop2_bound3_all_le_18": "∀ (n : ℕ), 1 ≤ n → n ≤ 18 → ZarembaPowersOf7.HasZarembaWitness (7 ^ n) 3",
+      "ZarembaPowersOf7.prop2_bound4_odd_part_le_17": "∀ (c j : ℕ), Odd c → c ≤ 17 → ZarembaPowersOf7.HasS1Witness (7 ^ (c * 2 ^ j)) 4 ∧ ZarembaPowersOf7.HasZarembaWitness (7 ^ (c * 2 ^ j)) 4",
+      "ZarembaPowersOf7.prop2_bound4_powers_of_7_odd_part_le_17": "∀ (n : ℕ), 1 ≤ n → ZarembaPowersOf7.oddPart n ≤ 17 → ZarembaPowersOf7.HasZarembaWitness (7 ^ n) 4",
+      "ZarembaPowersOf7.prop2_bound4_all_le_18": "∀ (n : ℕ), 1 ≤ n → n ≤ 18 → ZarembaPowersOf7.HasZarembaWitness (7 ^ n) 4",
+      "ZarembaPowersOf7.paper_zaremba_main_summary_edition5": "(∀ (n : ℕ), 1 ≤ n → ZarembaPowersOf7.oddPart n ≤ 41 ∨ n = 43 ∨ n = 86 → ZarembaPowersOf7.HasZarembaWitness (7 ^ n) 5) ∧ (∀ (n : ℕ), 1 ≤ n → ZarembaPowersOf7.oddPart n ≤ 17 → ZarembaPowersOf7.HasZarembaWitness (7 ^ n) 4) ∧ (∀ (n : ℕ), 1 ≤ n → ZarembaPowersOf7.oddPart n ≤ 17 → ZarembaPowersOf7.HasZarembaWitness (7 ^ n) 3) ∧ ¬ZarembaPowersOf7.HasZarembaWitness (7 ^ 7) 2 ∧ (∀ n ∈ [1, 2, 3, 4, 5, 6, 8], ZarembaPowersOf7.HasZarembaWitness (7 ^ n) 2) ∧ ∀ (n : ℕ), 1 ≤ n → ZarembaPowersOf7.HasZarembaWitness (7 ^ n) 6",
+      "ZarembaPowersOf7.bound5N43Table_forty_fold_to_n86_exact": "ZarembaPowersOf7.bound5N43Table.length = 47 ∧\n  (List.filter (fun (r : ZarembaPowersOf7.N43Witness) => (r.w.getLastD 0).ble 4) ZarembaPowersOf7.bound5N43Table).length = 40 ∧\n    ∀ r ∈ ZarembaPowersOf7.bound5N43Table,\n      r.w.getLastD 0 ≤ 4 →\n        have w' := ZarembaPowersOf7.foldWord r.w 1;\n        have a' := (ZarembaPowersOf7.wordMatN w').c;\n        ZarembaPowersOf7.IsCanonical w' ∧ (ZarembaPowersOf7.wordMatN w').a = 7 ^ 86 ∧ ZarembaPowersOf7.maxList w' ≤ 5 ∧ w'.getLastD 0 = 5 ∧ 0 < a' ∧ a' < 7 ^ 86 ∧ a'.Coprime (7 ^ 86) ∧ ZarembaPowersOf7.cfEuclid a' (7 ^ 86) = w' ∧ ZarembaPowersOf7.maxQuot a' (7 ^ 86) ≤ 5"
+    },
+    "statement_sha256": {
+      "ZarembaPowersOf7.thm1_bound5_powers_of_7": "ffd3b8eb32f93d6699b496da3af95773037c522825231b0a74f8eb1fdcd986b7",
+      "ZarembaPowersOf7.thm1_bound5_odd_part_le_41": "f00e716f2ffcd394a269639122ef833bad3062c6999ea0120f9ebe4a2110c3f3",
+      "ZarembaPowersOf7.thm1_bound5_n43": "297d137e5ea3e3ec25aa4ac22309e95e8de0bb12684d883df593e9bee318f600",
+      "ZarembaPowersOf7.thm1_bound5_all_le_44": "8ba9ebb30ef816fc4f3038f21d31965da0186705f7c5fa701db9ba39f2592f87",
+      "ZarembaPowersOf7.prop2_bound4_powers_of_7": "16e00845abb6a2c77ef5b8ff346232cd63f29e0c3aa51b19440cce69cb48ab87",
+      "ZarembaPowersOf7.prop2_bound4_all_le_16": "c998feaf4a26a295252ef6ec4d37697a8caac77e176cbe3c11e9ffa53383d3fe",
+      "ZarembaPowersOf7.prop2_bound3_powers_of_7": "d8175e75bc58b8c425df0b4a20fe45e097ed7b2991257949c5e388b3f9dd17ff",
+      "ZarembaPowersOf7.prop2_bound3_all_le_14": "0e2d1d317e9003465415fbd75843a6ef0817436be939433eb3b71cb8e86b8ddf",
+      "ZarembaPowersOf7.prop2_bound2_fails_at_7_pow_7": "d8c3c8cd1af99d9b6b18f25a9c3afc3ab8ac11da7f3cc18e058564e9d35df727",
+      "ZarembaPowersOf7.prop2_bound2_ge3_at_7_pow_7": "cd49b16dacfa36a525876d96eee8c27cc2b06e401bfb30b4e01aec5298ce098f",
+      "ZarembaPowersOf7.prop2_bound2_holds_1_to_6_and_8": "b3cb13dd42d6f1cc7cc3a4f8fea872869773402ffa14624ea02fa8b9957e66a6",
+      "ZarembaPowersOf7.prop2_bound2_exact_census": "f05377947480a10c7bdab4b6ac92f0b5e21b215440c6f2e7721507d52d89bbd2",
+      "ZarembaPowersOf7.prop2_bound2_exact_counts": "e77435ef2602b32b89ef2dc29b679941d90b5fb8167fb44095f98c6cc7f05d59",
+      "ZarembaPowersOf7.lemma3_classical_fold": "b30cffd2d26d834ab72b3e41c090b6ece134c003253f9346fb95309fb0eb7f76",
+      "ZarembaPowersOf7.lemma3_classical_fold_max": "ab7251ccd0bcc06200ee060807193acb7e7ec37ed0c47941d4118cc7775a7346",
+      "ZarembaPowersOf7.lemma3_twisted_fold_iff": "70c6746c193f2cbb4c0ddd409f41039246617efa2f36385fbf837b105fece505",
+      "ZarembaPowersOf7.lemma3_twisted_fold_tail": "b8cb90d02ca3f07a34bc6674aaf57db8f514f95e51f69126d182961fc2e07905",
+      "ZarembaPowersOf7.lemma3_obstruction_t1": "078b692b501730f9526c53e2b60530a7c7c5b6903b3b7996b7151261a9d3ea41",
+      "ZarembaPowersOf7.lemma3_obstruction_bound5_t": "01f0e25c4e1909e99b84e9250fc70e380bab8ab3af6e40ee2ca50aefa6caeeab",
+      "ZarembaPowersOf7.lemma3_no_classical_fold_odd_power_7": "71d45c5afbd7a0d6db9560f83bedae3fd85cefef35ccb3ed46d814c22c4ccc37",
+      "ZarembaPowersOf7.lemma3_twisted_fold_t1_headD": "ec259a41cd261b60f198a2811173176663f381bd18f4a9c8e1758c06a5dd495e",
+      "ZarembaPowersOf7.lemma3_twisted_fold_bound5_t_gt": "4589c6e07728521dd0bcc0ee76ab2e71c269803ab663f63c608df217a9d40051",
+      "ZarembaPowersOf7.prop4_s1_preservation": "182b343ba542b234bc819fbde77ff69107077842195d09711641d07e76c03696",
+      "ZarembaPowersOf7.prop4_s1_doubling_base": "217f572a06d85a2ce6a970dc93381fee14b62b27ec7ffe6853e8856dfc087136",
+      "ZarembaPowersOf7.prop4_s1_doubling": "df6a143ba13d44adaaf0ca89fc5353ab7e9e3d07f1230304cf1110fea01bf584",
+      "ZarembaPowersOf7.prop4_s2_preservation": "17ac4027f8e87f57761965be1b261e186033e37ee0ea3dd52f482800a8284e7c",
+      "ZarembaPowersOf7.prop4_s2_doubling_base": "c694951c5544719abaa6e8870d9ae456f01da1129d2cde2ad51c1bd73cffb7d0",
+      "ZarembaPowersOf7.prop4_s2_doubling": "35d8f04eba57f0a3ea44d2e9b58337776248ff5e936c7539c08e25d195077cbd",
+      "ZarembaPowersOf7.prop4_bound6_s1_all_powers_of_7": "e7def204136f9ef2591c8c946ee962deb684869f5bff74ade39a3529b279dd34",
+      "ZarembaPowersOf7.prop4_bound6_closure_all_powers_of_7": "c0f21f99140914f7d0bdc68bfd45c65008a1608d7ee9c4af21508c51b71dce52",
+      "ZarembaPowersOf7.otherExpansion_valid": "ed1eee4651d3d6fc60aef842d58fb9bf0165b7318afc6ec3887d060e28b0133f",
+      "ZarembaPowersOf7.posWord_eq_canonical_or_other": "7b41d9b206956b0671cea2ed4a70f85a5ca25a66c68725538b51651510767f81",
+      "ZarembaPowersOf7.example_fold1_3_2": "1dac81f1f394f8b88ac028ccbe02c6caa9884e7e4cb48aa27e4089879034c964",
+      "ZarembaPowersOf7.example_fold1_iter": "f82fed86766ae7fe340f1243020441ccd2fdbf6f32de3fd1bc27f0952b8f5dab",
+      "ZarembaPowersOf7.example_fold7_3_2": "62f8fc56394642228e2ae5fe9cbe3e52b1e2703371a9c9a193a207afe6ae5400",
+      "ZarembaPowersOf7.example_five_six": "aaa2bdc0b047f7743a2002898607818c8ce0125a55c4ff6a742336c4134d55ae",
+      "ZarembaPowersOf7.example_totient_7_7": "23093c5c5b897d584ed9e5f927f416cd48eb7ae2601fad7f7cf127f90fff3837",
+      "ZarembaPowersOf7.example_totient_7_8": "901c7168846957e78a16fe6b6c2567b48c8f85147e1290f746cbc338b04f9e29",
+      "ZarembaPowersOf7.fold1_bound5_of_head5_last_le4": "ac4f622fa29c71cc7b809e2bca5681ba6921029ea6ae9d6655e58023f7358b0e",
+      "ZarembaPowersOf7.bound5N43Table_forty_fold_to_n86": "2c901c4b11b064ace591b9f352068ee5997e1a280abb77357c7850b0bbb1e5f2",
+      "ZarembaPowersOf7.thm1_bound5_n86": "a50b05d6a5dfa921bce4d35dad35af897d6274bfa3939638c44ed79bec777cf7",
+      "ZarembaPowersOf7.thm1_bound5_powers_of_7_with_n86": "60dd7f549812ce6c56300825ad2823e0129f3797279ddaae78c016f91ab8baa0",
+      "ZarembaPowersOf7.paper_zaremba_main_summary": "c18303cfde4447dad7e18a6db9e14b89c5c762a5dbad12ae8bc75027088c370a",
+      "ZarembaPowersOf7.prop2_bound3_seed_7_pow_15_s2": "c724432f0be51bd8b56e57fcfecf7fd0b2a20565eaca4fc147b02e5c453a616c",
+      "ZarembaPowersOf7.prop2_bound3_seed_7_pow_17_s1": "4c97f70ef5cbf1ae5a7f56de0850ec1cc0326a887e9c453039ab430bd069c371",
+      "ZarembaPowersOf7.prop2_bound3_doubling_15": "8aaa4bc86c0d35b68e3ba310fd1dc1be192399e12632abce52b4c115d2d1ff9a",
+      "ZarembaPowersOf7.prop2_bound3_doubling_17": "7c5fcf8bcf200ee17ad4304c8214196fb13ce5b5b0697381809f24f282675483",
+      "ZarembaPowersOf7.prop2_bound3_powers_of_7_odd_part_le_17": "514ad43e969787dda7d790c29870265739185c1b48ef3f83783ab294fe1c1274",
+      "ZarembaPowersOf7.prop2_bound3_all_le_18": "9c2d6605262aa40240d7f351c0d626f18cef09ec1873019dd3a2ad392c24a23b",
+      "ZarembaPowersOf7.prop2_bound4_odd_part_le_17": "386e00455af2161ecb12b2f47a09341bf9f18d8fcfecd130bf7b27c87fd6a827",
+      "ZarembaPowersOf7.prop2_bound4_powers_of_7_odd_part_le_17": "13c7275d106bffcfd027549e6e64651857a935c9ecff5c1f5ef74ab49eb08803",
+      "ZarembaPowersOf7.prop2_bound4_all_le_18": "56dad2105f39149351d3122a75830e256990595b6b7c3eecf30a942089e54030",
+      "ZarembaPowersOf7.paper_zaremba_main_summary_edition5": "d3ebb69d64737cd73f8d95d54111a4f6f9949549155b7d38396a5e5b972e5c05",
+      "ZarembaPowersOf7.bound5N43Table_forty_fold_to_n86_exact": "8107a8e94eb5b29610cd5da177478f53702591d166c5f1f4767640cd3d12472f"
+    },
+    "binders": {
+      "ZarembaPowersOf7.thm1_bound5_powers_of_7": 3,
+      "ZarembaPowersOf7.thm1_bound5_odd_part_le_41": 4,
+      "ZarembaPowersOf7.thm1_bound5_n43": 0,
+      "ZarembaPowersOf7.thm1_bound5_all_le_44": 3,
+      "ZarembaPowersOf7.prop2_bound4_powers_of_7": 3,
+      "ZarembaPowersOf7.prop2_bound4_all_le_16": 3,
+      "ZarembaPowersOf7.prop2_bound3_powers_of_7": 3,
+      "ZarembaPowersOf7.prop2_bound3_all_le_14": 3,
+      "ZarembaPowersOf7.prop2_bound2_fails_at_7_pow_7": 0,
+      "ZarembaPowersOf7.prop2_bound2_ge3_at_7_pow_7": 4,
+      "ZarembaPowersOf7.prop2_bound2_holds_1_to_6_and_8": 2,
+      "ZarembaPowersOf7.prop2_bound2_exact_census": 0,
+      "ZarembaPowersOf7.prop2_bound2_exact_counts": 0,
+      "ZarembaPowersOf7.lemma3_classical_fold": 9,
+      "ZarembaPowersOf7.lemma3_classical_fold_max": 6,
+      "ZarembaPowersOf7.lemma3_twisted_fold_iff": 10,
+      "ZarembaPowersOf7.lemma3_twisted_fold_tail": 15,
+      "ZarembaPowersOf7.lemma3_obstruction_t1": 7,
+      "ZarembaPowersOf7.lemma3_obstruction_bound5_t": 11,
+      "ZarembaPowersOf7.lemma3_no_classical_fold_odd_power_7": 12,
+      "ZarembaPowersOf7.lemma3_twisted_fold_t1_headD": 15,
+      "ZarembaPowersOf7.lemma3_twisted_fold_bound5_t_gt": 17,
+      "ZarembaPowersOf7.prop4_s1_preservation": 7,
+      "ZarembaPowersOf7.prop4_s1_doubling_base": 5,
+      "ZarembaPowersOf7.prop4_s1_doubling": 5,
+      "ZarembaPowersOf7.prop4_s2_preservation": 3,
+      "ZarembaPowersOf7.prop4_s2_doubling_base": 4,
+      "ZarembaPowersOf7.prop4_s2_doubling": 4,
+      "ZarembaPowersOf7.prop4_bound6_s1_all_powers_of_7": 2,
+      "ZarembaPowersOf7.prop4_bound6_closure_all_powers_of_7": 2,
+      "ZarembaPowersOf7.otherExpansion_valid": 2,
+      "ZarembaPowersOf7.posWord_eq_canonical_or_other": 7,
+      "ZarembaPowersOf7.example_fold1_3_2": 0,
+      "ZarembaPowersOf7.example_fold1_iter": 0,
+      "ZarembaPowersOf7.example_fold7_3_2": 0,
+      "ZarembaPowersOf7.example_five_six": 0,
+      "ZarembaPowersOf7.example_totient_7_7": 0,
+      "ZarembaPowersOf7.example_totient_7_8": 0,
+      "ZarembaPowersOf7.fold1_bound5_of_head5_last_le4": 9,
+      "ZarembaPowersOf7.bound5N43Table_forty_fold_to_n86": 0,
+      "ZarembaPowersOf7.thm1_bound5_n86": 0,
+      "ZarembaPowersOf7.thm1_bound5_powers_of_7_with_n86": 3,
+      "ZarembaPowersOf7.paper_zaremba_main_summary": 0,
+      "ZarembaPowersOf7.prop2_bound3_seed_7_pow_15_s2": 0,
+      "ZarembaPowersOf7.prop2_bound3_seed_7_pow_17_s1": 0,
+      "ZarembaPowersOf7.prop2_bound3_doubling_15": 1,
+      "ZarembaPowersOf7.prop2_bound3_doubling_17": 1,
+      "ZarembaPowersOf7.prop2_bound3_powers_of_7_odd_part_le_17": 3,
+      "ZarembaPowersOf7.prop2_bound3_all_le_18": 3,
+      "ZarembaPowersOf7.prop2_bound4_odd_part_le_17": 4,
+      "ZarembaPowersOf7.prop2_bound4_powers_of_7_odd_part_le_17": 3,
+      "ZarembaPowersOf7.prop2_bound4_all_le_18": 3,
+      "ZarembaPowersOf7.paper_zaremba_main_summary_edition5": 0,
+      "ZarembaPowersOf7.bound5N43Table_forty_fold_to_n86_exact": 0
+    },
+    "witness_coverage": {
+      "ZarembaPowersOf7.thm1_bound5_powers_of_7": "required",
+      "ZarembaPowersOf7.thm1_bound5_odd_part_le_41": "required",
+      "ZarembaPowersOf7.thm1_bound5_n43": "inapplicable",
+      "ZarembaPowersOf7.thm1_bound5_all_le_44": "required",
+      "ZarembaPowersOf7.prop2_bound4_powers_of_7": "required",
+      "ZarembaPowersOf7.prop2_bound4_all_le_16": "required",
+      "ZarembaPowersOf7.prop2_bound3_powers_of_7": "required",
+      "ZarembaPowersOf7.prop2_bound3_all_le_14": "required",
+      "ZarembaPowersOf7.prop2_bound2_fails_at_7_pow_7": "inapplicable",
+      "ZarembaPowersOf7.prop2_bound2_ge3_at_7_pow_7": "required",
+      "ZarembaPowersOf7.prop2_bound2_holds_1_to_6_and_8": "required",
+      "ZarembaPowersOf7.prop2_bound2_exact_census": "inapplicable",
+      "ZarembaPowersOf7.prop2_bound2_exact_counts": "inapplicable",
+      "ZarembaPowersOf7.lemma3_classical_fold": "required",
+      "ZarembaPowersOf7.lemma3_classical_fold_max": "required",
+      "ZarembaPowersOf7.lemma3_twisted_fold_iff": "required",
+      "ZarembaPowersOf7.lemma3_twisted_fold_tail": "required",
+      "ZarembaPowersOf7.lemma3_obstruction_t1": "required",
+      "ZarembaPowersOf7.lemma3_obstruction_bound5_t": "required",
+      "ZarembaPowersOf7.lemma3_no_classical_fold_odd_power_7": "required",
+      "ZarembaPowersOf7.lemma3_twisted_fold_t1_headD": "required",
+      "ZarembaPowersOf7.lemma3_twisted_fold_bound5_t_gt": "required",
+      "ZarembaPowersOf7.prop4_s1_preservation": "required",
+      "ZarembaPowersOf7.prop4_s1_doubling_base": "required",
+      "ZarembaPowersOf7.prop4_s1_doubling": "required",
+      "ZarembaPowersOf7.prop4_s2_preservation": "required",
+      "ZarembaPowersOf7.prop4_s2_doubling_base": "required",
+      "ZarembaPowersOf7.prop4_s2_doubling": "required",
+      "ZarembaPowersOf7.prop4_bound6_s1_all_powers_of_7": "required",
+      "ZarembaPowersOf7.prop4_bound6_closure_all_powers_of_7": "required",
+      "ZarembaPowersOf7.otherExpansion_valid": "required",
+      "ZarembaPowersOf7.posWord_eq_canonical_or_other": "required",
+      "ZarembaPowersOf7.example_fold1_3_2": "inapplicable",
+      "ZarembaPowersOf7.example_fold1_iter": "inapplicable",
+      "ZarembaPowersOf7.example_fold7_3_2": "inapplicable",
+      "ZarembaPowersOf7.example_five_six": "inapplicable",
+      "ZarembaPowersOf7.example_totient_7_7": "inapplicable",
+      "ZarembaPowersOf7.example_totient_7_8": "inapplicable",
+      "ZarembaPowersOf7.fold1_bound5_of_head5_last_le4": "required",
+      "ZarembaPowersOf7.bound5N43Table_forty_fold_to_n86": "inapplicable",
+      "ZarembaPowersOf7.thm1_bound5_n86": "inapplicable",
+      "ZarembaPowersOf7.thm1_bound5_powers_of_7_with_n86": "required",
+      "ZarembaPowersOf7.paper_zaremba_main_summary": "inapplicable",
+      "ZarembaPowersOf7.prop2_bound3_seed_7_pow_15_s2": "inapplicable",
+      "ZarembaPowersOf7.prop2_bound3_seed_7_pow_17_s1": "inapplicable",
+      "ZarembaPowersOf7.prop2_bound3_doubling_15": "inapplicable",
+      "ZarembaPowersOf7.prop2_bound3_doubling_17": "inapplicable",
+      "ZarembaPowersOf7.prop2_bound3_powers_of_7_odd_part_le_17": "required",
+      "ZarembaPowersOf7.prop2_bound3_all_le_18": "required",
+      "ZarembaPowersOf7.prop2_bound4_odd_part_le_17": "required",
+      "ZarembaPowersOf7.prop2_bound4_powers_of_7_odd_part_le_17": "required",
+      "ZarembaPowersOf7.prop2_bound4_all_le_18": "required",
+      "ZarembaPowersOf7.paper_zaremba_main_summary_edition5": "inapplicable",
+      "ZarembaPowersOf7.bound5N43Table_forty_fold_to_n86_exact": "inapplicable"
+    },
+    "nonvacuity": {
+      "ZarembaPowersOf7.thm1_bound5_powers_of_7": "∃ (n : ℕ) (_ : 1 ≤ n) (_ : ZarembaPowersOf7.oddPart n ≤ 41 ∨ n = 43), True",
+      "ZarembaPowersOf7.thm1_bound5_odd_part_le_41": "∃ (c : ℕ) (j : ℕ) (_ : Odd c) (_ : c ≤ 41), True",
+      "ZarembaPowersOf7.thm1_bound5_n43": "True",
+      "ZarembaPowersOf7.thm1_bound5_all_le_44": "∃ (n : ℕ) (_ : 1 ≤ n) (_ : n ≤ 44), True",
+      "ZarembaPowersOf7.prop2_bound4_powers_of_7": "∃ (n : ℕ) (_ : 1 ≤ n) (_ : ZarembaPowersOf7.oddPart n ≤ 15), True",
+      "ZarembaPowersOf7.prop2_bound4_all_le_16": "∃ (n : ℕ) (_ : 1 ≤ n) (_ : n ≤ 16), True",
+      "ZarembaPowersOf7.prop2_bound3_powers_of_7": "∃ (n : ℕ) (_ : 1 ≤ n) (_ : ZarembaPowersOf7.oddPart n ≤ 13), True",
+      "ZarembaPowersOf7.prop2_bound3_all_le_14": "∃ (n : ℕ) (_ : 1 ≤ n) (_ : n ≤ 14), True",
+      "ZarembaPowersOf7.prop2_bound2_fails_at_7_pow_7": "True",
+      "ZarembaPowersOf7.prop2_bound2_ge3_at_7_pow_7": "∃ (a : ℕ) (_ : 0 < a) (_ : a < 7 ^ 7) (_ : a.Coprime (7 ^ 7)), True",
+      "ZarembaPowersOf7.prop2_bound2_holds_1_to_6_and_8": "∃ (n : ℕ) (_ : n ∈ [1, 2, 3, 4, 5, 6, 8]), True",
+      "ZarembaPowersOf7.prop2_bound2_exact_census": "True",
+      "ZarembaPowersOf7.prop2_bound2_exact_counts": "True",
+      "ZarembaPowersOf7.lemma3_classical_fold": "∃ (w : List ℕ) (a : ℕ) (q : ℕ) (z : ℕ) (_ : ZarembaPowersOf7.IsPosWord w) (_ : (ZarembaPowersOf7.wordMatN w).a = q) (_ : (ZarembaPowersOf7.wordMatN w).c = a) (_ : 2 ≤ q) (_ : 1 ≤ z), True",
+      "ZarembaPowersOf7.lemma3_classical_fold_max": "∃ (init : List ℕ) (last : ℕ) (z : ℕ) (_ : ∀ x ∈ init, 1 ≤ x) (_ : 2 ≤ last) (_ : 1 ≤ z), True",
+      "ZarembaPowersOf7.lemma3_twisted_fold_iff": "∃ (w : List ℕ) (a : ℕ) (q : ℕ) (z : ℕ) (A : ℕ) (_ : ZarembaPowersOf7.IsPosWord w) (_ : (ZarembaPowersOf7.wordMatN w).a = q) (_ : (ZarembaPowersOf7.wordMatN w).c = a) (_ : 2 ≤ q) (_ : 2 ≤ z), True",
+      "ZarembaPowersOf7.lemma3_twisted_fold_tail": "∃ (w : List ℕ) (u : List ℕ) (a : ℕ) (q : ℕ) (z : ℕ) (t : ℕ) (A : ℕ) (_ : ZarembaPowersOf7.IsPosWord w) (_ : ZarembaPowersOf7.IsPosWord u) (_ : (ZarembaPowersOf7.wordMatN w).a = q) (_ : (ZarembaPowersOf7.wordMatN w).c = a) (_ : 2 ≤ q) (_ : (ZarembaPowersOf7.wordMatN (w ++ u)).a = z * q ^ 2) (_ : (ZarembaPowersOf7.wordMatN (w ++ u)).c = A) (_ : ↑A = ↑a * ↑z * ↑q - ↑t * (↑a * ↑(ZarembaPowersOf7.wordMatN w).b - ↑(ZarembaPowersOf7.wordMatN w).d * ↑q)), True",
+      "ZarembaPowersOf7.lemma3_obstruction_t1": "∃ (w : List ℕ) (q : ℕ) (j : ℕ) (_ : ZarembaPowersOf7.IsPosWord w) (_ : (ZarembaPowersOf7.wordMatN w).a = q) (_ : 2 ≤ q) (_ : 1 ≤ j), True",
+      "ZarembaPowersOf7.lemma3_obstruction_bound5_t": "∃ (w : List ℕ) (q : ℕ) (j : ℕ) (t : ℕ) (_ : ZarembaPowersOf7.IsPosWord w) (_ : (ZarembaPowersOf7.wordMatN w).a = q) (_ : 2 ≤ q) (_ : 1 ≤ j) (_ : 1 ≤ t) (_ : t * (q + (ZarembaPowersOf7.wordMatN w).b) < 7 ^ j * q) (_ : (7 ^ j * q - t * (ZarembaPowersOf7.wordMatN w).b) / (t * q) ≤ 5), True",
+      "ZarembaPowersOf7.lemma3_no_classical_fold_odd_power_7": "∃ (w : List ℕ) (a : ℕ) (q : ℕ) (z : ℕ) (n : ℕ) (_ : ZarembaPowersOf7.IsPosWord w) (_ : (ZarembaPowersOf7.wordMatN w).a = q) (_ : (ZarembaPowersOf7.wordMatN w).c = a) (_ : 2 ≤ q) (_ : 1 ≤ z) (_ : Odd n) (_ : z * q ^ 2 = 7 ^ n), True",
+      "ZarembaPowersOf7.lemma3_twisted_fold_t1_headD": "∃ (w : List ℕ) (u : List ℕ) (a : ℕ) (q : ℕ) (j : ℕ) (A : ℕ) (_ : ZarembaPowersOf7.IsPosWord w) (_ : ZarembaPowersOf7.IsPosWord u) (_ : (ZarembaPowersOf7.wordMatN w).a = q) (_ : (ZarembaPowersOf7.wordMatN w).c = a) (_ : 2 ≤ q) (_ : 1 ≤ j) (_ : (ZarembaPowersOf7.wordMatN (w ++ u)).a = 7 ^ j * q ^ 2) (_ : (ZarembaPowersOf7.wordMatN (w ++ u)).c = A) (_ : ↑A = ↑a * 7 ^ j * ↑q - 1 * (↑a * ↑(ZarembaPowersOf7.wordMatN w).b - ↑(ZarembaPowersOf7.wordMatN w).d * ↑q)), True",
+      "ZarembaPowersOf7.lemma3_twisted_fold_bound5_t_gt": "∃ (w : List ℕ) (u : List ℕ) (a : ℕ) (q : ℕ) (j : ℕ) (t : ℕ) (A : ℕ) (_ : ZarembaPowersOf7.IsPosWord w) (_ : ZarembaPowersOf7.IsPosWord u) (_ : (ZarembaPowersOf7.wordMatN w).a = q) (_ : (ZarembaPowersOf7.wordMatN w).c = a) (_ : 2 ≤ q) (_ : 1 ≤ j) (_ : (ZarembaPowersOf7.wordMatN (w ++ u)).a = 7 ^ j * q ^ 2) (_ : (ZarembaPowersOf7.wordMatN (w ++ u)).c = A) (_ : ↑A = ↑a * 7 ^ j * ↑q - ↑t * (↑a * ↑(ZarembaPowersOf7.wordMatN w).b - ↑(ZarembaPowersOf7.wordMatN w).d * ↑q)) (_ : ZarembaPowersOf7.maxList (w ++ u) ≤ 5), True",
+      "ZarembaPowersOf7.prop4_s1_preservation": "∃ (w : List ℕ) (k : ℕ) (z : ℕ) (_ : ZarembaPowersOf7.IsS1 w k) (_ : 3 ≤ k) (_ : 1 ≤ z) (_ : z ≤ k + 1), True",
+      "ZarembaPowersOf7.prop4_s1_doubling_base": "∃ (q : ℕ) (k : ℕ) (_ : 3 ≤ k) (_ : ZarembaPowersOf7.HasS1Witness q k) (j : ℕ), True",
+      "ZarembaPowersOf7.prop4_s1_doubling": "∃ (c : ℕ) (k : ℕ) (_ : 3 ≤ k) (_ : ZarembaPowersOf7.HasS1Witness (7 ^ c) k) (j : ℕ), True",
+      "ZarembaPowersOf7.prop4_s2_preservation": "∃ (w : List ℕ) (k : ℕ) (_ : ZarembaPowersOf7.IsS2 w k), True",
+      "ZarembaPowersOf7.prop4_s2_doubling_base": "∃ (q : ℕ) (k : ℕ) (_ : ZarembaPowersOf7.HasS2Witness q k) (j : ℕ), True",
+      "ZarembaPowersOf7.prop4_s2_doubling": "∃ (c : ℕ) (k : ℕ) (_ : ZarembaPowersOf7.HasS2Witness (7 ^ c) k) (j : ℕ), True",
+      "ZarembaPowersOf7.prop4_bound6_s1_all_powers_of_7": "∃ (n : ℕ) (_ : 1 ≤ n), True",
+      "ZarembaPowersOf7.prop4_bound6_closure_all_powers_of_7": "∃ (n : ℕ) (_ : 1 ≤ n), True",
+      "ZarembaPowersOf7.otherExpansion_valid": "∃ (w : List ℕ) (_ : ZarembaPowersOf7.IsCanonical w), True",
+      "ZarembaPowersOf7.posWord_eq_canonical_or_other": "∃ (w : List ℕ) (a : ℕ) (q : ℕ) (_ : ZarembaPowersOf7.IsPosWord w) (_ : (ZarembaPowersOf7.wordMatN w).a = q) (_ : (ZarembaPowersOf7.wordMatN w).c = a) (_ : a < q), True",
+      "ZarembaPowersOf7.example_fold1_3_2": "True",
+      "ZarembaPowersOf7.example_fold1_iter": "True",
+      "ZarembaPowersOf7.example_fold7_3_2": "True",
+      "ZarembaPowersOf7.example_five_six": "True",
+      "ZarembaPowersOf7.example_totient_7_7": "True",
+      "ZarembaPowersOf7.example_totient_7_8": "True",
+      "ZarembaPowersOf7.fold1_bound5_of_head5_last_le4": "∃ (w : List ℕ) (q : ℕ) (_ : ZarembaPowersOf7.IsCanonical w) (_ : 2 ≤ w.length) (_ : (ZarembaPowersOf7.wordMatN w).a = q) (_ : 2 ≤ q) (_ : ZarembaPowersOf7.maxList w ≤ 5) (_ : w.headD 0 = 5) (_ : w.getLastD 0 ≤ 4), True",
+      "ZarembaPowersOf7.bound5N43Table_forty_fold_to_n86": "True",
+      "ZarembaPowersOf7.thm1_bound5_n86": "True",
+      "ZarembaPowersOf7.thm1_bound5_powers_of_7_with_n86": "∃ (n : ℕ) (_ : 1 ≤ n) (_ : ZarembaPowersOf7.oddPart n ≤ 41 ∨ n = 43 ∨ n = 86), True",
+      "ZarembaPowersOf7.paper_zaremba_main_summary": "True",
+      "ZarembaPowersOf7.prop2_bound3_seed_7_pow_15_s2": "True",
+      "ZarembaPowersOf7.prop2_bound3_seed_7_pow_17_s1": "True",
+      "ZarembaPowersOf7.prop2_bound3_doubling_15": "∃ (j : ℕ), True",
+      "ZarembaPowersOf7.prop2_bound3_doubling_17": "∃ (j : ℕ), True",
+      "ZarembaPowersOf7.prop2_bound3_powers_of_7_odd_part_le_17": "∃ (n : ℕ) (_ : 1 ≤ n) (_ : ZarembaPowersOf7.oddPart n ≤ 17), True",
+      "ZarembaPowersOf7.prop2_bound3_all_le_18": "∃ (n : ℕ) (_ : 1 ≤ n) (_ : n ≤ 18), True",
+      "ZarembaPowersOf7.prop2_bound4_odd_part_le_17": "∃ (c : ℕ) (j : ℕ) (_ : Odd c) (_ : c ≤ 17), True",
+      "ZarembaPowersOf7.prop2_bound4_powers_of_7_odd_part_le_17": "∃ (n : ℕ) (_ : 1 ≤ n) (_ : ZarembaPowersOf7.oddPart n ≤ 17), True",
+      "ZarembaPowersOf7.prop2_bound4_all_le_18": "∃ (n : ℕ) (_ : 1 ≤ n) (_ : n ≤ 18), True",
+      "ZarembaPowersOf7.paper_zaremba_main_summary_edition5": "True",
+      "ZarembaPowersOf7.bound5N43Table_forty_fold_to_n86_exact": "True"
+    },
+    "witnesses": {
+      "ZarembaPowersOf7.bound5N43Table_forty_fold_to_n86": [],
+      "ZarembaPowersOf7.bound5N43Table_forty_fold_to_n86_exact": [],
+      "ZarembaPowersOf7.example_five_six": [],
+      "ZarembaPowersOf7.example_fold1_3_2": [],
+      "ZarembaPowersOf7.example_fold1_iter": [],
+      "ZarembaPowersOf7.example_fold7_3_2": [],
+      "ZarembaPowersOf7.example_totient_7_7": [],
+      "ZarembaPowersOf7.example_totient_7_8": [],
+      "ZarembaPowersOf7.fold1_bound5_of_head5_last_le4": [
+        "ZarembaPowersOf7Sanity.fold1_bound5_of_head5_last_le4_nonvacuous"
+      ],
+      "ZarembaPowersOf7.lemma3_classical_fold": [
+        "ZarembaPowersOf7Sanity.lemma3_classical_fold_nonvacuous"
+      ],
+      "ZarembaPowersOf7.lemma3_classical_fold_max": [
+        "ZarembaPowersOf7Sanity.lemma3_classical_fold_max_nonvacuous"
+      ],
+      "ZarembaPowersOf7.lemma3_no_classical_fold_odd_power_7": [
+        "ZarembaPowersOf7Sanity.lemma3_no_classical_fold_odd_power_7_nonvacuous"
+      ],
+      "ZarembaPowersOf7.lemma3_obstruction_bound5_t": [
+        "ZarembaPowersOf7Sanity.lemma3_obstruction_bound5_t_nonvacuous"
+      ],
+      "ZarembaPowersOf7.lemma3_obstruction_t1": [
+        "ZarembaPowersOf7Sanity.lemma3_obstruction_t1_nonvacuous"
+      ],
+      "ZarembaPowersOf7.lemma3_twisted_fold_bound5_t_gt": [
+        "ZarembaPowersOf7Sanity.lemma3_twisted_fold_bound5_t_gt_nonvacuous"
+      ],
+      "ZarembaPowersOf7.lemma3_twisted_fold_iff": [
+        "ZarembaPowersOf7Sanity.lemma3_twisted_fold_iff_nonvacuous"
+      ],
+      "ZarembaPowersOf7.lemma3_twisted_fold_t1_headD": [
+        "ZarembaPowersOf7Sanity.lemma3_twisted_fold_t1_headD_nonvacuous"
+      ],
+      "ZarembaPowersOf7.lemma3_twisted_fold_tail": [
+        "ZarembaPowersOf7Sanity.lemma3_twisted_fold_tail_nonvacuous"
+      ],
+      "ZarembaPowersOf7.otherExpansion_valid": [
+        "ZarembaPowersOf7Sanity.otherExpansion_valid_nonvacuous"
+      ],
+      "ZarembaPowersOf7.paper_zaremba_main_summary": [],
+      "ZarembaPowersOf7.paper_zaremba_main_summary_edition5": [],
+      "ZarembaPowersOf7.posWord_eq_canonical_or_other": [
+        "ZarembaPowersOf7Sanity.posWord_eq_canonical_or_other_nonvacuous"
+      ],
+      "ZarembaPowersOf7.prop2_bound2_exact_census": [],
+      "ZarembaPowersOf7.prop2_bound2_exact_counts": [],
+      "ZarembaPowersOf7.prop2_bound2_fails_at_7_pow_7": [],
+      "ZarembaPowersOf7.prop2_bound2_ge3_at_7_pow_7": [
+        "ZarembaPowersOf7Sanity.prop2_bound2_ge3_at_7_pow_7_nonvacuous"
+      ],
+      "ZarembaPowersOf7.prop2_bound2_holds_1_to_6_and_8": [
+        "ZarembaPowersOf7Sanity.prop2_bound2_holds_1_to_6_and_8_nonvacuous"
+      ],
+      "ZarembaPowersOf7.prop2_bound3_all_le_14": [
+        "ZarembaPowersOf7Sanity.prop2_bound3_all_le_14_nonvacuous"
+      ],
+      "ZarembaPowersOf7.prop2_bound3_all_le_18": [
+        "ZarembaPowersOf7Sanity.prop2_bound3_all_le_18_nonvacuous",
+        "ZarembaPowersOf7Sanity.prop2_bound4_all_le_18_nonvacuous"
+      ],
+      "ZarembaPowersOf7.prop2_bound3_doubling_15": [],
+      "ZarembaPowersOf7.prop2_bound3_doubling_17": [],
+      "ZarembaPowersOf7.prop2_bound3_powers_of_7": [
+        "ZarembaPowersOf7Sanity.prop2_bound3_powers_of_7_nonvacuous"
+      ],
+      "ZarembaPowersOf7.prop2_bound3_powers_of_7_odd_part_le_17": [
+        "ZarembaPowersOf7Sanity.prop2_bound3_powers_of_7_odd_part_le_17_nonvacuous",
+        "ZarembaPowersOf7Sanity.prop2_bound4_powers_of_7_odd_part_le_17_nonvacuous"
+      ],
+      "ZarembaPowersOf7.prop2_bound3_seed_7_pow_15_s2": [],
+      "ZarembaPowersOf7.prop2_bound3_seed_7_pow_17_s1": [],
+      "ZarembaPowersOf7.prop2_bound4_all_le_16": [
+        "ZarembaPowersOf7Sanity.prop2_bound4_all_le_16_nonvacuous"
+      ],
+      "ZarembaPowersOf7.prop2_bound4_all_le_18": [
+        "ZarembaPowersOf7Sanity.prop2_bound3_all_le_18_nonvacuous",
+        "ZarembaPowersOf7Sanity.prop2_bound4_all_le_18_nonvacuous"
+      ],
+      "ZarembaPowersOf7.prop2_bound4_odd_part_le_17": [
+        "ZarembaPowersOf7Sanity.prop2_bound4_odd_part_le_17_nonvacuous"
+      ],
+      "ZarembaPowersOf7.prop2_bound4_powers_of_7": [
+        "ZarembaPowersOf7Sanity.prop2_bound4_powers_of_7_nonvacuous"
+      ],
+      "ZarembaPowersOf7.prop2_bound4_powers_of_7_odd_part_le_17": [
+        "ZarembaPowersOf7Sanity.prop2_bound3_powers_of_7_odd_part_le_17_nonvacuous",
+        "ZarembaPowersOf7Sanity.prop2_bound4_powers_of_7_odd_part_le_17_nonvacuous"
+      ],
+      "ZarembaPowersOf7.prop4_bound6_closure_all_powers_of_7": [
+        "ZarembaPowersOf7Sanity.prop4_bound6_closure_all_powers_of_7_nonvacuous",
+        "ZarembaPowersOf7Sanity.prop4_bound6_s1_all_powers_of_7_nonvacuous"
+      ],
+      "ZarembaPowersOf7.prop4_bound6_s1_all_powers_of_7": [
+        "ZarembaPowersOf7Sanity.prop4_bound6_closure_all_powers_of_7_nonvacuous",
+        "ZarembaPowersOf7Sanity.prop4_bound6_s1_all_powers_of_7_nonvacuous"
+      ],
+      "ZarembaPowersOf7.prop4_s1_doubling": [
+        "ZarembaPowersOf7Sanity.prop4_s1_doubling_nonvacuous"
+      ],
+      "ZarembaPowersOf7.prop4_s1_doubling_base": [
+        "ZarembaPowersOf7Sanity.prop4_s1_doubling_base_nonvacuous"
+      ],
+      "ZarembaPowersOf7.prop4_s1_preservation": [
+        "ZarembaPowersOf7Sanity.prop4_s1_preservation_nonvacuous"
+      ],
+      "ZarembaPowersOf7.prop4_s2_doubling": [
+        "ZarembaPowersOf7Sanity.prop4_s2_doubling_nonvacuous"
+      ],
+      "ZarembaPowersOf7.prop4_s2_doubling_base": [
+        "ZarembaPowersOf7Sanity.prop4_s2_doubling_base_nonvacuous"
+      ],
+      "ZarembaPowersOf7.prop4_s2_preservation": [
+        "ZarembaPowersOf7Sanity.prop4_s2_preservation_nonvacuous"
+      ],
+      "ZarembaPowersOf7.thm1_bound5_all_le_44": [
+        "ZarembaPowersOf7Sanity.thm1_bound5_all_le_44_nonvacuous"
+      ],
+      "ZarembaPowersOf7.thm1_bound5_n43": [],
+      "ZarembaPowersOf7.thm1_bound5_n86": [],
+      "ZarembaPowersOf7.thm1_bound5_odd_part_le_41": [
+        "ZarembaPowersOf7Sanity.thm1_bound5_odd_part_le_41_nonvacuous"
+      ],
+      "ZarembaPowersOf7.thm1_bound5_powers_of_7": [
+        "ZarembaPowersOf7Sanity.thm1_bound5_powers_of_7_nonvacuous"
+      ],
+      "ZarembaPowersOf7.thm1_bound5_powers_of_7_with_n86": [
+        "ZarembaPowersOf7Sanity.thm1_bound5_powers_of_7_with_n86_nonvacuous"
+      ]
+    },
+    "surface": [
+      "ZarembaPowersOf7.HasZarembaWitness",
+      "ZarembaPowersOf7.maxQuot",
+      "ZarembaPowersOf7.cfEuclid",
+      "ZarembaPowersOf7.cfEuclidAux",
+      "ZarembaPowersOf7.maxList",
+      "ZarembaPowersOf7.oddPart",
+      "ZarembaPowersOf7.HasS1Witness",
+      "ZarembaPowersOf7.wordMatN",
+      "ZarembaPowersOf7.Mat2N.M",
+      "ZarembaPowersOf7.Mat2N.mk",
+      "ZarembaPowersOf7.Mat2N",
+      "ZarembaPowersOf7.Mat2N.mul",
+      "ZarembaPowersOf7.Mat2N.one",
+      "ZarembaPowersOf7.IsS1",
+      "ZarembaPowersOf7.IsCanonical",
+      "ZarembaPowersOf7.IsPosWord",
+      "ZarembaPowersOf7.cfVal",
+      "ZarembaPowersOf7.foldWord",
+      "ZarembaPowersOf7.normalizeZeros",
+      "ZarembaPowersOf7.normalizeZerosAux",
+      "ZarembaPowersOf7.canonicalize",
+      "ZarembaPowersOf7.mergeTrailingOnesRev",
+      "ZarembaPowersOf7.IsS2",
+      "ZarembaPowersOf7.HasS2Witness",
+      "ZarembaPowersOf7.otherExpansion",
+      "ZarembaPowersOf7.bound5N43Table",
+      "ZarembaPowersOf7.N43Witness.mk",
+      "ZarembaPowersOf7.N43Witness"
+    ],
+    "domain_model_surface": [
+      "ZarembaPowersOf7.HasZarembaWitness",
+      "ZarembaPowersOf7.maxQuot",
+      "ZarembaPowersOf7.cfEuclid",
+      "ZarembaPowersOf7.cfEuclidAux",
+      "ZarembaPowersOf7.maxList",
+      "ZarembaPowersOf7.oddPart",
+      "ZarembaPowersOf7.HasS1Witness",
+      "ZarembaPowersOf7.wordMatN",
+      "ZarembaPowersOf7.Mat2N.M",
+      "ZarembaPowersOf7.Mat2N",
+      "ZarembaPowersOf7.Mat2N.mul",
+      "ZarembaPowersOf7.Mat2N.one",
+      "ZarembaPowersOf7.IsS1",
+      "ZarembaPowersOf7.IsCanonical",
+      "ZarembaPowersOf7.IsPosWord",
+      "ZarembaPowersOf7.cfVal",
+      "ZarembaPowersOf7.foldWord",
+      "ZarembaPowersOf7.normalizeZeros",
+      "ZarembaPowersOf7.normalizeZerosAux",
+      "ZarembaPowersOf7.canonicalize",
+      "ZarembaPowersOf7.mergeTrailingOnesRev",
+      "ZarembaPowersOf7.IsS2",
+      "ZarembaPowersOf7.HasS2Witness",
+      "ZarembaPowersOf7.otherExpansion",
+      "ZarembaPowersOf7.bound5N43Table",
+      "ZarembaPowersOf7.N43Witness"
+    ],
+    "footguns": [
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "ZarembaPowersOf7.IsS1",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "ZarembaPowersOf7.cfEuclidAux.eq_def",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "modulo_operator",
+        "declaration": "ZarembaPowersOf7.cfEuclidAux.eq_def",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "ZarembaPowersOf7.foldWord",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "ZarembaPowersOf7.lemma3_classical_fold",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Rat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "ZarembaPowersOf7.lemma3_classical_fold_max",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "ZarembaPowersOf7.lemma3_obstruction_bound5_t",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat",
+          "HDiv.hDiv at Rat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "ZarembaPowersOf7.lemma3_obstruction_bound5_t",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "ZarembaPowersOf7.lemma3_obstruction_t1",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "ZarembaPowersOf7.lemma3_obstruction_t1",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "ZarembaPowersOf7.lemma3_twisted_fold_bound5_t_gt",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "ZarembaPowersOf7.lemma3_twisted_fold_t1_headD",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "ZarembaPowersOf7.lemma3_twisted_fold_tail",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat",
+          "HDiv.hDiv at Rat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "ZarembaPowersOf7.lemma3_twisted_fold_tail",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "ZarembaPowersOf7.oddPart",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "ZarembaPowersOf7.otherExpansion",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      }
+    ],
+    "orphan_instances": [],
+    "sanity_theorems": [
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZarembaPowersOf7.oddPart"
+        ],
+        "name": "ZarembaPowersOf7Sanity.prop2_bound4_powers_of_7_odd_part_le_17_nonvacuous",
+        "statement": "∃ (n : ℕ) (_ : 1 ≤ n) (_ : ZarembaPowersOf7.oddPart n ≤ 17), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZarembaPowersOf7.N43Witness",
+          "ZarembaPowersOf7.bound5N43Table"
+        ],
+        "name": "ZarembaPowersOf7Sanity.bound5N43Table_pos",
+        "statement": "ZarembaPowersOf7.bound5N43Table.length = 47"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZarembaPowersOf7.IsPosWord",
+          "ZarembaPowersOf7.Mat2N.a",
+          "ZarembaPowersOf7.wordMatN"
+        ],
+        "name": "ZarembaPowersOf7Sanity.lemma3_obstruction_t1_nonvacuous",
+        "statement": "∃ (w : List ℕ) (q : ℕ) (j : ℕ) (_ : ZarembaPowersOf7.IsPosWord w) (_ : (ZarembaPowersOf7.wordMatN w).a = q) (_ : 2 ≤ q) (_ : 1 ≤ j), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZarembaPowersOf7.HasS1Witness"
+        ],
+        "name": "ZarembaPowersOf7Sanity.prop4_s1_doubling_base_nonvacuous",
+        "statement": "∃ (q : ℕ) (k : ℕ) (_ : 3 ≤ k) (_ : ZarembaPowersOf7.HasS1Witness q k) (_j : ℕ), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZarembaPowersOf7.IsS1"
+        ],
+        "name": "ZarembaPowersOf7Sanity.IsS1_pos",
+        "statement": "ZarembaPowersOf7.IsS1 [3, 2] 5"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ZarembaPowersOf7.Mat2N",
+          "ZarembaPowersOf7.Mat2N.transpose",
+          "ZarembaPowersOf7.Mat2N.mk"
+        ],
+        "name": "ZarembaPowersOf7Sanity.Mat2N_transpose_neg",
+        "statement": "{ a := 7, b := 3, c := 2, d := 1 }.transpose ≠ { a := 7, b := 3, c := 2, d := 1 }"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZarembaPowersOf7.IsPosWord",
+          "ZarembaPowersOf7.Mat2N.a",
+          "ZarembaPowersOf7.wordMatN",
+          "ZarembaPowersOf7.Mat2N.c",
+          "ZarembaPowersOf7.Mat2N.b",
+          "ZarembaPowersOf7.Mat2N.d"
+        ],
+        "name": "ZarembaPowersOf7Sanity.lemma3_twisted_fold_t1_headD_nonvacuous",
+        "statement": "∃ (w : List ℕ) (u : List ℕ) (a : ℕ) (q : ℕ) (j : ℕ) (A : ℕ) (_ : ZarembaPowersOf7.IsPosWord w) (_ : ZarembaPowersOf7.IsPosWord u) (_ : (ZarembaPowersOf7.wordMatN w).a = q) (_ : (ZarembaPowersOf7.wordMatN w).c = a) (_ : 2 ≤ q) (_ : 1 ≤ j) (_ : (ZarembaPowersOf7.wordMatN (w ++ u)).a = 7 ^ j * q ^ 2) (_ : (ZarembaPowersOf7.wordMatN (w ++ u)).c = A) (_ : ↑A = ↑a * 7 ^ j * ↑q - 1 * (↑a * ↑(ZarembaPowersOf7.wordMatN w).b - ↑(ZarembaPowersOf7.wordMatN w).d * ↑q)), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZarembaPowersOf7.maxQuot"
+        ],
+        "name": "ZarembaPowersOf7Sanity.maxQuot_pos",
+        "statement": "ZarembaPowersOf7.maxQuot 2 7 = 3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZarembaPowersOf7.oddPart"
+        ],
+        "name": "ZarembaPowersOf7Sanity.prop2_bound3_powers_of_7_nonvacuous",
+        "statement": "∃ (n : ℕ) (_ : 1 ≤ n) (_ : ZarembaPowersOf7.oddPart n ≤ 13), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ZarembaPowersOf7.Mat2Z",
+          "ZarembaPowersOf7.Mat2N.toZ",
+          "ZarembaPowersOf7.Mat2N.mk",
+          "ZarembaPowersOf7.Mat2Z.one"
+        ],
+        "name": "ZarembaPowersOf7Sanity.Mat2N_toZ_neg",
+        "statement": "{ a := 7, b := 3, c := 2, d := 1 }.toZ ≠ ZarembaPowersOf7.Mat2Z.one"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ZarembaPowersOf7.maxList"
+        ],
+        "name": "ZarembaPowersOf7Sanity.maxList_neg",
+        "statement": "ZarembaPowersOf7.maxList [3, 2, 5, 1] ≠ 3"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "ZarembaPowersOf7Sanity.prop2_bound3_doubling_15_nonvacuous",
+        "statement": "∃ (_j : ℕ), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZarembaPowersOf7.oddPart"
+        ],
+        "name": "ZarembaPowersOf7Sanity.thm1_bound5_powers_of_7_with_n86_nonvacuous",
+        "statement": "∃ (n : ℕ) (_ : 1 ≤ n) (_ : ZarembaPowersOf7.oddPart n ≤ 41 ∨ n = 43 ∨ n = 86), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "ZarembaPowersOf7Sanity.thm1_bound5_odd_part_le_41_nonvacuous",
+        "statement": "∃ (c : ℕ) (_j : ℕ) (_ : Odd c) (_ : c ≤ 41), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZarembaPowersOf7.HasS1Witness"
+        ],
+        "name": "ZarembaPowersOf7Sanity.prop4_s1_doubling_nonvacuous",
+        "statement": "∃ (c : ℕ) (k : ℕ) (_ : 3 ≤ k) (_ : ZarembaPowersOf7.HasS1Witness (7 ^ c) k) (_j : ℕ), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZarembaPowersOf7.Mat2Z",
+          "ZarembaPowersOf7.Mat2N.toZ",
+          "ZarembaPowersOf7.Mat2N.mk",
+          "ZarembaPowersOf7.Mat2Z.mk"
+        ],
+        "name": "ZarembaPowersOf7Sanity.Mat2N_toZ_pos",
+        "statement": "{ a := 7, b := 3, c := 2, d := 1 }.toZ = { a := 7, b := 3, c := 2, d := 1 }"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZarembaPowersOf7.HasS2Witness"
+        ],
+        "name": "ZarembaPowersOf7Sanity.prop4_s2_doubling_nonvacuous",
+        "statement": "∃ (c : ℕ) (k : ℕ) (_ : ZarembaPowersOf7.HasS2Witness (7 ^ c) k) (_j : ℕ), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ZarembaPowersOf7.Mat2Z",
+          "ZarembaPowersOf7.Mat2Z.mul",
+          "ZarembaPowersOf7.Mat2Z.M",
+          "ZarembaPowersOf7.Mat2Z.one"
+        ],
+        "name": "ZarembaPowersOf7Sanity.Mat2Z_mul_neg",
+        "statement": "(ZarembaPowersOf7.Mat2Z.M 3).mul (ZarembaPowersOf7.Mat2Z.M 2) ≠ ZarembaPowersOf7.Mat2Z.one"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZarembaPowersOf7.IsPosWord",
+          "ZarembaPowersOf7.Mat2N.a",
+          "ZarembaPowersOf7.wordMatN",
+          "ZarembaPowersOf7.Mat2N.c",
+          "ZarembaPowersOf7.Mat2N.b",
+          "ZarembaPowersOf7.Mat2N.d",
+          "ZarembaPowersOf7.maxList"
+        ],
+        "name": "ZarembaPowersOf7Sanity.lemma3_twisted_fold_bound5_t_gt_nonvacuous",
+        "statement": "∃ (w : List ℕ) (u : List ℕ) (a : ℕ) (q : ℕ) (j : ℕ) (t : ℕ) (A : ℕ) (_ : ZarembaPowersOf7.IsPosWord w) (_ : ZarembaPowersOf7.IsPosWord u) (_ : (ZarembaPowersOf7.wordMatN w).a = q) (_ : (ZarembaPowersOf7.wordMatN w).c = a) (_ : 2 ≤ q) (_ : 1 ≤ j) (_ : (ZarembaPowersOf7.wordMatN (w ++ u)).a = 7 ^ j * q ^ 2) (_ : (ZarembaPowersOf7.wordMatN (w ++ u)).c = A) (_ : ↑A = ↑a * 7 ^ j * ↑q - ↑t * (↑a * ↑(ZarembaPowersOf7.wordMatN w).b - ↑(ZarembaPowersOf7.wordMatN w).d * ↑q)) (_ : ZarembaPowersOf7.maxList (w ++ u) ≤ 5), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ZarembaPowersOf7.HasZarembaWitness"
+        ],
+        "name": "ZarembaPowersOf7Sanity.HasZarembaWitness_neg",
+        "statement": "¬ZarembaPowersOf7.HasZarembaWitness 7 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZarembaPowersOf7.IsPosWord",
+          "ZarembaPowersOf7.Mat2N.a",
+          "ZarembaPowersOf7.wordMatN",
+          "ZarembaPowersOf7.Mat2N.c",
+          "ZarembaPowersOf7.Mat2N.b",
+          "ZarembaPowersOf7.Mat2N.d"
+        ],
+        "name": "ZarembaPowersOf7Sanity.lemma3_twisted_fold_tail_nonvacuous",
+        "statement": "∃ (w : List ℕ) (u : List ℕ) (a : ℕ) (q : ℕ) (z : ℕ) (t : ℕ) (A : ℕ) (_ : ZarembaPowersOf7.IsPosWord w) (_ : ZarembaPowersOf7.IsPosWord u) (_ : (ZarembaPowersOf7.wordMatN w).a = q) (_ : (ZarembaPowersOf7.wordMatN w).c = a) (_ : 2 ≤ q) (_ : (ZarembaPowersOf7.wordMatN (w ++ u)).a = z * q ^ 2) (_ : (ZarembaPowersOf7.wordMatN (w ++ u)).c = A) (_ : ↑A = ↑a * ↑z * ↑q - ↑t * (↑a * ↑(ZarembaPowersOf7.wordMatN w).b - ↑(ZarembaPowersOf7.wordMatN w).d * ↑q)), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZarembaPowersOf7.wordFirstCol"
+        ],
+        "name": "ZarembaPowersOf7Sanity.wordFirstCol_pos",
+        "statement": "ZarembaPowersOf7.wordFirstCol [3, 2] = (7, 2)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZarembaPowersOf7.oddPart"
+        ],
+        "name": "ZarembaPowersOf7Sanity.thm1_bound5_powers_of_7_nonvacuous",
+        "statement": "∃ (n : ℕ) (_ : 1 ≤ n) (_ : ZarembaPowersOf7.oddPart n ≤ 41 ∨ n = 43), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZarembaPowersOf7.IsS2"
+        ],
+        "name": "ZarembaPowersOf7Sanity.IsS2_pos",
+        "statement": "ZarembaPowersOf7.IsS2 [1, 1, 2] 3"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZarembaPowersOf7.Mat2N",
+          "ZarembaPowersOf7.wordMatN",
+          "ZarembaPowersOf7.Mat2N.mk"
+        ],
+        "name": "ZarembaPowersOf7Sanity.wordMatN_pos",
+        "statement": "ZarembaPowersOf7.wordMatN [3, 2] = { a := 7, b := 3, c := 2, d := 1 }"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ZarembaPowersOf7.Mat2Z.det",
+          "ZarembaPowersOf7.Mat2Z.M"
+        ],
+        "name": "ZarembaPowersOf7Sanity.Mat2Z_det_neg",
+        "statement": "(ZarembaPowersOf7.Mat2Z.M 3).det ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ZarembaPowersOf7.HasS1Witness"
+        ],
+        "name": "ZarembaPowersOf7Sanity.HasS1Witness_neg",
+        "statement": "¬ZarembaPowersOf7.HasS1Witness 1 5"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ZarembaPowersOf7.Mat2Z",
+          "ZarembaPowersOf7.Mat2Z.one",
+          "ZarembaPowersOf7.Mat2Z.mk"
+        ],
+        "name": "ZarembaPowersOf7Sanity.Mat2Z_one_neg",
+        "statement": "ZarembaPowersOf7.Mat2Z.one ≠ { a := 0, b := 0, c := 0, d := 0 }"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZarembaPowersOf7.oddPart"
+        ],
+        "name": "ZarembaPowersOf7Sanity.oddPart_pos",
+        "statement": "ZarembaPowersOf7.oddPart 12 = 3"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "ZarembaPowersOf7Sanity.prop4_bound6_closure_all_powers_of_7_nonvacuous",
+        "statement": "∃ (n : ℕ) (_ : 1 ≤ n), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZarembaPowersOf7.IsPosWord",
+          "ZarembaPowersOf7.Mat2N.a",
+          "ZarembaPowersOf7.wordMatN",
+          "ZarembaPowersOf7.Mat2N.c"
+        ],
+        "name": "ZarembaPowersOf7Sanity.posWord_eq_canonical_or_other_nonvacuous",
+        "statement": "∃ (w : List ℕ) (a : ℕ) (q : ℕ) (_ : ZarembaPowersOf7.IsPosWord w) (_ : (ZarembaPowersOf7.wordMatN w).a = q) (_ : (ZarembaPowersOf7.wordMatN w).c = a) (_ : a < q), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ZarembaPowersOf7.Mat2Z",
+          "ZarembaPowersOf7.Mat2Z.M",
+          "ZarembaPowersOf7.Mat2Z.one"
+        ],
+        "name": "ZarembaPowersOf7Sanity.Mat2Z_M_neg",
+        "statement": "ZarembaPowersOf7.Mat2Z.M 3 ≠ ZarembaPowersOf7.Mat2Z.one"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZarembaPowersOf7.Mat2Z",
+          "ZarembaPowersOf7.Mat2Z.mul",
+          "ZarembaPowersOf7.Mat2Z.M",
+          "ZarembaPowersOf7.Mat2Z.mk"
+        ],
+        "name": "ZarembaPowersOf7Sanity.Mat2Z_mul_pos",
+        "statement": "(ZarembaPowersOf7.Mat2Z.M 3).mul (ZarembaPowersOf7.Mat2Z.M 2) = { a := 7, b := 3, c := 2, d := 1 }"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ZarembaPowersOf7.HasS2Witness"
+        ],
+        "name": "ZarembaPowersOf7Sanity.HasS2Witness_neg",
+        "statement": "¬ZarembaPowersOf7.HasS2Witness 1 3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZarembaPowersOf7.cfEuclid"
+        ],
+        "name": "ZarembaPowersOf7Sanity.cfEuclid_pos",
+        "statement": "ZarembaPowersOf7.cfEuclid 2 7 = [3, 2]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZarembaPowersOf7.Mat2Z",
+          "ZarembaPowersOf7.Mat2Z.transpose",
+          "ZarembaPowersOf7.Mat2Z.mk"
+        ],
+        "name": "ZarembaPowersOf7Sanity.Mat2Z_transpose_pos",
+        "statement": "{ a := 7, b := 3, c := 2, d := 1 }.transpose = { a := 7, b := 2, c := 3, d := 1 }"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZarembaPowersOf7.Mat2N",
+          "ZarembaPowersOf7.Mat2N.mul",
+          "ZarembaPowersOf7.Mat2N.M",
+          "ZarembaPowersOf7.Mat2N.mk"
+        ],
+        "name": "ZarembaPowersOf7Sanity.Mat2N_mul_pos",
+        "statement": "(ZarembaPowersOf7.Mat2N.M 3).mul (ZarembaPowersOf7.Mat2N.M 2) = { a := 7, b := 3, c := 2, d := 1 }"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZarembaPowersOf7.IsCanonical"
+        ],
+        "name": "ZarembaPowersOf7Sanity.otherExpansion_valid_nonvacuous",
+        "statement": "∃ (w : List ℕ) (_ : ZarembaPowersOf7.IsCanonical w), True"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZarembaPowersOf7.foldWord"
+        ],
+        "name": "ZarembaPowersOf7Sanity.foldWord_pos",
+        "statement": "ZarembaPowersOf7.foldWord [3, 2] 1 = [3, 3, 1, 3]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ZarembaPowersOf7.Mat2Z",
+          "ZarembaPowersOf7.wordMatZ",
+          "ZarembaPowersOf7.Mat2Z.one"
+        ],
+        "name": "ZarembaPowersOf7Sanity.wordMatZ_neg",
+        "statement": "ZarembaPowersOf7.wordMatZ [3, 2] ≠ ZarembaPowersOf7.Mat2Z.one"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZarembaPowersOf7.normalizeZeros"
+        ],
+        "name": "ZarembaPowersOf7Sanity.normalizeZeros_pos",
+        "statement": "ZarembaPowersOf7.normalizeZeros [2, 0, 3] = [5]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZarembaPowersOf7.IsPosWord"
+        ],
+        "name": "ZarembaPowersOf7Sanity.IsPosWord_pos",
+        "statement": "ZarembaPowersOf7.IsPosWord [3, 2]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZarembaPowersOf7.cfEuclidAux"
+        ],
+        "name": "ZarembaPowersOf7Sanity.cfEuclidAux_pos",
+        "statement": "ZarembaPowersOf7.cfEuclidAux 7 2 = [3, 2]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ZarembaPowersOf7.cfVal"
+        ],
+        "name": "ZarembaPowersOf7Sanity.cfVal_neg",
+        "statement": "ZarembaPowersOf7.cfVal [3, 2] ≠ 3 / 7"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "ZarembaPowersOf7Sanity.prop4_bound6_s1_all_powers_of_7_nonvacuous",
+        "statement": "∃ (n : ℕ) (_ : 1 ≤ n), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ZarembaPowersOf7.canonicalize"
+        ],
+        "name": "ZarembaPowersOf7Sanity.canonicalize_neg",
+        "statement": "ZarembaPowersOf7.canonicalize [3, 2, 1] ≠ [3, 2, 1]"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ZarembaPowersOf7.normalizeZeros"
+        ],
+        "name": "ZarembaPowersOf7Sanity.normalizeZeros_neg",
+        "statement": "ZarembaPowersOf7.normalizeZeros [2, 0, 3] ≠ [2, 3]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZarembaPowersOf7.otherExpansion"
+        ],
+        "name": "ZarembaPowersOf7Sanity.otherExpansion_pos",
+        "statement": "ZarembaPowersOf7.otherExpansion [3, 2] = [3, 1, 1]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ZarembaPowersOf7.N43Witness",
+          "ZarembaPowersOf7.bound5N43Table"
+        ],
+        "name": "ZarembaPowersOf7Sanity.bound5N43Table_neg",
+        "statement": "ZarembaPowersOf7.bound5N43Table ≠ []"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ZarembaPowersOf7.IsPosWord"
+        ],
+        "name": "ZarembaPowersOf7Sanity.IsPosWord_neg",
+        "statement": "¬ZarembaPowersOf7.IsPosWord [3, 0]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "ZarembaPowersOf7Sanity.thm1_bound5_all_le_44_nonvacuous",
+        "statement": "∃ (n : ℕ) (_ : 1 ≤ n) (_ : n ≤ 44), True"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ZarembaPowersOf7.normalizeZerosAux"
+        ],
+        "name": "ZarembaPowersOf7Sanity.normalizeZerosAux_neg",
+        "statement": "ZarembaPowersOf7.normalizeZerosAux [] [2, 0, 3] ≠ [2, 0, 3]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ZarembaPowersOf7.Mat2N",
+          "ZarembaPowersOf7.wordMatN",
+          "ZarembaPowersOf7.Mat2N.one"
+        ],
+        "name": "ZarembaPowersOf7Sanity.wordMatN_neg",
+        "statement": "ZarembaPowersOf7.wordMatN [3, 2] ≠ ZarembaPowersOf7.Mat2N.one"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ZarembaPowersOf7.wordFirstCol"
+        ],
+        "name": "ZarembaPowersOf7Sanity.wordFirstCol_neg",
+        "statement": "ZarembaPowersOf7.wordFirstCol [3, 2] ≠ (7, 3)"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ZarembaPowersOf7.otherExpansion"
+        ],
+        "name": "ZarembaPowersOf7Sanity.otherExpansion_neg",
+        "statement": "ZarembaPowersOf7.otherExpansion [3, 2] ≠ [3, 2]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ZarembaPowersOf7.Mat2N",
+          "ZarembaPowersOf7.Mat2N.mul",
+          "ZarembaPowersOf7.Mat2N.M"
+        ],
+        "name": "ZarembaPowersOf7Sanity.Mat2N_mul_neg",
+        "statement": "(ZarembaPowersOf7.Mat2N.M 3).mul (ZarembaPowersOf7.Mat2N.M 2) ≠ (ZarembaPowersOf7.Mat2N.M 2).mul (ZarembaPowersOf7.Mat2N.M 3)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZarembaPowersOf7.IsS2"
+        ],
+        "name": "ZarembaPowersOf7Sanity.prop4_s2_preservation_nonvacuous",
+        "statement": "∃ (w : List ℕ) (k : ℕ) (_ : ZarembaPowersOf7.IsS2 w k), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZarembaPowersOf7.HasS2Witness"
+        ],
+        "name": "ZarembaPowersOf7Sanity.prop4_s2_doubling_base_nonvacuous",
+        "statement": "∃ (q : ℕ) (k : ℕ) (_ : ZarembaPowersOf7.HasS2Witness q k) (_j : ℕ), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "ZarembaPowersOf7Sanity.prop2_bound2_holds_1_to_6_and_8_nonvacuous",
+        "statement": "∃ (n : ℕ) (_ : n ∈ [1, 2, 3, 4, 5, 6, 8]), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZarembaPowersOf7.Mat2N",
+          "ZarembaPowersOf7.Mat2N.M",
+          "ZarembaPowersOf7.Mat2N.mk"
+        ],
+        "name": "ZarembaPowersOf7Sanity.Mat2N_M_pos",
+        "statement": "ZarembaPowersOf7.Mat2N.M 3 = { a := 3, b := 1, c := 1, d := 0 }"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZarembaPowersOf7.IsPosWord",
+          "ZarembaPowersOf7.Mat2N.a",
+          "ZarembaPowersOf7.wordMatN",
+          "ZarembaPowersOf7.Mat2N.c"
+        ],
+        "name": "ZarembaPowersOf7Sanity.lemma3_classical_fold_nonvacuous",
+        "statement": "∃ (w : List ℕ) (a : ℕ) (q : ℕ) (z : ℕ) (_ : ZarembaPowersOf7.IsPosWord w) (_ : (ZarembaPowersOf7.wordMatN w).a = q) (_ : (ZarembaPowersOf7.wordMatN w).c = a) (_ : 2 ≤ q) (_ : 1 ≤ z), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ZarembaPowersOf7.maxQuot"
+        ],
+        "name": "ZarembaPowersOf7Sanity.maxQuot_neg",
+        "statement": "ZarembaPowersOf7.maxQuot 2 7 ≠ 2"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZarembaPowersOf7.Mat2Z",
+          "ZarembaPowersOf7.Mat2Z.one",
+          "ZarembaPowersOf7.Mat2Z.mk"
+        ],
+        "name": "ZarembaPowersOf7Sanity.Mat2Z_one_pos",
+        "statement": "ZarembaPowersOf7.Mat2Z.one = { a := 1, b := 0, c := 0, d := 1 }"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "ZarembaPowersOf7Sanity.prop2_bound2_ge3_at_7_pow_7_nonvacuous",
+        "statement": "∃ (a : ℕ) (_ : 0 < a) (_ : a < 7 ^ 7) (_ : a.Coprime (7 ^ 7)), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZarembaPowersOf7.Mat2N",
+          "ZarembaPowersOf7.Mat2N.one",
+          "ZarembaPowersOf7.Mat2N.mk"
+        ],
+        "name": "ZarembaPowersOf7Sanity.Mat2N_one_pos",
+        "statement": "ZarembaPowersOf7.Mat2N.one = { a := 1, b := 0, c := 0, d := 1 }"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZarembaPowersOf7.Mat2N",
+          "ZarembaPowersOf7.Mat2N.transpose",
+          "ZarembaPowersOf7.Mat2N.mk"
+        ],
+        "name": "ZarembaPowersOf7Sanity.Mat2N_transpose_pos",
+        "statement": "{ a := 7, b := 3, c := 2, d := 1 }.transpose = { a := 7, b := 2, c := 3, d := 1 }"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZarembaPowersOf7.cfVal"
+        ],
+        "name": "ZarembaPowersOf7Sanity.cfVal_pos",
+        "statement": "ZarembaPowersOf7.cfVal [3, 2] = 2 / 7"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ZarembaPowersOf7.Mat2Z",
+          "ZarembaPowersOf7.Mat2Z.transpose",
+          "ZarembaPowersOf7.Mat2Z.mk"
+        ],
+        "name": "ZarembaPowersOf7Sanity.Mat2Z_transpose_neg",
+        "statement": "{ a := 7, b := 3, c := 2, d := 1 }.transpose ≠ { a := 7, b := 3, c := 2, d := 1 }"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZarembaPowersOf7.oddPart"
+        ],
+        "name": "ZarembaPowersOf7Sanity.prop2_bound3_powers_of_7_odd_part_le_17_nonvacuous",
+        "statement": "∃ (n : ℕ) (_ : 1 ≤ n) (_ : ZarembaPowersOf7.oddPart n ≤ 17), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZarembaPowersOf7.HasS1Witness"
+        ],
+        "name": "ZarembaPowersOf7Sanity.HasS1Witness_pos",
+        "statement": "ZarembaPowersOf7.HasS1Witness 7 5"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ZarembaPowersOf7.mergeTrailingOnesRev"
+        ],
+        "name": "ZarembaPowersOf7Sanity.mergeTrailingOnesRev_neg",
+        "statement": "ZarembaPowersOf7.mergeTrailingOnesRev [1, 2, 3] ≠ [1, 2, 3]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "ZarembaPowersOf7Sanity.lemma3_classical_fold_max_nonvacuous",
+        "statement": "∃ (init : List ℕ) (last : ℕ) (z : ℕ) (_ : ∀ x ∈ init, 1 ≤ x) (_ : 2 ≤ last) (_ : 1 ≤ z), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ZarembaPowersOf7.IsS2"
+        ],
+        "name": "ZarembaPowersOf7Sanity.IsS2_neg",
+        "statement": "¬ZarembaPowersOf7.IsS2 [3, 2] 3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZarembaPowersOf7.IsPosWord",
+          "ZarembaPowersOf7.Mat2N.a",
+          "ZarembaPowersOf7.wordMatN",
+          "ZarembaPowersOf7.Mat2N.c"
+        ],
+        "name": "ZarembaPowersOf7Sanity.lemma3_no_classical_fold_odd_power_7_nonvacuous",
+        "statement": "∃ (w : List ℕ) (a : ℕ) (q : ℕ) (z : ℕ) (n : ℕ) (_ : ZarembaPowersOf7.IsPosWord w) (_ : (ZarembaPowersOf7.wordMatN w).a = q) (_ : (ZarembaPowersOf7.wordMatN w).c = a) (_ : 2 ≤ q) (_ : 1 ≤ z) (_ : Odd n) (_ : z * q ^ 2 = 7 ^ n), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ZarembaPowersOf7.IsS1"
+        ],
+        "name": "ZarembaPowersOf7Sanity.IsS1_neg",
+        "statement": "¬ZarembaPowersOf7.IsS1 [1, 2] 5"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ZarembaPowersOf7.Mat2N",
+          "ZarembaPowersOf7.Mat2N.one",
+          "ZarembaPowersOf7.Mat2N.mk"
+        ],
+        "name": "ZarembaPowersOf7Sanity.Mat2N_one_neg",
+        "statement": "ZarembaPowersOf7.Mat2N.one ≠ { a := 0, b := 0, c := 0, d := 0 }"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZarembaPowersOf7.Mat2Z.det",
+          "ZarembaPowersOf7.Mat2Z.M"
+        ],
+        "name": "ZarembaPowersOf7Sanity.Mat2Z_det_pos",
+        "statement": "(ZarembaPowersOf7.Mat2Z.M 3).det = -1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZarembaPowersOf7.IsCanonical"
+        ],
+        "name": "ZarembaPowersOf7Sanity.IsCanonical_pos",
+        "statement": "ZarembaPowersOf7.IsCanonical [3, 2]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZarembaPowersOf7.canonicalize"
+        ],
+        "name": "ZarembaPowersOf7Sanity.canonicalize_pos",
+        "statement": "ZarembaPowersOf7.canonicalize [3, 2, 1] = [3, 3]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "ZarembaPowersOf7Sanity.prop2_bound4_all_le_16_nonvacuous",
+        "statement": "∃ (n : ℕ) (_ : 1 ≤ n) (_ : n ≤ 16), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZarembaPowersOf7.mergeTrailingOnesRev"
+        ],
+        "name": "ZarembaPowersOf7Sanity.mergeTrailingOnesRev_pos",
+        "statement": "ZarembaPowersOf7.mergeTrailingOnesRev [1, 2, 3] = [3, 3]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "ZarembaPowersOf7Sanity.prop2_bound4_all_le_18_nonvacuous",
+        "statement": "∃ (n : ℕ) (_ : 1 ≤ n) (_ : n ≤ 18), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "ZarembaPowersOf7Sanity.prop2_bound3_doubling_17_nonvacuous",
+        "statement": "∃ (_j : ℕ), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZarembaPowersOf7.IsS1"
+        ],
+        "name": "ZarembaPowersOf7Sanity.prop4_s1_preservation_nonvacuous",
+        "statement": "∃ (w : List ℕ) (k : ℕ) (z : ℕ) (_ : ZarembaPowersOf7.IsS1 w k) (_ : 3 ≤ k) (_ : 1 ≤ z) (_ : z ≤ k + 1), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZarembaPowersOf7.IsPosWord",
+          "ZarembaPowersOf7.Mat2N.a",
+          "ZarembaPowersOf7.wordMatN",
+          "ZarembaPowersOf7.Mat2N.c"
+        ],
+        "name": "ZarembaPowersOf7Sanity.lemma3_twisted_fold_iff_nonvacuous",
+        "statement": "∃ (w : List ℕ) (a : ℕ) (q : ℕ) (z : ℕ) (_A : ℕ) (_ : ZarembaPowersOf7.IsPosWord w) (_ : (ZarembaPowersOf7.wordMatN w).a = q) (_ : (ZarembaPowersOf7.wordMatN w).c = a) (_ : 2 ≤ q) (_ : 2 ≤ z), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZarembaPowersOf7.IsCanonical",
+          "ZarembaPowersOf7.Mat2N.a",
+          "ZarembaPowersOf7.wordMatN",
+          "ZarembaPowersOf7.maxList"
+        ],
+        "name": "ZarembaPowersOf7Sanity.fold1_bound5_of_head5_last_le4_nonvacuous",
+        "statement": "∃ (w : List ℕ) (q : ℕ) (_ : ZarembaPowersOf7.IsCanonical w) (_ : 2 ≤ w.length) (_ : (ZarembaPowersOf7.wordMatN w).a = q) (_ : 2 ≤ q) (_ : ZarembaPowersOf7.maxList w ≤ 5) (_ : w.headD 0 = 5) (_ : w.getLastD 0 ≤ 4), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZarembaPowersOf7.Mat2Z",
+          "ZarembaPowersOf7.wordMatZ",
+          "ZarembaPowersOf7.Mat2Z.mk"
+        ],
+        "name": "ZarembaPowersOf7Sanity.wordMatZ_pos",
+        "statement": "ZarembaPowersOf7.wordMatZ [3, 2] = { a := 7, b := 3, c := 2, d := 1 }"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZarembaPowersOf7.normalizeZerosAux"
+        ],
+        "name": "ZarembaPowersOf7Sanity.normalizeZerosAux_pos",
+        "statement": "ZarembaPowersOf7.normalizeZerosAux [] [2, 0, 3] = [5]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ZarembaPowersOf7.oddPart"
+        ],
+        "name": "ZarembaPowersOf7Sanity.oddPart_neg",
+        "statement": "ZarembaPowersOf7.oddPart 12 ≠ 12"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "ZarembaPowersOf7Sanity.prop2_bound3_all_le_18_nonvacuous",
+        "statement": "∃ (n : ℕ) (_ : 1 ≤ n) (_ : n ≤ 18), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZarembaPowersOf7.IsPosWord",
+          "ZarembaPowersOf7.Mat2N.a",
+          "ZarembaPowersOf7.wordMatN",
+          "ZarembaPowersOf7.Mat2N.b"
+        ],
+        "name": "ZarembaPowersOf7Sanity.lemma3_obstruction_bound5_t_nonvacuous",
+        "statement": "∃ (w : List ℕ) (q : ℕ) (j : ℕ) (t : ℕ) (_ : ZarembaPowersOf7.IsPosWord w) (_ : (ZarembaPowersOf7.wordMatN w).a = q) (_ : 2 ≤ q) (_ : 1 ≤ j) (_ : 1 ≤ t) (_ : t * (q + (ZarembaPowersOf7.wordMatN w).b) < 7 ^ j * q) (_ : (7 ^ j * q - t * (ZarembaPowersOf7.wordMatN w).b) / (t * q) ≤ 5), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ZarembaPowersOf7.Mat2N",
+          "ZarembaPowersOf7.Mat2N.M",
+          "ZarembaPowersOf7.Mat2N.one"
+        ],
+        "name": "ZarembaPowersOf7Sanity.Mat2N_M_neg",
+        "statement": "ZarembaPowersOf7.Mat2N.M 3 ≠ ZarembaPowersOf7.Mat2N.one"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZarembaPowersOf7.Mat2Z",
+          "ZarembaPowersOf7.Mat2Z.M",
+          "ZarembaPowersOf7.Mat2Z.mk"
+        ],
+        "name": "ZarembaPowersOf7Sanity.Mat2Z_M_pos",
+        "statement": "ZarembaPowersOf7.Mat2Z.M 3 = { a := 3, b := 1, c := 1, d := 0 }"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "ZarembaPowersOf7Sanity.prop2_bound3_all_le_14_nonvacuous",
+        "statement": "∃ (n : ℕ) (_ : 1 ≤ n) (_ : n ≤ 14), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ZarembaPowersOf7.cfEuclid"
+        ],
+        "name": "ZarembaPowersOf7Sanity.cfEuclid_neg",
+        "statement": "ZarembaPowersOf7.cfEuclid 2 7 ≠ [3, 1, 1]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ZarembaPowersOf7.cfEuclidAux"
+        ],
+        "name": "ZarembaPowersOf7Sanity.cfEuclidAux_neg",
+        "statement": "ZarembaPowersOf7.cfEuclidAux 7 2 ≠ [2, 3]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ZarembaPowersOf7.IsCanonical"
+        ],
+        "name": "ZarembaPowersOf7Sanity.IsCanonical_neg",
+        "statement": "¬ZarembaPowersOf7.IsCanonical [3, 1]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZarembaPowersOf7.oddPart"
+        ],
+        "name": "ZarembaPowersOf7Sanity.prop2_bound4_powers_of_7_nonvacuous",
+        "statement": "∃ (n : ℕ) (_ : 1 ≤ n) (_ : ZarembaPowersOf7.oddPart n ≤ 15), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "ZarembaPowersOf7Sanity.prop2_bound4_odd_part_le_17_nonvacuous",
+        "statement": "∃ (c : ℕ) (_j : ℕ) (_ : Odd c) (_ : c ≤ 17), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZarembaPowersOf7.HasZarembaWitness"
+        ],
+        "name": "ZarembaPowersOf7Sanity.HasZarembaWitness_pos",
+        "statement": "ZarembaPowersOf7.HasZarembaWitness 7 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZarembaPowersOf7.HasS2Witness"
+        ],
+        "name": "ZarembaPowersOf7Sanity.HasS2Witness_pos",
+        "statement": "ZarembaPowersOf7.HasS2Witness 5 3"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZarembaPowersOf7.maxList"
+        ],
+        "name": "ZarembaPowersOf7Sanity.maxList_pos",
+        "statement": "ZarembaPowersOf7.maxList [3, 2, 5, 1] = 5"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ZarembaPowersOf7.foldWord"
+        ],
+        "name": "ZarembaPowersOf7Sanity.foldWord_neg",
+        "statement": "ZarembaPowersOf7.foldWord [3, 2] 1 ≠ [3, 2]"
+      }
+    ],
+    "definition_tests": {
+      "affirmative": [
+        "ZarembaPowersOf7Sanity.HasS1Witness_pos",
+        "ZarembaPowersOf7Sanity.HasS2Witness_pos",
+        "ZarembaPowersOf7Sanity.HasZarembaWitness_pos",
+        "ZarembaPowersOf7Sanity.IsCanonical_pos",
+        "ZarembaPowersOf7Sanity.IsPosWord_pos",
+        "ZarembaPowersOf7Sanity.IsS1_pos",
+        "ZarembaPowersOf7Sanity.IsS2_pos",
+        "ZarembaPowersOf7Sanity.Mat2N_M_pos",
+        "ZarembaPowersOf7Sanity.Mat2N_mul_pos",
+        "ZarembaPowersOf7Sanity.Mat2N_one_pos",
+        "ZarembaPowersOf7Sanity.bound5N43Table_pos",
+        "ZarembaPowersOf7Sanity.canonicalize_pos",
+        "ZarembaPowersOf7Sanity.cfEuclidAux_pos",
+        "ZarembaPowersOf7Sanity.cfEuclid_pos",
+        "ZarembaPowersOf7Sanity.cfVal_pos",
+        "ZarembaPowersOf7Sanity.foldWord_pos",
+        "ZarembaPowersOf7Sanity.maxList_pos",
+        "ZarembaPowersOf7Sanity.maxQuot_pos",
+        "ZarembaPowersOf7Sanity.mergeTrailingOnesRev_pos",
+        "ZarembaPowersOf7Sanity.normalizeZerosAux_pos",
+        "ZarembaPowersOf7Sanity.normalizeZeros_pos",
+        "ZarembaPowersOf7Sanity.oddPart_pos",
+        "ZarembaPowersOf7Sanity.otherExpansion_pos",
+        "ZarembaPowersOf7Sanity.wordMatN_pos"
+      ],
+      "negative": [
+        "ZarembaPowersOf7Sanity.HasS1Witness_neg",
+        "ZarembaPowersOf7Sanity.HasS2Witness_neg",
+        "ZarembaPowersOf7Sanity.HasZarembaWitness_neg",
+        "ZarembaPowersOf7Sanity.IsCanonical_neg",
+        "ZarembaPowersOf7Sanity.IsPosWord_neg",
+        "ZarembaPowersOf7Sanity.IsS1_neg",
+        "ZarembaPowersOf7Sanity.IsS2_neg",
+        "ZarembaPowersOf7Sanity.Mat2N_M_neg",
+        "ZarembaPowersOf7Sanity.Mat2N_mul_neg",
+        "ZarembaPowersOf7Sanity.Mat2N_one_neg",
+        "ZarembaPowersOf7Sanity.bound5N43Table_neg",
+        "ZarembaPowersOf7Sanity.canonicalize_neg",
+        "ZarembaPowersOf7Sanity.cfEuclidAux_neg",
+        "ZarembaPowersOf7Sanity.cfEuclid_neg",
+        "ZarembaPowersOf7Sanity.cfVal_neg",
+        "ZarembaPowersOf7Sanity.foldWord_neg",
+        "ZarembaPowersOf7Sanity.maxList_neg",
+        "ZarembaPowersOf7Sanity.maxQuot_neg",
+        "ZarembaPowersOf7Sanity.mergeTrailingOnesRev_neg",
+        "ZarembaPowersOf7Sanity.normalizeZerosAux_neg",
+        "ZarembaPowersOf7Sanity.normalizeZeros_neg",
+        "ZarembaPowersOf7Sanity.oddPart_neg",
+        "ZarembaPowersOf7Sanity.otherExpansion_neg",
+        "ZarembaPowersOf7Sanity.wordMatN_neg"
+      ]
+    }
+  },
+  "target": "ZarembaPowersOf7",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "ZarembaPowersOf7/Sanity.lean",
+  "source_files": 10,
+  "sources_sha256": "ab8fccbde6be638e8015999dcaa00f0956a01b8b141742c9063f74b63be4801f",
+  "per_file_sha256": {
+    "ZarembaPowersOf7.lean": "723b8a636b45265a937b20f699d4f4ce45e512d84a4636bd1da7cddefcc93edb",
+    "ZarembaPowersOf7/Defs.lean": "f8893a162f15fb70bd62cf020055e05ccd5190a7f787672c108ca043de440dcc",
+    "ZarembaPowersOf7/Doubling.lean": "728deef228cf8ee6f29a0ed5a71eeb9d0507611fec54a8da491a26297b14d6cf",
+    "ZarembaPowersOf7/Folding.lean": "356afafb592b3c2ed57ee406821f4519c4f105e39d3dabbab7b0b3007db5e2e0",
+    "ZarembaPowersOf7/PaperDraft2.lean": "8f332a4ed1b387bd705152536c7affe44182f3e82d93a55e5adccbab50aacb6c",
+    "ZarembaPowersOf7/Sanity.lean": "bbc0b393aca3ecc23a4ec3c7b5b807709712dfe7a4d75d29b85ef6be52e97168",
+    "ZarembaPowersOf7/SmallerBounds.lean": "74381d8e6f9bd94060c4331fba4a2ee739f4a2d1cf70802da6ad2db12a6aa99a",
+    "ZarembaPowersOf7/Verify.lean": "7e86e103e34f85301eb77d3bfb968138616689f8953f5f775362c93ecad91d78",
+    "ZarembaPowersOf7/VerifyDraft2.lean": "7e86e103e34f85301eb77d3bfb968138616689f8953f5f775362c93ecad91d78",
+    "ZarembaPowersOf7/WitnessesBound5.lean": "1c47dcc918afaa802eabe4c5803ca7cbe636ea04411259e360eebe2bd20122c3"
+  },
+  "inputs_sha256": {
+    "ZarembaPowersOf7/Verify.lean": "7e86e103e34f85301eb77d3bfb968138616689f8953f5f775362c93ecad91d78",
+    "ZarembaPowersOf7.lean": "723b8a636b45265a937b20f699d4f4ce45e512d84a4636bd1da7cddefcc93edb",
+    "ZarembaPowersOf7/Defs.lean": "f8893a162f15fb70bd62cf020055e05ccd5190a7f787672c108ca043de440dcc",
+    "ZarembaPowersOf7/Doubling.lean": "728deef228cf8ee6f29a0ed5a71eeb9d0507611fec54a8da491a26297b14d6cf",
+    "ZarembaPowersOf7/Folding.lean": "356afafb592b3c2ed57ee406821f4519c4f105e39d3dabbab7b0b3007db5e2e0",
+    "ZarembaPowersOf7/PaperDraft2.lean": "8f332a4ed1b387bd705152536c7affe44182f3e82d93a55e5adccbab50aacb6c",
+    "ZarembaPowersOf7/SmallerBounds.lean": "74381d8e6f9bd94060c4331fba4a2ee739f4a2d1cf70802da6ad2db12a6aa99a",
+    "ZarembaPowersOf7/WitnessesBound5.lean": "1c47dcc918afaa802eabe4c5803ca7cbe636ea04411259e360eebe2bd20122c3",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "5ab2ab1ddcadb07acb1dec8f8e928354331e3c9db3a73022a3a5c4c228a27e88"
+  },
+  "per_file_code_signatures": {
+    "ZarembaPowersOf7.lean": {
+      "code_sha256": "98fbd6bd2dbaa37c4b13157042e421adca726654c2ae5172d4b7ef17bb4d56de",
+      "code_lines": 7,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ZarembaPowersOf7/Defs.lean": {
+      "code_sha256": "fcba7b0e15b1f724f8b014e7052009feca756ccd0882529bab82d57093b2bec4",
+      "code_lines": 714,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          86,
+          false,
+          "decl_doc"
+        ],
+        [
+          89,
+          false,
+          "decl_doc"
+        ],
+        [
+          92,
+          false,
+          "decl_doc"
+        ],
+        [
+          157,
+          false,
+          "mod_doc"
+        ],
+        [
+          157,
+          false,
+          "decl_doc"
+        ],
+        [
+          162,
+          false,
+          "decl_doc"
+        ],
+        [
+          163,
+          false,
+          "decl_doc"
+        ],
+        [
+          166,
+          false,
+          "decl_doc"
+        ],
+        [
+          169,
+          false,
+          "decl_doc"
+        ],
+        [
+          170,
+          false,
+          "decl_doc"
+        ],
+        [
+          172,
+          false,
+          "decl_doc"
+        ],
+        [
+          174,
+          false,
+          "decl_doc"
+        ],
+        [
+          176,
+          false,
+          "decl_doc"
+        ],
+        [
+          178,
+          false,
+          "decl_doc"
+        ],
+        [
+          182,
+          false,
+          "decl_doc"
+        ],
+        [
+          183,
+          false,
+          "decl_doc"
+        ],
+        [
+          187,
+          false,
+          "decl_doc"
+        ],
+        [
+          189,
+          false,
+          "decl_doc"
+        ],
+        [
+          191,
+          false,
+          "decl_doc"
+        ],
+        [
+          196,
+          false,
+          "decl_doc"
+        ],
+        [
+          197,
+          false,
+          "decl_doc"
+        ],
+        [
+          201,
+          false,
+          "decl_doc"
+        ],
+        [
+          204,
+          false,
+          "decl_doc"
+        ],
+        [
+          205,
+          false,
+          "mod_doc"
+        ],
+        [
+          268,
+          false,
+          "mod_doc"
+        ],
+        [
+          367,
+          false,
+          "decl_doc"
+        ],
+        [
+          399,
+          false,
+          "decl_doc"
+        ],
+        [
+          457,
+          false,
+          "decl_doc"
+        ],
+        [
+          468,
+          false,
+          "mod_doc"
+        ],
+        [
+          586,
+          false,
+          "decl_doc"
+        ],
+        [
+          638,
+          false,
+          "decl_doc"
+        ],
+        [
+          683,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ZarembaPowersOf7/Doubling.lean": {
+      "code_sha256": "7dc9a7e990e65e8646c02a75a2717906f64b1f979360e06a05c7716da784b960",
+      "code_lines": 265,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          112,
+          false,
+          "decl_doc"
+        ],
+        [
+          117,
+          false,
+          "mod_doc"
+        ],
+        [
+          117,
+          false,
+          "decl_doc"
+        ],
+        [
+          221,
+          false,
+          "decl_doc"
+        ],
+        [
+          231,
+          false,
+          "decl_doc"
+        ],
+        [
+          236,
+          false,
+          "mod_doc"
+        ],
+        [
+          236,
+          false,
+          "decl_doc"
+        ],
+        [
+          240,
+          false,
+          "decl_doc"
+        ],
+        [
+          261,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ZarembaPowersOf7/Folding.lean": {
+      "code_sha256": "bb1080e6b14a7cf46fb99cb26eaf9bf6f708aec897cb94785cb976a7759d2aa6",
+      "code_lines": 773,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          157,
+          false,
+          "mod_doc"
+        ],
+        [
+          157,
+          false,
+          "decl_doc"
+        ],
+        [
+          194,
+          false,
+          "decl_doc"
+        ],
+        [
+          307,
+          false,
+          "decl_doc"
+        ],
+        [
+          320,
+          false,
+          "mod_doc"
+        ],
+        [
+          320,
+          false,
+          "decl_doc"
+        ],
+        [
+          485,
+          false,
+          "decl_doc"
+        ],
+        [
+          596,
+          false,
+          "decl_doc"
+        ],
+        [
+          614,
+          false,
+          "decl_doc"
+        ],
+        [
+          662,
+          false,
+          "decl_doc"
+        ],
+        [
+          741,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ZarembaPowersOf7/PaperDraft2.lean": {
+      "code_sha256": "031c5d57b673c582a149d32c1192a361466513af662640f0051a23cb34eac0af",
+      "code_lines": 319,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "mod_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          95,
+          false,
+          "mod_doc"
+        ],
+        [
+          95,
+          false,
+          "decl_doc"
+        ],
+        [
+          107,
+          false,
+          "decl_doc"
+        ],
+        [
+          222,
+          false,
+          "decl_doc"
+        ],
+        [
+          231,
+          false,
+          "decl_doc"
+        ],
+        [
+          275,
+          false,
+          "decl_doc"
+        ],
+        [
+          283,
+          false,
+          "decl_doc"
+        ],
+        [
+          292,
+          false,
+          "decl_doc"
+        ],
+        [
+          298,
+          false,
+          "decl_doc"
+        ],
+        [
+          308,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ZarembaPowersOf7/Sanity.lean": {
+      "code_sha256": "f6a447d2d7110ea2f70f4bf128eaaac72375eb29d93839815b468a22962a79ba",
+      "code_lines": 313,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          144,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ZarembaPowersOf7/SmallerBounds.lean": {
+      "code_sha256": "079250961ba463c34ab0465ad6975019c2690143f4a2421c1ed15f07e8586ac9",
+      "code_lines": 656,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "mod_doc"
+        ],
+        [
+          81,
+          false,
+          "decl_doc"
+        ],
+        [
+          85,
+          false,
+          "decl_doc"
+        ],
+        [
+          103,
+          false,
+          "decl_doc"
+        ],
+        [
+          120,
+          false,
+          "decl_doc"
+        ],
+        [
+          131,
+          false,
+          "mod_doc"
+        ],
+        [
+          131,
+          false,
+          "decl_doc"
+        ],
+        [
+          135,
+          false,
+          "decl_doc"
+        ],
+        [
+          139,
+          false,
+          "decl_doc"
+        ],
+        [
+          142,
+          false,
+          "decl_doc"
+        ],
+        [
+          151,
+          false,
+          "decl_doc"
+        ],
+        [
+          168,
+          false,
+          "decl_doc"
+        ],
+        [
+          185,
+          false,
+          "decl_doc"
+        ],
+        [
+          189,
+          false,
+          "decl_doc"
+        ],
+        [
+          193,
+          false,
+          "decl_doc"
+        ],
+        [
+          207,
+          false,
+          "decl_doc"
+        ],
+        [
+          218,
+          false,
+          "decl_doc"
+        ],
+        [
+          225,
+          false,
+          "decl_doc"
+        ],
+        [
+          229,
+          false,
+          "decl_doc"
+        ],
+        [
+          235,
+          false,
+          "decl_doc"
+        ],
+        [
+          238,
+          false,
+          "decl_doc"
+        ],
+        [
+          255,
+          false,
+          "mod_doc"
+        ],
+        [
+          255,
+          false,
+          "decl_doc"
+        ],
+        [
+          283,
+          false,
+          "decl_doc"
+        ],
+        [
+          351,
+          false,
+          "decl_doc"
+        ],
+        [
+          525,
+          false,
+          "decl_doc"
+        ],
+        [
+          533,
+          false,
+          "mod_doc"
+        ],
+        [
+          556,
+          false,
+          "decl_doc"
+        ],
+        [
+          581,
+          false,
+          "decl_doc"
+        ],
+        [
+          586,
+          false,
+          "decl_doc"
+        ],
+        [
+          590,
+          false,
+          "decl_doc"
+        ],
+        [
+          604,
+          false,
+          "decl_doc"
+        ],
+        [
+          627,
+          false,
+          "decl_doc"
+        ],
+        [
+          644,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ZarembaPowersOf7/Verify.lean": {
+      "code_sha256": "c93569f454191ef5388e0af98edfc7dc82a78bba8c7833bc020f7a5bccb0d09e",
+      "code_lines": 168,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ZarembaPowersOf7/VerifyDraft2.lean": {
+      "code_sha256": "c93569f454191ef5388e0af98edfc7dc82a78bba8c7833bc020f7a5bccb0d09e",
+      "code_lines": 168,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ZarembaPowersOf7/WitnessesBound5.lean": {
+      "code_sha256": "5ae1f4d4b6cae06aa6a4a4025047882c08b03a14b6fa13ab377495ca8342b8c5",
+      "code_lines": 271,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "mod_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          79,
+          false,
+          "decl_doc"
+        ],
+        [
+          82,
+          false,
+          "decl_doc"
+        ],
+        [
+          92,
+          false,
+          "decl_doc"
+        ],
+        [
+          101,
+          false,
+          "decl_doc"
+        ],
+        [
+          114,
+          false,
+          "mod_doc"
+        ],
+        [
+          114,
+          false,
+          "decl_doc"
+        ],
+        [
+          187,
+          false,
+          "decl_doc"
+        ],
+        [
+          190,
+          false,
+          "decl_doc"
+        ],
+        [
+          194,
+          false,
+          "decl_doc"
+        ],
+        [
+          210,
+          false,
+          "decl_doc"
+        ],
+        [
+          228,
+          false,
+          "mod_doc"
+        ],
+        [
+          228,
+          false,
+          "decl_doc"
+        ],
+        [
+          232,
+          false,
+          "decl_doc"
+        ],
+        [
+          243,
+          false,
+          "decl_doc"
+        ],
+        [
+          251,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "5ab2ab1ddcadb07acb1dec8f8e928354331e3c9db3a73022a3a5c4c228a27e88",
+    "lakefile.toml": "3d1d0116a3137dd5ccc1b354de0b1397a76dff3863c42fab1a9025b57fea80b0"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "ZarembaPowersOf7Sanity.prop2_bound4_powers_of_7_odd_part_le_17_nonvacuous",
+      "ZarembaPowersOf7Sanity.bound5N43Table_pos",
+      "ZarembaPowersOf7Sanity.lemma3_obstruction_t1_nonvacuous",
+      "ZarembaPowersOf7Sanity.prop4_s1_doubling_base_nonvacuous",
+      "ZarembaPowersOf7Sanity.IsS1_pos",
+      "ZarembaPowersOf7Sanity.Mat2N_transpose_neg",
+      "ZarembaPowersOf7Sanity.lemma3_twisted_fold_t1_headD_nonvacuous",
+      "ZarembaPowersOf7Sanity.maxQuot_pos",
+      "ZarembaPowersOf7Sanity.prop2_bound3_powers_of_7_nonvacuous",
+      "ZarembaPowersOf7Sanity.Mat2N_toZ_neg",
+      "ZarembaPowersOf7Sanity.maxList_neg",
+      "ZarembaPowersOf7Sanity.prop2_bound3_doubling_15_nonvacuous",
+      "ZarembaPowersOf7Sanity.thm1_bound5_powers_of_7_with_n86_nonvacuous",
+      "ZarembaPowersOf7Sanity.thm1_bound5_odd_part_le_41_nonvacuous",
+      "ZarembaPowersOf7Sanity.prop4_s1_doubling_nonvacuous",
+      "ZarembaPowersOf7Sanity.Mat2N_toZ_pos",
+      "ZarembaPowersOf7Sanity.prop4_s2_doubling_nonvacuous",
+      "ZarembaPowersOf7Sanity.Mat2Z_mul_neg",
+      "ZarembaPowersOf7Sanity.lemma3_twisted_fold_bound5_t_gt_nonvacuous",
+      "ZarembaPowersOf7Sanity.HasZarembaWitness_neg",
+      "ZarembaPowersOf7Sanity.lemma3_twisted_fold_tail_nonvacuous",
+      "ZarembaPowersOf7Sanity.wordFirstCol_pos",
+      "ZarembaPowersOf7Sanity.thm1_bound5_powers_of_7_nonvacuous",
+      "ZarembaPowersOf7Sanity.IsS2_pos",
+      "ZarembaPowersOf7Sanity.wordMatN_pos",
+      "ZarembaPowersOf7Sanity.Mat2Z_det_neg",
+      "ZarembaPowersOf7Sanity.HasS1Witness_neg",
+      "ZarembaPowersOf7Sanity.Mat2Z_one_neg",
+      "ZarembaPowersOf7Sanity.oddPart_pos",
+      "ZarembaPowersOf7Sanity.prop4_bound6_closure_all_powers_of_7_nonvacuous",
+      "ZarembaPowersOf7Sanity.posWord_eq_canonical_or_other_nonvacuous",
+      "ZarembaPowersOf7Sanity.Mat2Z_M_neg",
+      "ZarembaPowersOf7Sanity.Mat2Z_mul_pos",
+      "ZarembaPowersOf7Sanity.HasS2Witness_neg",
+      "ZarembaPowersOf7Sanity.cfEuclid_pos",
+      "ZarembaPowersOf7Sanity.Mat2Z_transpose_pos",
+      "ZarembaPowersOf7Sanity.Mat2N_mul_pos",
+      "ZarembaPowersOf7Sanity.otherExpansion_valid_nonvacuous",
+      "ZarembaPowersOf7Sanity.foldWord_pos",
+      "ZarembaPowersOf7Sanity.wordMatZ_neg",
+      "ZarembaPowersOf7Sanity.normalizeZeros_pos",
+      "ZarembaPowersOf7Sanity.IsPosWord_pos",
+      "ZarembaPowersOf7Sanity.cfEuclidAux_pos",
+      "ZarembaPowersOf7Sanity.cfVal_neg",
+      "ZarembaPowersOf7Sanity.prop4_bound6_s1_all_powers_of_7_nonvacuous",
+      "ZarembaPowersOf7Sanity.canonicalize_neg",
+      "ZarembaPowersOf7Sanity.normalizeZeros_neg",
+      "ZarembaPowersOf7Sanity.otherExpansion_pos",
+      "ZarembaPowersOf7Sanity.bound5N43Table_neg",
+      "ZarembaPowersOf7Sanity.IsPosWord_neg",
+      "ZarembaPowersOf7Sanity.thm1_bound5_all_le_44_nonvacuous",
+      "ZarembaPowersOf7Sanity.normalizeZerosAux_neg",
+      "ZarembaPowersOf7Sanity.wordMatN_neg",
+      "ZarembaPowersOf7Sanity.wordFirstCol_neg",
+      "ZarembaPowersOf7Sanity.otherExpansion_neg",
+      "ZarembaPowersOf7Sanity.Mat2N_mul_neg",
+      "ZarembaPowersOf7Sanity.prop4_s2_preservation_nonvacuous",
+      "ZarembaPowersOf7Sanity.prop4_s2_doubling_base_nonvacuous",
+      "ZarembaPowersOf7Sanity.prop2_bound2_holds_1_to_6_and_8_nonvacuous",
+      "ZarembaPowersOf7Sanity.Mat2N_M_pos",
+      "ZarembaPowersOf7Sanity.lemma3_classical_fold_nonvacuous",
+      "ZarembaPowersOf7Sanity.maxQuot_neg",
+      "ZarembaPowersOf7Sanity.Mat2Z_one_pos",
+      "ZarembaPowersOf7Sanity.prop2_bound2_ge3_at_7_pow_7_nonvacuous",
+      "ZarembaPowersOf7Sanity.Mat2N_one_pos",
+      "ZarembaPowersOf7Sanity.Mat2N_transpose_pos",
+      "ZarembaPowersOf7Sanity.cfVal_pos",
+      "ZarembaPowersOf7Sanity.Mat2Z_transpose_neg",
+      "ZarembaPowersOf7Sanity.prop2_bound3_powers_of_7_odd_part_le_17_nonvacuous",
+      "ZarembaPowersOf7Sanity.HasS1Witness_pos",
+      "ZarembaPowersOf7Sanity.mergeTrailingOnesRev_neg",
+      "ZarembaPowersOf7Sanity.lemma3_classical_fold_max_nonvacuous",
+      "ZarembaPowersOf7Sanity.IsS2_neg",
+      "ZarembaPowersOf7Sanity.lemma3_no_classical_fold_odd_power_7_nonvacuous",
+      "ZarembaPowersOf7Sanity.IsS1_neg",
+      "ZarembaPowersOf7Sanity.Mat2N_one_neg",
+      "ZarembaPowersOf7Sanity.Mat2Z_det_pos",
+      "ZarembaPowersOf7Sanity.IsCanonical_pos",
+      "ZarembaPowersOf7Sanity.canonicalize_pos",
+      "ZarembaPowersOf7Sanity.prop2_bound4_all_le_16_nonvacuous",
+      "ZarembaPowersOf7Sanity.mergeTrailingOnesRev_pos",
+      "ZarembaPowersOf7Sanity.prop2_bound4_all_le_18_nonvacuous",
+      "ZarembaPowersOf7Sanity.prop2_bound3_doubling_17_nonvacuous",
+      "ZarembaPowersOf7Sanity.prop4_s1_preservation_nonvacuous",
+      "ZarembaPowersOf7Sanity.lemma3_twisted_fold_iff_nonvacuous",
+      "ZarembaPowersOf7Sanity.fold1_bound5_of_head5_last_le4_nonvacuous",
+      "ZarembaPowersOf7Sanity.wordMatZ_pos",
+      "ZarembaPowersOf7Sanity.normalizeZerosAux_pos",
+      "ZarembaPowersOf7Sanity.oddPart_neg",
+      "ZarembaPowersOf7Sanity.prop2_bound3_all_le_18_nonvacuous",
+      "ZarembaPowersOf7Sanity.lemma3_obstruction_bound5_t_nonvacuous",
+      "ZarembaPowersOf7Sanity.Mat2N_M_neg",
+      "ZarembaPowersOf7Sanity.Mat2Z_M_pos",
+      "ZarembaPowersOf7Sanity.prop2_bound3_all_le_14_nonvacuous",
+      "ZarembaPowersOf7Sanity.cfEuclid_neg",
+      "ZarembaPowersOf7Sanity.cfEuclidAux_neg",
+      "ZarembaPowersOf7Sanity.IsCanonical_neg",
+      "ZarembaPowersOf7Sanity.prop2_bound4_powers_of_7_nonvacuous",
+      "ZarembaPowersOf7Sanity.prop2_bound4_odd_part_le_17_nonvacuous",
+      "ZarembaPowersOf7Sanity.HasZarembaWitness_pos",
+      "ZarembaPowersOf7Sanity.HasS2Witness_pos",
+      "ZarembaPowersOf7Sanity.maxList_pos",
+      "ZarembaPowersOf7Sanity.foldWord_neg"
+    ],
+    "nonvacuous_witnesses": 35,
+    "positive_tests": 24,
+    "negative_tests": 24,
+    "errors": []
+  }
+}

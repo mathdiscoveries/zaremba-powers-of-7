@@ -200,14 +200,19 @@ theorem lemma3_twisted_fold_bound5_t_gt {w u : List ℕ} {a q j t A : ℕ}
   have hobs := lemma3_obstruction_bound5_t hw hq hq2 hj ht_pos ht_lt hu1_le
   exact ⟨hobs.1, hobs.2.1⟩
 
-/-- One-step `F₁` folding of any canonical bound-5 witness `w` of length `≥ 2` beginning with `a₁ = 5`
-and ending with `a_L ≤ 4`: yields a canonical bound-5 witness for `q²` whose trailing entry is `5`
-(blocking a second `F₁` fold at bound 5). -/
-theorem fold1_bound5_of_head5_last_le4 {w : List ℕ} {q : ℕ}
+private theorem fold1_bound5_of_head5_last_le4_word {w : List ℕ} {q : ℕ}
     (hw : IsCanonical w) (hlen : 2 ≤ w.length)
     (hq : (wordMatN w).a = q) (hq2 : 2 ≤ q)
     (hmax : maxList w ≤ 5) (hhead : w.headD 0 = 5) (hlast : w.getLastD 0 ≤ 4) :
-    HasZarembaWitness (q ^ 2) 5 ∧ (foldWord w 1).getLastD 0 = 5 := by
+    let w' := foldWord w 1
+    let a' := (wordMatN w').c
+    IsCanonical w' ∧
+    (wordMatN w').a = q ^ 2 ∧
+    maxList w' ≤ 5 ∧
+    w'.getLastD 0 = 5 ∧
+    0 < a' ∧ a' < q ^ 2 ∧ Nat.Coprime a' (q ^ 2) ∧
+    cfEuclid a' (q ^ 2) = w' ∧
+    maxQuot a' (q ^ 2) ≤ 5 := by
   cases hrev : w.reverse with
   | nil => exact absurd (List.reverse_eq_nil_iff.mp hrev) hw.1.1
   | cons last revInit =>
@@ -256,22 +261,46 @@ theorem fold1_bound5_of_head5_last_le4 {w : List ℕ} {q : ℕ}
     have hcanon_fold : IsCanonical (foldWord w 1) := ⟨hcf.1, by rw [hfold_last]; omega⟩
     have hcf_euclid := cfEuclid_of_canonical hcanon_fold
     have hq2_eq : (wordMatN (foldWord w 1)).a = q ^ 2 := by simpa using hcf.2.1
-    refine ⟨⟨(wordMatN (foldWord w 1)).c, ?_, ?_, ?_, ?_⟩, hfold_last⟩
-    · exact hcf.2.2.2.1
-    · simpa using hcf.2.2.2.2.1
-    · simpa using hcf.2.2.2.2.2.1
-    · unfold maxQuot
-      rw [← hq2_eq, hcf_euclid.2.2.2.1]
-      exact hmax_fold
+    have hcf_eq : cfEuclid (wordMatN (foldWord w 1)).c (q ^ 2) = foldWord w 1 := by
+      rw [← hq2_eq]
+      exact hcf_euclid.2.2.2.1
+    refine ⟨hcanon_fold, hq2_eq, hmax_fold, hfold_last, hcf.2.2.2.1,
+      by simpa using hcf.2.2.2.2.1, by simpa using hcf.2.2.2.2.2.1, hcf_eq, ?_⟩
+    unfold maxQuot
+    rw [hcf_eq]
+    exact hmax_fold
+
+/-- One-step `F₁` folding of any canonical bound-5 witness `w` of length `≥ 2` beginning with `a₁ = 5`
+and ending with `a_L ≤ 4`: yields a canonical bound-5 witness for `q²` whose trailing entry is `5`
+(blocking a second `F₁` fold at bound 5). -/
+theorem fold1_bound5_of_head5_last_le4 {w : List ℕ} {q : ℕ}
+    (hw : IsCanonical w) (hlen : 2 ≤ w.length)
+    (hq : (wordMatN w).a = q) (hq2 : 2 ≤ q)
+    (hmax : maxList w ≤ 5) (hhead : w.headD 0 = 5) (hlast : w.getLastD 0 ≤ 4) :
+    HasZarembaWitness (q ^ 2) 5 ∧ (foldWord w 1).getLastD 0 = 5 := by
+  have h := fold1_bound5_of_head5_last_le4_word hw hlen hq hq2 hmax hhead hlast
+  exact ⟨⟨(wordMatN (foldWord w 1)).c, h.2.2.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.2.2⟩, h.2.2.2.1⟩
 
 set_option maxRecDepth 32768 in
-/-- Exactly `40` of the `47` non-S1 witnesses for `n = 43` have `a_L ≤ 4`, and every one of
-those `40` folds via one `F₁` step to a canonical bound-5 witness for `7^86` ending in `5`. -/
-theorem bound5N43Table_forty_fold_to_n86 :
+/-- Exact per-entry form of `bound5N43Table_forty_fold_to_n86`: `bound5N43Table` has length `47`,
+exactly `40` of its `47` entries satisfy `r.w.getLastD 0 ≤ 4`, and for every such entry `r`,
+the single `F₁`-folded word `w' = foldWord r.w 1` is itself a canonical bound-5 continued-fraction
+witness for `7^86` ending in `5`, with reduced numerator `a' = (wordMatN w').c`. -/
+theorem bound5N43Table_forty_fold_to_n86_exact :
+    bound5N43Table.length = 47 ∧
     (bound5N43Table.filter (fun r => Nat.ble (r.w.getLastD 0) 4)).length = 40 ∧
     ∀ r ∈ bound5N43Table, r.w.getLastD 0 ≤ 4 →
-      HasZarembaWitness (7 ^ 86) 5 ∧ (foldWord r.w 1).getLastD 0 = 5 := by
-  refine ⟨rfl, fun r hr hlast => ?_⟩
+      let w' := foldWord r.w 1
+      let a' := (wordMatN w').c
+      IsCanonical w' ∧
+      (wordMatN w').a = 7 ^ 86 ∧
+      maxList w' ≤ 5 ∧
+      w'.getLastD 0 = 5 ∧
+      0 < a' ∧ a' < 7 ^ 86 ∧ Nat.Coprime a' (7 ^ 86) ∧
+      cfEuclid a' (7 ^ 86) = w' ∧
+      maxQuot a' (7 ^ 86) ≤ 5 := by
+  refine ⟨rfl, rfl, fun r hr hlast => ?_⟩
   have hv := bound5N43Table_every_valid_not_s1 r hr
   have hcf := hv.2.2.2.1
   have hlen : 2 ≤ r.w.length := by
@@ -300,8 +329,19 @@ theorem bound5N43Table_forty_fold_to_n86 :
   have hhead : r.w.headD 0 = 5 := by
     have hall : bound5N43Table.all (fun x => x.w.headD 0 == 5) = true := rfl
     exact beq_iff_eq.mp (List.all_eq_true.mp hall r hr)
-  have hres := fold1_bound5_of_head5_last_le4 hcanon hlen hwa (by norm_num) hmax hhead hlast
+  have hres := fold1_bound5_of_head5_last_le4_word hcanon hlen hwa (by norm_num) hmax hhead hlast
   simpa [← pow_mul] using hres
+
+/-- Legacy backward-compatible summary of `bound5N43Table_forty_fold_to_n86_exact` retained for
+frozen Comparator compatibility. -/
+theorem bound5N43Table_forty_fold_to_n86 :
+    (bound5N43Table.filter (fun r => Nat.ble (r.w.getLastD 0) 4)).length = 40 ∧
+    ∀ r ∈ bound5N43Table, r.w.getLastD 0 ≤ 4 →
+      HasZarembaWitness (7 ^ 86) 5 ∧ (foldWord r.w 1).getLastD 0 = 5 := by
+  refine ⟨bound5N43Table_forty_fold_to_n86_exact.2.1, fun r hr hlast => ?_⟩
+  have h := bound5N43Table_forty_fold_to_n86_exact.2.2 r hr hlast
+  exact ⟨⟨(wordMatN (foldWord r.w 1)).c, h.2.2.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.2.2⟩, h.2.2.2.1⟩
 
 /-- Explicit pure-kernel bound-5 witness for `7^86` obtained by one `F₁` fold from the shortest
 route-`a` witness for `7^43`. -/
@@ -335,5 +375,19 @@ theorem paper_zaremba_main_summary :
   ⟨thm1_bound5_powers_of_7_with_n86, prop2_bound4_powers_of_7, prop2_bound3_powers_of_7,
    prop2_bound2_fails_at_7_pow_7, prop2_bound2_holds_1_to_6_and_8,
    prop4_bound6_closure_all_powers_of_7⟩
+
+/-- Unified Edition 5 headline summary combining Theorem 1 (including `n = 86`), Proposition 2
+extended through odd part `17` at both bound 4 and bound 3 (via the `7^15` S2 and `7^17` S1
+bound-3 seeds), complete exact bound-2 census through `7^8`, and Proposition 4(3). -/
+theorem paper_zaremba_main_summary_edition5 :
+    (∀ n : ℕ, 1 ≤ n → (oddPart n ≤ 41 ∨ n = 43 ∨ n = 86) → HasZarembaWitness (7 ^ n) 5) ∧
+    (∀ n : ℕ, 1 ≤ n → oddPart n ≤ 17 → HasZarembaWitness (7 ^ n) 4) ∧
+    (∀ n : ℕ, 1 ≤ n → oddPart n ≤ 17 → HasZarembaWitness (7 ^ n) 3) ∧
+    (¬ HasZarembaWitness (7 ^ 7) 2) ∧
+    (∀ n ∈ ([1, 2, 3, 4, 5, 6, 8] : List ℕ), HasZarembaWitness (7 ^ n) 2) ∧
+    (∀ n : ℕ, 1 ≤ n → HasZarembaWitness (7 ^ n) 6) :=
+  ⟨thm1_bound5_powers_of_7_with_n86, prop2_bound4_powers_of_7_odd_part_le_17,
+   prop2_bound3_powers_of_7_odd_part_le_17, prop2_bound2_fails_at_7_pow_7,
+   prop2_bound2_holds_1_to_6_and_8, prop4_bound6_closure_all_powers_of_7⟩
 
 end ZarembaPowersOf7

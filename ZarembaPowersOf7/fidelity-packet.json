@@ -1,0 +1,802 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "ZarembaPowersOf7.HasS1Witness",
+      "type": "ℕ → ℕ → Prop",
+      "value": "fun (q k : ℕ) => ∃ (w : List ℕ), ZarembaPowersOf7.IsS1 w k ∧ (ZarembaPowersOf7.wordMatN w).a = q"
+    },
+    {
+      "kind": "def",
+      "name": "ZarembaPowersOf7.HasS2Witness",
+      "type": "ℕ → ℕ → Prop",
+      "value": "fun (q k : ℕ) => ∃ (w : List ℕ), ZarembaPowersOf7.IsS2 w k ∧ (ZarembaPowersOf7.wordMatN w).a = q"
+    },
+    {
+      "kind": "def",
+      "name": "ZarembaPowersOf7.HasZarembaWitness",
+      "type": "ℕ → ℕ → Prop",
+      "value": "fun (q k : ℕ) => ∃ (a : ℕ), 0 < a ∧ a < q ∧ a.Coprime q ∧ ZarembaPowersOf7.maxQuot a q ≤ k"
+    },
+    {
+      "kind": "def",
+      "name": "ZarembaPowersOf7.IsCanonical",
+      "type": "List ℕ → Prop",
+      "value": "fun (w : List ℕ) => ZarembaPowersOf7.IsPosWord w ∧ 2 ≤ w.getLastD 0"
+    },
+    {
+      "kind": "def",
+      "name": "ZarembaPowersOf7.IsPosWord",
+      "type": "List ℕ → Prop",
+      "value": "fun (w : List ℕ) => w ≠ [] ∧ ∀ c ∈ w, 1 ≤ c"
+    },
+    {
+      "kind": "def",
+      "name": "ZarembaPowersOf7.IsS1",
+      "type": "List ℕ → ℕ → Prop",
+      "value": "fun (w : List ℕ) (k : ℕ) =>\n  ZarembaPowersOf7.IsCanonical w ∧\n    2 ≤ w.length ∧\n      ZarembaPowersOf7.maxList w ≤ k ∧ 2 ≤ w.headD 0 ∧ w.headD 0 ≤ k - 1 ∧ 2 ≤ w.getLastD 0 ∧ w.getLastD 0 ≤ k - 1"
+    },
+    {
+      "kind": "def",
+      "name": "ZarembaPowersOf7.IsS2",
+      "type": "List ℕ → ℕ → Prop",
+      "value": "fun (w : List ℕ) (k : ℕ) =>\n  ZarembaPowersOf7.IsCanonical w ∧\n    3 ≤ k ∧ 3 ≤ w.length ∧ ZarembaPowersOf7.maxList w ≤ k ∧ w.headD 0 = 1 ∧ w.tail.headD 0 = 1 ∧ w.getLastD 0 = 2"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "a",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "b",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "c",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "d",
+              "type": "ℕ"
+            }
+          ],
+          "name": "ZarembaPowersOf7.Mat2N.mk",
+          "type": "ℕ → ℕ → ℕ → ℕ → ZarembaPowersOf7.Mat2N"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "a",
+          "projection": "ZarembaPowersOf7.Mat2N.a",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "b",
+          "projection": "ZarembaPowersOf7.Mat2N.b",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "c",
+          "projection": "ZarembaPowersOf7.Mat2N.c",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "d",
+          "projection": "ZarembaPowersOf7.Mat2N.d",
+          "type": "ℕ"
+        }
+      ],
+      "kind": "structure",
+      "name": "ZarembaPowersOf7.Mat2N",
+      "type": "Type"
+    },
+    {
+      "kind": "def",
+      "name": "ZarembaPowersOf7.Mat2N.M",
+      "type": "ℕ → ZarembaPowersOf7.Mat2N",
+      "value": "fun (k : ℕ) => { a := k, b := 1, c := 1, d := 0 }"
+    },
+    {
+      "kind": "def",
+      "name": "ZarembaPowersOf7.Mat2N.mul",
+      "type": "ZarembaPowersOf7.Mat2N → ZarembaPowersOf7.Mat2N → ZarembaPowersOf7.Mat2N",
+      "value": "fun (X Y : ZarembaPowersOf7.Mat2N) =>\n  { a := X.a * Y.a + X.b * Y.c, b := X.a * Y.b + X.b * Y.d, c := X.c * Y.a + X.d * Y.c, d := X.c * Y.b + X.d * Y.d }"
+    },
+    {
+      "kind": "def",
+      "name": "ZarembaPowersOf7.Mat2N.one",
+      "type": "ZarembaPowersOf7.Mat2N",
+      "value": "{ a := 1, b := 0, c := 0, d := 1 }"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "isRouteA",
+              "type": "Bool"
+            },
+            {
+              "binder": "explicit",
+              "name": "pexp",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "j",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "pnum",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "signPos",
+              "type": "Bool"
+            },
+            {
+              "binder": "explicit",
+              "name": "t",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "a",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "w",
+              "type": "List ℕ"
+            }
+          ],
+          "name": "ZarembaPowersOf7.N43Witness.mk",
+          "type": "Bool → ℕ → ℕ → ℕ → Bool → ℕ → ℕ → List ℕ → ZarembaPowersOf7.N43Witness"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "isRouteA",
+          "projection": "ZarembaPowersOf7.N43Witness.isRouteA",
+          "type": "Bool"
+        },
+        {
+          "binder": "explicit",
+          "name": "pexp",
+          "projection": "ZarembaPowersOf7.N43Witness.pexp",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "j",
+          "projection": "ZarembaPowersOf7.N43Witness.j",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "pnum",
+          "projection": "ZarembaPowersOf7.N43Witness.pnum",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "signPos",
+          "projection": "ZarembaPowersOf7.N43Witness.signPos",
+          "type": "Bool"
+        },
+        {
+          "binder": "explicit",
+          "name": "t",
+          "projection": "ZarembaPowersOf7.N43Witness.t",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "a",
+          "projection": "ZarembaPowersOf7.N43Witness.a",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "w",
+          "projection": "ZarembaPowersOf7.N43Witness.w",
+          "type": "List ℕ"
+        }
+      ],
+      "kind": "structure",
+      "name": "ZarembaPowersOf7.N43Witness",
+      "type": "Type"
+    },
+    {
+      "kind": "def",
+      "name": "ZarembaPowersOf7.bound5N43Table",
+      "type": "List ZarembaPowersOf7.N43Witness",
+      "value": "have y :=\n  have y :=\n    have y :=\n      [{ isRouteA := false, pexp := 18, j := 7, pnum := 282068202166201, signPos := true, t := 343346,\n          a := 378272814530123369418509469492680861,\n          w :=\n            have y :=\n              have y :=\n                have y :=\n                  have y := [2, 2, 2, 2, 2, 1, 2];\n                  1 :: 2 :: 1 :: 2 :: 1 :: 2 :: y;\n                have y := 1 :: 1 :: 5 :: 1 :: 4 :: 4 :: y;\n                1 :: 1 :: 1 :: 2 :: 4 :: 2 :: y;\n              have y :=\n                have y := 1 :: 5 :: 1 :: 2 :: 5 :: 3 :: y;\n                3 :: 4 :: 1 :: 1 :: 2 :: 1 :: y;\n              have y := 4 :: 1 :: 3 :: 1 :: 2 :: 2 :: y;\n              4 :: 1 :: 1 :: 5 :: 1 :: 1 :: y;\n            have y :=\n              have y :=\n                have y := 2 :: 4 :: 1 :: 2 :: 2 :: 2 :: 1 :: y;\n                4 :: 2 :: 1 :: 1 :: 1 :: 2 :: y;\n              have y := 1 :: 1 :: 1 :: 3 :: 4 :: 1 :: y;\n              1 :: 1 :: 3 :: 5 :: 4 :: 3 :: y;\n            have y :=\n              have y := 2 :: 1 :: 1 :: 2 :: 1 :: 3 :: y;\n              3 :: 1 :: 1 :: 5 :: 4 :: 1 :: y;\n            have y := 1 :: 5 :: 1 :: 2 :: 2 :: 4 :: y;\n            5 :: 1 :: 3 :: 2 :: 2 :: 4 :: y },\n        { isRouteA := false, pexp := 18, j := 7, pnum := 282340225830959, signPos := true, t := 587998,\n          a := 378637616930736313613299671584095915,\n          w :=\n            have y :=\n              have y :=\n                have y :=\n                  have y := [3, 1, 1, 2, 1, 3, 4];\n                  1 :: 1 :: 5 :: 3 :: 2 :: 1 :: y;\n                have y := 1 :: 1 :: 1 :: 1 :: 1 :: 1 :: y;\n                1 :: 1 :: 2 :: 5 :: 1 :: 4 :: y;\n              have y :=\n                have y := 2 :: 2 :: 2 :: 5 :: 3 :: 4 :: y;\n                2 :: 2 :: 1 :: 2 :: 2 :: 1 :: y;\n              have y := 1 :: 4 :: 2 :: 1 :: 3 :: 4 :: y;\n              1 :: 1 :: 2 :: 1 :: 4 :: 1 :: y;\n            have y :=\n              have y :=\n                have y := 1 :: 3 :: 1 :: 1 :: 3 :: 3 :: y;\n                4 :: 1 :: 4 :: 1 :: 5 :: 5 :: y;\n              have y := 4 :: 1 :: 3 :: 3 :: 2 :: 1 :: y;\n              1 :: 3 :: 1 :: 1 :: 1 :: 3 :: y;\n            have y :=\n              have y := 1 :: 4 :: 2 :: 1 :: 5 :: 3 :: y;\n              2 :: 1 :: 3 :: 3 :: 1 :: 1 :: y;\n            have y := 2 :: 1 :: 3 :: 1 :: 2 :: 2 :: y;\n            5 :: 1 :: 3 :: 3 :: 3 :: 4 :: y },\n        { isRouteA := false, pexp := 18, j := 7, pnum := 282599820584817, signPos := true, t := 403700,\n          a := 378985751308964668400397016134843619,\n          w :=\n            have y :=\n              have y :=\n                have y :=\n                  have y := [1, 4, 2, 3, 1, 3, 3];\n                  1 :: 1 :: 1 :: 3 :: 1 :: 2 :: y;\n                have y := 2 :: 4 :: 2 :: 5 :: 1 :: 1 :: y;\n                5 :: 4 :: 1 :: 5 :: 1 :: 2 :: y;\n              have y :=\n                have y := 1 :: 4 :: 3 :: 1 :: 1 :: 2 :: y;\n                1 :: 3 :: 2 :: 1 :: 2 :: 1 :: y;\n              have y := 3 :: 1 :: 1 :: 2 :: 4 :: 2 :: y;\n              3 :: 2 :: 5 :: 1 :: 3 :: 3 :: y;\n            have y :=\n              have y :=\n                have y := 3 :: 1 :: 1 :: 1 :: 1 :: 3 :: 1 :: y;\n                1 :: 1 :: 4 :: 3 :: 1 :: 1 :: y;\n              have y := 1 :: 2 :: 1 :: 1 :: 3 :: 2 :: y;\n              1 :: 2 :: 4 :: 5 :: 1 :: 4 :: y;\n            have y :=\n              have y := 5 :: 1 :: 4 :: 2 :: 1 :: 1 :: y;\n              1 :: 1 :: 1 :: 1 :: 4 :: 3 :: y;\n            have y := 1 :: 1 :: 2 :: 1 :: 3 :: 3 :: y;\n            5 :: 1 :: 3 :: 4 :: 1 :: 5 :: y },\n        { isRouteA := false, pexp := 18, j := 7, pnum := 283884518017236, signPos := true, t := 193199,\n          a := 380708618721344656563041105056116253,\n          w :=\n            have y :=\n              have y :=\n                have y :=\n                  have y := [2, 2, 4, 1, 2, 2, 2];\n                  1 :: 1 :: 1 :: 3 :: 1 :: 4 :: y;\n                have y := 3 :: 4 :: 1 :: 4 :: 1 :: 1 :: y;\n                2 :: 1 :: 2 :: 1 :: 1 :: 4 :: y;\n              have y :=\n                have y := 2 :: 5 :: 1 :: 1 :: 2 :: 1 :: 4 :: y;\n                3 :: 1 :: 1 :: 1 :: 1 :: 3 :: y;\n              have y := 1 :: 2 :: 1 :: 1 :: 2 :: 2 :: y;\n              1 :: 5 :: 1 :: 4 :: 1 :: 1 :: y;\n            have y :=\n              have y :=\n                have y := 5 :: 3 :: 1 :: 2 :: 5 :: 1 :: 5 :: y;\n                2 :: 1 :: 2 :: 2 :: 3 :: 1 :: y;\n              have y := 2 :: 1 :: 5 :: 2 :: 4 :: 2 :: y;\n              1 :: 3 :: 1 :: 1 :: 4 :: 2 :: y;\n            have y :=\n              have y := 1 :: 1 :: 5 :: 1 :: 2 :: 2 :: 3 :: y;\n              3 :: 5 :: 1 :: 1 :: 1 :: 3 :: y;\n            have y := 3 :: 2 :: 2 :: 2 :: 2 :: 1 :: y;\n            5 :: 1 :: 2 :: 1 :: 3 :: 1 :: y },\n        { isRouteA := false, pexp := 18, j := 7, pnum := 283884518017236, signPos := false, t := 159296,\n          a := 380708618721344656563041105056468748,\n          w :=\n            have y :=\n              have y :=\n                have y :=\n                  have y := [3, 2, 2, 2, 3, 1, 5];\n                  2 :: 3 :: 1 :: 1 :: 2 :: 1 :: 1 :: y;\n                have y := 1 :: 2 :: 1 :: 1 :: 3 :: 1 :: 2 :: y;\n                2 :: 1 :: 1 :: 1 :: 1 :: 2 :: y;\n              have y :=\n                have y := 1 :: 1 :: 5 :: 4 :: 1 :: 1 :: 1 :: y;\n                1 :: 1 :: 3 :: 2 :: 4 :: 2 :: y;\n              have y := 3 :: 1 :: 2 :: 3 :: 2 :: 1 :: 1 :: y;\n              1 :: 1 :: 2 :: 1 :: 2 :: 3 :: y;\n            have y :=\n              have y :=\n                have y := 2 :: 4 :: 1 :: 1 :: 1 :: 1 :: 4 :: y;\n                2 :: 1 :: 1 :: 4 :: 1 :: 1 :: y;\n              have y := 1 :: 5 :: 2 :: 4 :: 2 :: 2 :: 1 :: y;\n              3 :: 1 :: 1 :: 4 :: 2 :: 2 :: y;\n            have y :=\n              have y := 1 :: 5 :: 1 :: 2 :: 2 :: 3 :: 1 :: y;\n              5 :: 1 :: 1 :: 1 :: 3 :: 1 :: y;\n            have y := 3 :: 2 :: 2 :: 2 :: 2 :: 1 :: 3 :: y;\n            5 :: 1 :: 2 :: 1 :: 3 :: 1 :: y },\n        { isRouteA := false, pexp := 18, j := 7, pnum := 283972085344434, signPos := true, t := 452316,\n          a := 380826052515957741194320059239105922,\n          w :=\n            have y :=\n              have y :=\n                have y :=\n                  have y := [2, 1, 3, 3, 4, 5, 5];\n                  1 :: 1 :: 4 :: 4 :: 1 :: 5 :: y;\n                have y := 2 :: 3 :: 2 :: 5 :: 1 :: 2 :: 3 :: y;\n                5 :: 1 :: 3 :: 2 :: 1 :: 1 :: y;\n              have y :=\n                have y := 1 :: 3 :: 1 :: 1 :: 2 :: 1 :: 3 :: y;\n                1 :: 3 :: 1 :: 1 :: 1 :: 2 :: y;\n              have y := 3 :: 3 :: 2 :: 1 :: 1 :: 4 :: y;\n              1 :: 2 :: 3 :: 1 :: 1 :: 3 :: y;\n            have y :=\n              have y :=\n                have y := 1 :: 3 :: 1 :: 1 :: 1 :: 5 :: 1 :: y;\n                1 :: 5 :: 4 :: 1 :: 2 :: 1 :: y;\n              have y := 1 :: 2 :: 3 :: 2 :: 2 :: 1 :: y;\n              1 :: 1 :: 2 :: 2 :: 2 :: 1 :: y;\n            have y :=\n              have y := 1 :: 1 :: 1 :: 2 :: 3 :: 1 :: 3 :: y;\n              2 :: 1 :: 1 :: 1 :: 1 :: 1 :: y;\n            have y := 1 :: 5 :: 2 :: 3 :: 1 :: 2 :: y;\n            5 :: 1 :: 2 :: 1 :: 3 :: 3 :: y }];\n    { isRouteA := false, pexp := 18, j := 7, pnum := 279408980172092, signPos := false, t := 327800,\n        a := 374706615361103556585496094570006044,\n        w :=\n          have y :=\n            have y :=\n              have y :=\n                have y := [1, 1, 4, 1, 1, 2, 2];\n                3 :: 2 :: 3 :: 1 :: 1 :: 4 :: y;\n              have y := 2 :: 2 :: 5 :: 1 :: 4 :: 1 :: y;\n              1 :: 1 :: 2 :: 2 :: 3 :: 1 :: y;\n            have y :=\n              have y := 1 :: 4 :: 1 :: 5 :: 5 :: 1 :: 1 :: y;\n              2 :: 2 :: 1 :: 4 :: 2 :: 3 :: y;\n            have y := 5 :: 3 :: 1 :: 2 :: 1 :: 1 :: y;\n            2 :: 1 :: 2 :: 1 :: 1 :: 3 :: y;\n          have y :=\n            have y :=\n              have y := 1 :: 1 :: 4 :: 2 :: 1 :: 2 :: 1 :: y;\n              1 :: 3 :: 1 :: 1 :: 1 :: 2 :: y;\n            have y := 3 :: 2 :: 2 :: 3 :: 1 :: 5 :: y;\n            1 :: 2 :: 1 :: 1 :: 5 :: 1 :: y;\n          have y :=\n            have y := 4 :: 1 :: 1 :: 2 :: 1 :: 5 :: 2 :: y;\n            3 :: 2 :: 4 :: 1 :: 1 :: 3 :: y;\n          have y := 3 :: 1 :: 1 :: 2 :: 4 :: 2 :: y;\n          5 :: 1 :: 4 :: 1 :: 4 :: 2 :: y } ::\n      { isRouteA := false, pexp := 18, j := 7, pnum := 279540896113421, signPos := false, t := 149724,\n          a := 374883523690453311195046466086580471,\n          w :=\n            have y :=\n              have y :=\n                have y :=\n                  have y := [1, 2, 4, 3, 1, 1, 2];\n                  1 :: 1 :: 2 :: 3 :: 5 :: 2 :: 3 :: y;\n                have y := 1 :: 1 :: 2 :: 3 :: 1 :: 3 :: 1 :: y;\n                1 :: 1 :: 1 :: 1 :: 2 :: 1 :: y;\n              have y :=\n                have y := 4 :: 1 :: 1 :: 2 :: 2 :: 1 :: 3 :: y;\n                2 :: 1 :: 1 :: 2 :: 5 :: 2 :: y;\n              have y := 4 :: 3 :: 1 :: 5 :: 2 :: 4 :: 1 :: y;\n              1 :: 1 :: 5 :: 2 :: 3 :: 1 :: y;\n            have y :=\n              have y :=\n                have y := 1 :: 2 :: 5 :: 5 :: 3 :: 5 :: 1 :: y;\n                1 :: 2 :: 1 :: 2 :: 2 :: 1 :: y;\n              have y := 1 :: 1 :: 1 :: 1 :: 2 :: 1 :: 3 :: y;\n              1 :: 2 :: 1 :: 1 :: 1 :: 2 :: y;\n            have y :=\n              have y := 5 :: 1 :: 3 :: 3 :: 1 :: 1 :: 2 :: y;\n              1 :: 4 :: 1 :: 3 :: 1 :: 1 :: y;\n            have y := 1 :: 1 :: 2 :: 2 :: 2 :: 1 :: 1 :: y;\n            5 :: 1 :: 4 :: 1 :: 2 :: 1 :: y } ::\n        { isRouteA := false, pexp := 18, j := 7, pnum := 279954157402704, signPos := false, t := 268903,\n            a := 375437735437232614496169626113851031,\n            w :=\n              have y :=\n                have y :=\n                  have y :=\n                    have y := [4, 2, 4, 1, 5, 1, 3];\n                    4 :: 2 :: 2 :: 1 :: 3 :: 1 :: y;\n                  have y := 1 :: 1 :: 4 :: 1 :: 1 :: 1 :: y;\n                  1 :: 5 :: 1 :: 2 :: 1 :: 1 :: y;\n                have y :=\n                  have y := 4 :: 1 :: 1 :: 3 :: 2 :: 1 :: 3 :: y;\n                  1 :: 1 :: 3 :: 1 :: 3 :: 1 :: y;\n                have y := 2 :: 1 :: 4 :: 1 :: 1 :: 4 :: y;\n                1 :: 1 :: 4 :: 4 :: 1 :: 1 :: y;\n              have y :=\n                have y :=\n                  have y := 1 :: 3 :: 1 :: 2 :: 1 :: 3 :: 3 :: y;\n                  1 :: 1 :: 1 :: 2 :: 2 :: 3 :: y;\n                have y := 1 :: 1 :: 5 :: 3 :: 1 :: 1 :: y;\n                1 :: 1 :: 1 :: 1 :: 1 :: 5 :: y;\n              have y :=\n                have y := 3 :: 3 :: 4 :: 4 :: 1 :: 4 :: 2 :: y;\n                2 :: 1 :: 1 :: 2 :: 1 :: 3 :: y;\n              have y := 1 :: 1 :: 5 :: 2 :: 3 :: 2 :: y;\n              5 :: 1 :: 4 :: 2 :: 5 :: 5 :: y } ::\n          { isRouteA := false, pexp := 18, j := 7, pnum := 281304954043364, signPos := false, t := 211270,\n              a := 377249246423569241502235871836806018,\n              w :=\n                have y :=\n                  have y :=\n                    have y :=\n                      have y := [3, 5, 3, 2, 1, 1, 3];\n                      4 :: 1 :: 1 :: 1 :: 1 :: 4 :: 3 :: y;\n                    have y := 1 :: 1 :: 2 :: 3 :: 4 :: 1 :: 2 :: y;\n                    2 :: 4 :: 1 :: 1 :: 1 :: 2 :: y;\n                  have y :=\n                    have y := 3 :: 1 :: 1 :: 1 :: 1 :: 2 :: 1 :: y;\n                    2 :: 1 :: 1 :: 1 :: 2 :: 3 :: y;\n                  have y := 1 :: 2 :: 1 :: 2 :: 1 :: 3 :: 1 :: y;\n                  2 :: 5 :: 1 :: 5 :: 1 :: 3 :: y;\n                have y :=\n                  have y :=\n                    have y := 1 :: 2 :: 2 :: 1 :: 1 :: 4 :: 1 :: y;\n                    1 :: 1 :: 2 :: 5 :: 5 :: 3 :: y;\n                  have y := 1 :: 1 :: 1 :: 5 :: 1 :: 1 :: 1 :: y;\n                  1 :: 2 :: 3 :: 3 :: 2 :: 1 :: y;\n                have y :=\n                  have y := 1 :: 3 :: 1 :: 1 :: 1 :: 1 :: 4 :: y;\n                  3 :: 4 :: 1 :: 2 :: 2 :: 2 :: y;\n                have y := 3 :: 3 :: 1 :: 1 :: 2 :: 1 :: 1 :: y;\n                5 :: 1 :: 3 :: 1 :: 2 :: 1 :: y } ::\n            { isRouteA := false, pexp := 18, j := 7, pnum := 281372748103136, signPos := true, t := 452364,\n                a := 377340162909729093873275691645178388,\n                w :=\n                  have y :=\n                    have y :=\n                      have y :=\n                        have y := [1, 1, 1, 1, 4, 1, 2];\n                        4 :: 1 :: 2 :: 1 :: 3 :: 1 :: y;\n                      have y := 1 :: 1 :: 2 :: 2 :: 2 :: 1 :: 3 :: y;\n                      3 :: 1 :: 3 :: 1 :: 1 :: 1 :: y;\n                    have y :=\n                      have y := 4 :: 1 :: 2 :: 1 :: 4 :: 2 :: 1 :: y;\n                      1 :: 3 :: 3 :: 5 :: 1 :: 3 :: y;\n                    have y := 1 :: 2 :: 1 :: 1 :: 4 :: 2 :: y;\n                    1 :: 1 :: 5 :: 4 :: 5 :: 1 :: y;\n                  have y :=\n                    have y :=\n                      have y := 1 :: 3 :: 1 :: 2 :: 3 :: 2 :: 3 :: y;\n                      1 :: 1 :: 5 :: 1 :: 1 :: 1 :: y;\n                    have y := 4 :: 5 :: 1 :: 1 :: 3 :: 1 :: 2 :: y;\n                    5 :: 2 :: 1 :: 4 :: 3 :: 1 :: y;\n                  have y :=\n                    have y := 3 :: 2 :: 1 :: 1 :: 2 :: 1 :: 4 :: y;\n                    2 :: 1 :: 1 :: 5 :: 1 :: 3 :: y;\n                  have y := 1 :: 2 :: 4 :: 1 :: 1 :: 1 :: y;\n                  5 :: 1 :: 3 :: 1 :: 2 :: 2 :: y } ::\n              { isRouteA := false, pexp := 18, j := 7, pnum := 281983742066756, signPos := false, t := 245957,\n                  a := 378159547741143982060504320712518049,\n                  w :=\n                    have y :=\n                      have y :=\n                        have y :=\n                          have y := [1, 4, 1, 1, 3, 1, 4];\n                          2 :: 1 :: 4 :: 1 :: 4 :: 1 :: 4 :: y;\n                        have y := 1 :: 4 :: 1 :: 1 :: 1 :: 1 :: 1 :: y;\n                        1 :: 1 :: 1 :: 1 :: 1 :: 3 :: 1 :: y;\n                      have y :=\n                        have y := 2 :: 2 :: 1 :: 2 :: 1 :: 2 :: 2 :: y;\n                        2 :: 1 :: 1 :: 1 :: 3 :: 1 :: 5 :: y;\n                      have y := 3 :: 1 :: 1 :: 1 :: 1 :: 3 :: 2 :: y;\n                      2 :: 2 :: 1 :: 2 :: 2 :: 3 :: 3 :: y;\n                    have y :=\n                      have y :=\n                        have y := 2 :: 1 :: 4 :: 1 :: 1 :: 2 :: 1 :: y;\n                        3 :: 1 :: 1 :: 1 :: 1 :: 2 :: 1 :: y;\n                      have y := 4 :: 1 :: 2 :: 1 :: 1 :: 1 :: 2 :: y;\n                      1 :: 1 :: 2 :: 1 :: 3 :: 1 :: 1 :: y;\n                    have y :=\n                      have y := 1 :: 3 :: 1 :: 1 :: 4 :: 2 :: 1 :: y;\n                      2 :: 1 :: 2 :: 2 :: 1 :: 2 :: 2 :: y;\n                    have y := 3 :: 2 :: 1 :: 2 :: 3 :: 5 :: 1 :: y;\n                    5 :: 1 :: 3 :: 2 :: 3 :: 1 :: y } ::\n                y;\n  have y :=\n    { isRouteA := true, pexp := 17, j := 9, pnum := 39917344154725, signPos := true, t := 7651488,\n        a := 374723283383599454688621061189890037,\n        w :=\n          have y :=\n            have y :=\n              have y :=\n                have y := [3, 1, 1, 3, 1, 2, 5];\n                3 :: 4 :: 1 :: 1 :: 2 :: 1 :: y;\n              have y := 4 :: 1 :: 1 :: 1 :: 3 :: 1 :: y;\n              1 :: 3 :: 5 :: 1 :: 2 :: 1 :: y;\n            have y :=\n              have y := 1 :: 2 :: 2 :: 3 :: 1 :: 5 :: 1 :: y;\n              3 :: 1 :: 2 :: 1 :: 2 :: 3 :: y;\n            have y := 2 :: 4 :: 4 :: 1 :: 1 :: 1 :: y;\n            2 :: 1 :: 1 :: 1 :: 2 :: 4 :: y;\n          have y :=\n            have y :=\n              have y := 4 :: 5 :: 1 :: 2 :: 1 :: 1 :: 2 :: y;\n              2 :: 1 :: 4 :: 1 :: 1 :: 3 :: y;\n            have y := 1 :: 2 :: 2 :: 2 :: 2 :: 2 :: y;\n            5 :: 1 :: 1 :: 2 :: 1 :: 4 :: y;\n          have y :=\n            have y := 1 :: 1 :: 5 :: 1 :: 1 :: 1 :: 2 :: y;\n            2 :: 1 :: 5 :: 1 :: 2 :: 1 :: y;\n          have y := 4 :: 1 :: 1 :: 2 :: 5 :: 2 :: y;\n          5 :: 1 :: 4 :: 1 :: 4 :: 5 :: y } ::\n      { isRouteA := true, pexp := 17, j := 9, pnum := 40027751623477, signPos := false, t := 27474771,\n          a := 375759731325638313531304976649596344,\n          w :=\n            have y :=\n              have y :=\n                have y :=\n                  have y := [1, 1, 1, 1, 4, 2];\n                  4 :: 4 :: 4 :: 1 :: 4 :: 1 :: y;\n                have y := 2 :: 2 :: 3 :: 1 :: 2 :: 2 :: y;\n                5 :: 1 :: 4 :: 2 :: 1 :: 1 :: y;\n              have y :=\n                have y := 3 :: 4 :: 1 :: 2 :: 5 :: 1 :: y;\n                2 :: 1 :: 1 :: 4 :: 2 :: 2 :: y;\n              have y := 1 :: 1 :: 5 :: 2 :: 1 :: 1 :: y;\n              1 :: 2 :: 1 :: 4 :: 3 :: 2 :: y;\n            have y :=\n              have y :=\n                have y := 4 :: 2 :: 1 :: 5 :: 1 :: 4 :: y;\n                2 :: 3 :: 1 :: 5 :: 1 :: 2 :: y;\n              have y := 2 :: 1 :: 2 :: 1 :: 2 :: 2 :: y;\n              1 :: 5 :: 1 :: 5 :: 4 :: 2 :: y;\n            have y :=\n              have y := 2 :: 1 :: 5 :: 1 :: 2 :: 1 :: y;\n              1 :: 1 :: 5 :: 1 :: 1 :: 1 :: y;\n            have y := 3 :: 3 :: 1 :: 4 :: 1 :: 2 :: y;\n            5 :: 1 :: 4 :: 3 :: 4 :: 1 :: y } ::\n        { isRouteA := true, pexp := 17, j := 9, pnum := 40027751623477, signPos := true, t := 10143353,\n            a := 375759731325638313531304976611978220,\n            w :=\n              have y :=\n                have y :=\n                  have y :=\n                    have y := [2, 2, 1, 3, 2, 3, 4];\n                    3 :: 2 :: 4 :: 3 :: 2 :: 2 :: y;\n                  have y := 2 :: 4 :: 1 :: 1 :: 2 :: 1 :: y;\n                  1 :: 1 :: 2 :: 1 :: 1 :: 5 :: y;\n                have y :=\n                  have y := 3 :: 2 :: 4 :: 1 :: 2 :: 1 :: y;\n                  3 :: 3 :: 2 :: 2 :: 1 :: 4 :: y;\n                have y := 4 :: 2 :: 1 :: 3 :: 1 :: 1 :: y;\n                1 :: 4 :: 1 :: 5 :: 2 :: 1 :: y;\n              have y :=\n                have y :=\n                  have y := 2 :: 5 :: 1 :: 1 :: 1 :: 1 :: y;\n                  2 :: 2 :: 1 :: 3 :: 3 :: 1 :: y;\n                have y := 2 :: 1 :: 2 :: 1 :: 2 :: 2 :: y;\n                1 :: 5 :: 1 :: 5 :: 4 :: 2 :: y;\n              have y :=\n                have y := 2 :: 1 :: 5 :: 1 :: 2 :: 1 :: y;\n                1 :: 1 :: 5 :: 1 :: 1 :: 1 :: y;\n              have y := 3 :: 3 :: 1 :: 4 :: 1 :: 2 :: y;\n              5 :: 1 :: 4 :: 3 :: 4 :: 1 :: y } ::\n          { isRouteA := true, pexp := 17, j := 9, pnum := 40027751623477, signPos := true, t := 12943788,\n              a := 375759731325638313531304976609177785,\n              w :=\n                have y :=\n                  have y :=\n                    have y :=\n                      have y := [1, 1, 2, 2, 1, 1, 2];\n                      2 :: 1 :: 1 :: 1 :: 5 :: 1 :: y;\n                    have y := 5 :: 1 :: 3 :: 1 :: 1 :: 1 :: 2 :: y;\n                    1 :: 2 :: 4 :: 1 :: 1 :: 4 :: y;\n                  have y :=\n                    have y := 3 :: 2 :: 4 :: 3 :: 2 :: 1 :: 1 :: y;\n                    1 :: 2 :: 3 :: 1 :: 1 :: 5 :: y;\n                  have y := 1 :: 2 :: 2 :: 1 :: 2 :: 1 :: y;\n                  2 :: 4 :: 2 :: 1 :: 1 :: 2 :: y;\n                have y :=\n                  have y :=\n                    have y := 1 :: 2 :: 1 :: 2 :: 2 :: 2 :: 4 :: y;\n                    1 :: 2 :: 2 :: 2 :: 3 :: 2 :: y;\n                  have y := 1 :: 2 :: 1 :: 2 :: 2 :: 2 :: 2 :: y;\n                  5 :: 1 :: 5 :: 4 :: 2 :: 2 :: y;\n                have y :=\n                  have y := 2 :: 1 :: 5 :: 1 :: 2 :: 1 :: 1 :: y;\n                  1 :: 1 :: 5 :: 1 :: 1 :: 1 :: y;\n                have y := 3 :: 3 :: 1 :: 4 :: 1 :: 2 :: y;\n                5 :: 1 :: 4 :: 3 :: 4 :: 1 :: y } ::\n            { isRouteA := true, pexp := 17, j := 9, pnum := 40027751623477, signPos := true, t := 13111894,\n                a := 375759731325638313531304976609009679,\n                w :=\n                  have y :=\n                    have y :=\n                      have y :=\n                        have y := [2, 1, 1, 3, 5, 1, 3];\n                        1 :: 1 :: 1 :: 1 :: 3 :: 5 :: y;\n                      have y := 1 :: 2 :: 1 :: 2 :: 4 :: 1 :: 2 :: y;\n                      1 :: 2 :: 4 :: 2 :: 5 :: 2 :: y;\n                    have y :=\n                      have y := 2 :: 1 :: 1 :: 1 :: 5 :: 2 :: 1 :: y;\n                      2 :: 1 :: 5 :: 1 :: 1 :: 2 :: y;\n                    have y := 3 :: 1 :: 1 :: 1 :: 2 :: 1 :: y;\n                    1 :: 4 :: 1 :: 5 :: 1 :: 1 :: y;\n                  have y :=\n                    have y :=\n                      have y := 4 :: 1 :: 1 :: 1 :: 1 :: 5 :: 1 :: y;\n                      1 :: 2 :: 2 :: 1 :: 2 :: 3 :: y;\n                    have y := 1 :: 2 :: 1 :: 2 :: 2 :: 2 :: 2 :: y;\n                    5 :: 1 :: 5 :: 4 :: 2 :: 2 :: y;\n                  have y :=\n                    have y := 2 :: 1 :: 5 :: 1 :: 2 :: 1 :: 1 :: y;\n                    1 :: 1 :: 5 :: 1 :: 1 :: 1 :: y;\n                  have y := 3 :: 3 :: 1 :: 4 :: 1 :: 2 :: y;\n                  5 :: 1 :: 4 :: 3 :: 4 :: 1 :: y } ::\n              { isRouteA := false, pexp := 18, j := 7, pnum := 278445457097776, signPos := true, t := 270497,\n                  a := 373414464801816218593428615940034735,\n                  w :=\n                    have y :=\n                      have y :=\n                        have y :=\n                          have y := [1, 1, 5, 1, 4, 1, 2];\n                          2 :: 1 :: 3 :: 1 :: 2 :: 3 :: y;\n                        have y := 2 :: 2 :: 3 :: 1 :: 4 :: 1 :: y;\n                        4 :: 4 :: 1 :: 3 :: 1 :: 2 :: y;\n                      have y :=\n                        have y := 3 :: 1 :: 3 :: 4 :: 1 :: 1 :: 1 :: y;\n                        1 :: 2 :: 2 :: 4 :: 1 :: 5 :: y;\n                      have y := 1 :: 4 :: 4 :: 4 :: 1 :: 1 :: y;\n                      1 :: 1 :: 4 :: 1 :: 1 :: 2 :: y;\n                    have y :=\n                      have y :=\n                        have y := 1 :: 1 :: 1 :: 5 :: 1 :: 3 :: 1 :: y;\n                        1 :: 1 :: 3 :: 2 :: 2 :: 1 :: y;\n                      have y := 1 :: 1 :: 1 :: 1 :: 2 :: 4 :: y;\n                      3 :: 1 :: 4 :: 1 :: 2 :: 1 :: y;\n                    have y :=\n                      have y := 4 :: 5 :: 1 :: 2 :: 3 :: 5 :: 1 :: y;\n                      2 :: 1 :: 1 :: 1 :: 2 :: 1 :: y;\n                    have y := 3 :: 4 :: 4 :: 4 :: 1 :: 2 :: y;\n                    5 :: 1 :: 5 :: 1 :: 1 :: 2 :: y } ::\n                y;\n  [{ isRouteA := true, pexp := 17, j := 9, pnum := 39838170377791, signPos := false, t := 11591985,\n      a := 373980041109374220386959569227033344,\n      w :=\n        have y :=\n          have y :=\n            have y :=\n              have y := [1, 3, 1, 1, 2, 1, 4];\n              3 :: 1 :: 2 :: 3 :: 2 :: 1 :: y;\n            have y := 1 :: 1 :: 2 :: 1 :: 1 :: 3 :: y;\n            1 :: 1 :: 3 :: 1 :: 1 :: 5 :: y;\n          have y :=\n            have y := 1 :: 2 :: 4 :: 3 :: 2 :: 5 :: y;\n            2 :: 1 :: 2 :: 1 :: 1 :: 1 :: y;\n          have y := 1 :: 1 :: 2 :: 1 :: 1 :: 2 :: y;\n          1 :: 2 :: 1 :: 5 :: 1 :: 1 :: y;\n        have y :=\n          have y :=\n            have y := 3 :: 2 :: 1 :: 1 :: 1 :: 3 :: 1 :: y;\n            1 :: 3 :: 1 :: 3 :: 2 :: 2 :: y;\n          have y := 3 :: 1 :: 2 :: 1 :: 2 :: 4 :: y;\n          1 :: 3 :: 3 :: 1 :: 4 :: 1 :: y;\n        have y :=\n          have y := 2 :: 4 :: 2 :: 1 :: 2 :: 4 :: y;\n          4 :: 5 :: 3 :: 3 :: 4 :: 4 :: y;\n        have y := 1 :: 2 :: 5 :: 3 :: 1 :: 3 :: y;\n        5 :: 1 :: 5 :: 4 :: 2 :: 2 :: y },\n    { isRouteA := true, pexp := 17, j := 9, pnum := 39838170377791, signPos := false, t := 13455870,\n      a := 373980041109374220386959569228897229,\n      w :=\n        have y :=\n          have y :=\n            have y :=\n              have y := [4, 4, 1, 1, 1, 3];\n              5 :: 1 :: 2 :: 5 :: 1 :: 2 :: y;\n            have y := 2 :: 1 :: 2 :: 1 :: 2 :: 1 :: y;\n            2 :: 5 :: 2 :: 2 :: 2 :: y;\n          have y :=\n            have y := 2 :: 1 :: 5 :: 3 :: 5 :: 1 :: y;\n            2 :: 1 :: 1 :: 3 :: 1 :: y;\n          have y := 1 :: 1 :: 5 :: 3 :: 3 :: 1 :: y;\n          1 :: 4 :: 2 :: 1 :: 3 :: y;\n        have y :=\n          have y :=\n            have y := 2 :: 1 :: 1 :: 1 :: 3 :: 3 :: y;\n            4 :: 1 :: 5 :: 1 :: 2 :: 2 :: y;\n          have y := 1 :: 4 :: 1 :: 3 :: 1 :: 2 :: y;\n          2 :: 4 :: 1 :: 3 :: 3 :: y;\n        have y :=\n          have y := 4 :: 4 :: 2 :: 4 :: 2 :: 1 :: y;\n          3 :: 4 :: 5 :: 3 :: 3 :: y;\n        have y := 2 :: 1 :: 2 :: 5 :: 3 :: 1 :: y;\n        5 :: 1 :: 5 :: 4 :: 2 :: y },\n    { isRouteA := true, pexp := 17, j := 9, pnum := 39917344154725, signPos := false, t := 8581507,\n      a := 374723283383599454688621061206123032,\n      w :=\n        have y :=\n          have y :=\n            have y :=\n              have y := [1, 1, 2, 2, 3, 2, 4];\n              5 :: 1 :: 1 :: 1 :: 1 :: 2 :: y;\n            have y := 5 :: 1 :: 2 :: 3 :: 2 :: 1 :: y;\n            5 :: 1 :: 3 :: 1 :: 1 :: 1 :: y;\n          have y :=\n            have y := 2 :: 1 :: 1 :: 1 :: 2 :: 4 :: 1 :: y;\n            2 :: 3 :: 1 :: 5 :: 3 :: 1 :: y;\n          have y := 5 :: 1 :: 4 :: 1 :: 1 :: 3 :: y;\n          1 :: 1 :: 1 :: 2 :: 1 :: 1 :: y;\n        have y :=\n          have y :=\n            have y := 4 :: 2 :: 1 :: 4 :: 1 :: 1 :: 3 :: y;\n            3 :: 4 :: 2 :: 2 :: 3 :: 1 :: y;\n          have y := 1 :: 2 :: 2 :: 2 :: 2 :: 2 :: y;\n          [5, 1, 1, 2, ⋯, ⋯];\n        ⋯ },\n    ⋯];\n⋯"
+    },
+    {
+      "kind": "def",
+      "name": "ZarembaPowersOf7.canonicalize",
+      "type": "List ℕ → List ℕ",
+      "value": "fun (w : List ℕ) => (ZarembaPowersOf7.mergeTrailingOnesRev (ZarembaPowersOf7.normalizeZeros w).reverse).reverse"
+    },
+    {
+      "kind": "def",
+      "name": "ZarembaPowersOf7.cfEuclid",
+      "type": "ℕ → ℕ → List ℕ",
+      "value": "fun (a q : ℕ) => ZarembaPowersOf7.cfEuclidAux q a"
+    },
+    {
+      "equations": [
+        {
+          "name": "ZarembaPowersOf7.cfEuclidAux.eq_1",
+          "statement": "∀ (x : ℕ), ZarembaPowersOf7.cfEuclidAux x 0 = []"
+        },
+        {
+          "name": "ZarembaPowersOf7.cfEuclidAux.eq_2",
+          "statement": "∀ (x y : ℕ), ZarembaPowersOf7.cfEuclidAux x y.succ = x / (y + 1) :: ZarembaPowersOf7.cfEuclidAux (y + 1) (x % (y + 1))"
+        }
+      ],
+      "kind": "def",
+      "name": "ZarembaPowersOf7.cfEuclidAux",
+      "type": "ℕ → ℕ → List ℕ",
+      "value": "fun (x a : ℕ) => ZarembaPowersOf7.cfEuclidAux._unary ⟨x, a⟩"
+    },
+    {
+      "equations": [
+        {
+          "name": "ZarembaPowersOf7.cfVal.eq_1",
+          "statement": "ZarembaPowersOf7.cfVal [] = 0"
+        },
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℚ"
+          ],
+          "name": "ZarembaPowersOf7.cfVal.eq_2",
+          "statement": "∀ (k : ℕ) (ks : List ℕ), ZarembaPowersOf7.cfVal (k :: ks) = ((↑k : ℚ) + ZarembaPowersOf7.cfVal ks)⁻¹"
+        }
+      ],
+      "kind": "def",
+      "name": "ZarembaPowersOf7.cfVal",
+      "type": "List ℕ → ℚ",
+      "value": "fun (x : List ℕ) => List.brecOn x ZarembaPowersOf7.cfVal._f"
+    },
+    {
+      "kind": "def",
+      "name": "ZarembaPowersOf7.foldWord",
+      "type": "List ℕ → ℕ → List ℕ",
+      "value": "fun (w : List ℕ) (z : ℕ) =>\n  List.casesOn w.reverse [] fun (last : ℕ) (revInit : List ℕ) =>\n    ZarembaPowersOf7.normalizeZeros (w ++ [z - 1, 1, last - 1] ++ revInit)"
+    },
+    {
+      "equations": [
+        {
+          "name": "ZarembaPowersOf7.maxList.eq_1",
+          "statement": "ZarembaPowersOf7.maxList [] = 0"
+        },
+        {
+          "name": "ZarembaPowersOf7.maxList.eq_2",
+          "statement": "∀ (k : ℕ) (ks : List ℕ), ZarembaPowersOf7.maxList (k :: ks) = max k (ZarembaPowersOf7.maxList ks)"
+        }
+      ],
+      "kind": "def",
+      "name": "ZarembaPowersOf7.maxList",
+      "type": "List ℕ → ℕ",
+      "value": "fun (x : List ℕ) => List.brecOn x ZarembaPowersOf7.maxList._f"
+    },
+    {
+      "kind": "def",
+      "name": "ZarembaPowersOf7.maxQuot",
+      "type": "ℕ → ℕ → ℕ",
+      "value": "fun (a q : ℕ) => ZarembaPowersOf7.maxList (ZarembaPowersOf7.cfEuclid a q)"
+    },
+    {
+      "equations": [
+        {
+          "name": "ZarembaPowersOf7.mergeTrailingOnesRev.eq_1",
+          "statement": "∀ (x_1 : ℕ) (rest : List ℕ), ZarembaPowersOf7.mergeTrailingOnesRev (1 :: x_1 :: rest) = ZarembaPowersOf7.mergeTrailingOnesRev ((x_1 + 1) :: rest)"
+        },
+        {
+          "name": "ZarembaPowersOf7.mergeTrailingOnesRev.eq_2",
+          "statement": "∀ (x : List ℕ), (∀ (x_1 : ℕ) (rest : List ℕ), x = 1 :: x_1 :: rest → False) → ZarembaPowersOf7.mergeTrailingOnesRev x = x"
+        }
+      ],
+      "kind": "def",
+      "name": "ZarembaPowersOf7.mergeTrailingOnesRev",
+      "type": "List ℕ → List ℕ",
+      "value": "WellFounded.Nat.fix (fun (x : List ℕ) => x.length)\n  fun (a : List ℕ)\n    (a_1 : (y : List ℕ) → InvImage (fun (x1 x2 : ℕ) => x1 < x2) (fun (x : List ℕ) => x.length) y a → List ℕ) =>\n  (match (motive :=\n      (x : List ℕ) →\n        ((y : List ℕ) → InvImage (fun (x1 x2 : ℕ) => x1 < x2) (fun (x : List ℕ) => x.length) y x → List ℕ) → List ℕ)\n      a with\n    | 1 :: x :: rest =>\n      fun\n        (x_1 :\n          (y : List ℕ) →\n            InvImage (fun (x1 x2 : ℕ) => x1 < x2) (fun (x : List ℕ) => x.length) y (1 :: x :: rest) → List ℕ) =>\n      x_1 ((x + 1) :: rest) ⋯\n    | xs =>\n      fun (x : (y : List ℕ) → InvImage (fun (x1 x2 : ℕ) => x1 < x2) (fun (x : List ℕ) => x.length) y xs → List ℕ) => xs)\n    a_1"
+    },
+    {
+      "kind": "def",
+      "name": "ZarembaPowersOf7.normalizeZeros",
+      "type": "List ℕ → List ℕ",
+      "value": "fun (w : List ℕ) => ZarembaPowersOf7.normalizeZerosAux [] w"
+    },
+    {
+      "equations": [
+        {
+          "name": "ZarembaPowersOf7.normalizeZerosAux.eq_1",
+          "statement": "∀ (x : List ℕ), ZarembaPowersOf7.normalizeZerosAux x [] = x.reverse"
+        },
+        {
+          "name": "ZarembaPowersOf7.normalizeZerosAux.eq_2",
+          "statement": "∀ (x_2 : ℕ) (acc : List ℕ) (c : ℕ) (rest : List ℕ), ZarembaPowersOf7.normalizeZerosAux (0 :: x_2 :: acc) (c :: rest) = ZarembaPowersOf7.normalizeZerosAux ((x_2 + c) :: acc) rest"
+        },
+        {
+          "name": "ZarembaPowersOf7.normalizeZerosAux.eq_3",
+          "statement": "∀ (x : List ℕ) (c : ℕ) (rest : List ℕ), (∀ (x_1 : ℕ) (acc : List ℕ), x = 0 :: x_1 :: acc → False) → ZarembaPowersOf7.normalizeZerosAux x (c :: rest) = ZarembaPowersOf7.normalizeZerosAux (c :: x) rest"
+        }
+      ],
+      "kind": "def",
+      "name": "ZarembaPowersOf7.normalizeZerosAux",
+      "type": "List ℕ → List ℕ → List ℕ",
+      "value": "fun (x x_1 : List ℕ) =>\n  List.brecOn (motive := fun (x : List ℕ) => List ℕ → List ℕ) x_1 ZarembaPowersOf7.normalizeZerosAux._f x"
+    },
+    {
+      "kind": "def",
+      "name": "ZarembaPowersOf7.oddPart",
+      "type": "ℕ → ℕ",
+      "value": "fun (n : ℕ) => n / 2 ^ n.factorization 2",
+      "value_typed": "fun (n : ℕ) => n / 2 ^ (n.factorization : ℕ → ℕ) 2"
+    },
+    {
+      "kind": "def",
+      "name": "ZarembaPowersOf7.otherExpansion",
+      "type": "List ℕ → List ℕ",
+      "value": "fun (w : List ℕ) => List.casesOn w.reverse [] fun (last : ℕ) (revInit : List ℕ) => revInit.reverse ++ [last - 1, 1]"
+    },
+    {
+      "equations": [
+        {
+          "name": "ZarembaPowersOf7.wordMatN.eq_1",
+          "statement": "ZarembaPowersOf7.wordMatN [] = ZarembaPowersOf7.Mat2N.one"
+        },
+        {
+          "name": "ZarembaPowersOf7.wordMatN.eq_2",
+          "statement": "∀ (k : ℕ) (ks : List ℕ), ZarembaPowersOf7.wordMatN (k :: ks) = (ZarembaPowersOf7.Mat2N.M k).mul (ZarembaPowersOf7.wordMatN ks)"
+        }
+      ],
+      "kind": "def",
+      "name": "ZarembaPowersOf7.wordMatN",
+      "type": "List ℕ → ZarembaPowersOf7.Mat2N",
+      "value": "fun (x : List ℕ) => List.brecOn x ZarembaPowersOf7.wordMatN._f"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "ZarembaPowersOf7.IsS1",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ZarembaPowersOf7.cfEuclidAux.eq_def",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ZarembaPowersOf7.cfEuclidAux.eq_def",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "ZarembaPowersOf7.foldWord",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ZarembaPowersOf7.lemma3_classical_fold",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ZarembaPowersOf7.lemma3_classical_fold_max",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ZarembaPowersOf7.lemma3_obstruction_bound5_t",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ZarembaPowersOf7.lemma3_obstruction_bound5_t",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ZarembaPowersOf7.lemma3_obstruction_t1",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ZarembaPowersOf7.lemma3_obstruction_t1",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ZarembaPowersOf7.lemma3_twisted_fold_bound5_t_gt",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ZarembaPowersOf7.lemma3_twisted_fold_t1_headD",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ZarembaPowersOf7.lemma3_twisted_fold_tail",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ZarembaPowersOf7.lemma3_twisted_fold_tail",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ZarembaPowersOf7.oddPart",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ZarembaPowersOf7.otherExpansion",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "ZarembaPowersOf7.bound5N43Table_forty_fold_to_n86",
+      "statement": "(List.filter (fun (r : ZarembaPowersOf7.N43Witness) => (r.w.getLastD 0).ble 4) ZarembaPowersOf7.bound5N43Table).length = 40 ∧ ∀ r ∈ ZarembaPowersOf7.bound5N43Table, r.w.getLastD 0 ≤ 4 → ZarembaPowersOf7.HasZarembaWitness (7 ^ 86) 5 ∧ (ZarembaPowersOf7.foldWord r.w 1).getLastD 0 = 5",
+      "statement_sha256": "2c901c4b11b064ace591b9f352068ee5997e1a280abb77357c7850b0bbb1e5f2"
+    },
+    {
+      "name": "ZarembaPowersOf7.bound5N43Table_forty_fold_to_n86_exact",
+      "statement": "ZarembaPowersOf7.bound5N43Table.length = 47 ∧\n  (List.filter (fun (r : ZarembaPowersOf7.N43Witness) => (r.w.getLastD 0).ble 4) ZarembaPowersOf7.bound5N43Table).length = 40 ∧\n    ∀ r ∈ ZarembaPowersOf7.bound5N43Table,\n      r.w.getLastD 0 ≤ 4 →\n        have w' := ZarembaPowersOf7.foldWord r.w 1;\n        have a' := (ZarembaPowersOf7.wordMatN w').c;\n        ZarembaPowersOf7.IsCanonical w' ∧ (ZarembaPowersOf7.wordMatN w').a = 7 ^ 86 ∧ ZarembaPowersOf7.maxList w' ≤ 5 ∧ w'.getLastD 0 = 5 ∧ 0 < a' ∧ a' < 7 ^ 86 ∧ a'.Coprime (7 ^ 86) ∧ ZarembaPowersOf7.cfEuclid a' (7 ^ 86) = w' ∧ ZarembaPowersOf7.maxQuot a' (7 ^ 86) ≤ 5",
+      "statement_sha256": "8107a8e94eb5b29610cd5da177478f53702591d166c5f1f4767640cd3d12472f"
+    },
+    {
+      "name": "ZarembaPowersOf7.example_five_six",
+      "statement": "ZarembaPowersOf7.cfEuclid 5 6 = [1, 5] ∧ ZarembaPowersOf7.otherExpansion [1, 5] = [1, 4, 1] ∧ (ZarembaPowersOf7.wordMatN [1, 5]).a = 6 ∧ (ZarembaPowersOf7.wordMatN [1, 5]).c = 5 ∧ (ZarembaPowersOf7.wordMatN [1, 4, 1]).a = 6 ∧ (ZarembaPowersOf7.wordMatN [1, 4, 1]).c = 5",
+      "statement_sha256": "aaa2bdc0b047f7743a2002898607818c8ce0125a55c4ff6a742336c4134d55ae"
+    },
+    {
+      "name": "ZarembaPowersOf7.example_fold1_3_2",
+      "statement": "ZarembaPowersOf7.foldWord [3, 2] 1 = [3, 3, 1, 3] ∧ (ZarembaPowersOf7.wordMatN [3, 3, 1, 3]).a = 49 ∧ (ZarembaPowersOf7.wordMatN [3, 3, 1, 3]).c = 15",
+      "statement_sha256": "1dac81f1f394f8b88ac028ccbe02c6caa9884e7e4cb48aa27e4089879034c964"
+    },
+    {
+      "name": "ZarembaPowersOf7.example_fold1_iter",
+      "statement": "ZarembaPowersOf7.canonicalize (ZarembaPowersOf7.foldWord [3, 3, 1, 3] 1) = [3, 3, 1, 4, 2, 1, 3, 3] ∧ (ZarembaPowersOf7.wordMatN [3, 3, 1, 4, 2, 1, 3, 3]).a = 7 ^ 4 ∧ (ZarembaPowersOf7.wordMatN [3, 3, 1, 4, 2, 1, 3, 3]).c = 736",
+      "statement_sha256": "f82fed86766ae7fe340f1243020441ccd2fdbf6f32de3fd1bc27f0952b8f5dab"
+    },
+    {
+      "name": "ZarembaPowersOf7.example_fold7_3_2",
+      "statement": "ZarembaPowersOf7.foldWord [3, 2] 7 = [3, 2, 6, 1, 1, 3] ∧ (ZarembaPowersOf7.wordMatN [3, 2, 6, 1, 1, 3]).a = 343 ∧ (ZarembaPowersOf7.wordMatN [3, 2, 6, 1, 1, 3]).c = 99",
+      "statement_sha256": "62f8fc56394642228e2ae5fe9cbe3e52b1e2703371a9c9a193a207afe6ae5400"
+    },
+    {
+      "name": "ZarembaPowersOf7.example_totient_7_7",
+      "statement": "(7 ^ 7).totient = 705894",
+      "statement_sha256": "23093c5c5b897d584ed9e5f927f416cd48eb7ae2601fad7f7cf127f90fff3837"
+    },
+    {
+      "name": "ZarembaPowersOf7.example_totient_7_8",
+      "statement": "(7 ^ 8).totient = 4941258",
+      "statement_sha256": "901c7168846957e78a16fe6b6c2567b48c8f85147e1290f746cbc338b04f9e29"
+    },
+    {
+      "name": "ZarembaPowersOf7.fold1_bound5_of_head5_last_le4",
+      "statement": "∀ {w : List ℕ} {q : ℕ}, ZarembaPowersOf7.IsCanonical w → 2 ≤ w.length → (ZarembaPowersOf7.wordMatN w).a = q → 2 ≤ q → ZarembaPowersOf7.maxList w ≤ 5 → w.headD 0 = 5 → w.getLastD 0 ≤ 4 → ZarembaPowersOf7.HasZarembaWitness (q ^ 2) 5 ∧ (ZarembaPowersOf7.foldWord w 1).getLastD 0 = 5",
+      "statement_sha256": "ac4f622fa29c71cc7b809e2bca5681ba6921029ea6ae9d6655e58023f7358b0e"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ",
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "ZarembaPowersOf7.lemma3_classical_fold",
+      "statement": "∀ {w : List ℕ} {a q z : ℕ}, ZarembaPowersOf7.IsPosWord w → (ZarembaPowersOf7.wordMatN w).a = q → (ZarembaPowersOf7.wordMatN w).c = a → 2 ≤ q → 1 ≤ z → ZarembaPowersOf7.IsPosWord (ZarembaPowersOf7.foldWord w z) ∧ (ZarembaPowersOf7.wordMatN (ZarembaPowersOf7.foldWord w z)).a = z * q ^ 2 ∧ ↑(ZarembaPowersOf7.wordMatN (ZarembaPowersOf7.foldWord w z)).c = ↑z * ↑a * ↑q + (-1) ^ w.length ∧ 0 < (ZarembaPowersOf7.wordMatN (ZarembaPowersOf7.foldWord w z)).c ∧ (ZarembaPowersOf7.wordMatN (ZarembaPowersOf7.foldWord w z)).c < z * q ^ 2 ∧ (ZarembaPowersOf7.wordMatN (ZarembaPowersOf7.foldWord w z)).c.Coprime (z * q ^ 2) ∧ ZarembaPowersOf7.cfVal (ZarembaPowersOf7.foldWord w z) = ↑a / ↑q + (-1) ^ w.length / (↑z * ↑q ^ 2)",
+      "statement_sha256": "b30cffd2d26d834ab72b3e41c090b6ece134c003253f9346fb95309fb0eb7f76",
+      "statement_typed": "∀ {w : List ℕ} {a q z : ℕ}, ZarembaPowersOf7.IsPosWord w → (ZarembaPowersOf7.wordMatN w).a = q → (ZarembaPowersOf7.wordMatN w).c = a → 2 ≤ q → 1 ≤ z → ZarembaPowersOf7.IsPosWord (ZarembaPowersOf7.foldWord w z) ∧ (ZarembaPowersOf7.wordMatN (ZarembaPowersOf7.foldWord w z)).a = z * q ^ 2 ∧ (↑(ZarembaPowersOf7.wordMatN (ZarembaPowersOf7.foldWord w z)).c : ℤ) = (↑z : ℤ) * (↑a : ℤ) * (↑q : ℤ) + (-1) ^ w.length ∧ 0 < (ZarembaPowersOf7.wordMatN (ZarembaPowersOf7.foldWord w z)).c ∧ (ZarembaPowersOf7.wordMatN (ZarembaPowersOf7.foldWord w z)).c < z * q ^ 2 ∧ (ZarembaPowersOf7.wordMatN (ZarembaPowersOf7.foldWord w z)).c.Coprime (z * q ^ 2) ∧ ZarembaPowersOf7.cfVal (ZarembaPowersOf7.foldWord w z) = (↑a : ℚ) / (↑q : ℚ) + (-1) ^ w.length / ((↑z : ℚ) * (↑q : ℚ) ^ 2)"
+    },
+    {
+      "name": "ZarembaPowersOf7.lemma3_classical_fold_max",
+      "statement": "∀ {init : List ℕ} {last z : ℕ}, (∀ x ∈ init, 1 ≤ x) → 2 ≤ last → 1 ≤ z → (2 ≤ z → ZarembaPowersOf7.maxList (ZarembaPowersOf7.foldWord (init ++ [last]) z) = max (ZarembaPowersOf7.maxList (init ++ [last])) (z - 1)) ∧ (z = 1 → ZarembaPowersOf7.maxList (ZarembaPowersOf7.foldWord (init ++ [last]) 1) = max (ZarembaPowersOf7.maxList init) (last + 1))",
+      "statement_sha256": "ab7251ccd0bcc06200ee060807193acb7e7ec37ed0c47941d4118cc7775a7346"
+    },
+    {
+      "name": "ZarembaPowersOf7.lemma3_no_classical_fold_odd_power_7",
+      "statement": "∀ {w : List ℕ} {a q z n : ℕ}, ZarembaPowersOf7.IsPosWord w → (ZarembaPowersOf7.wordMatN w).a = q → (ZarembaPowersOf7.wordMatN w).c = a → 2 ≤ q → 1 ≤ z → Odd n → z * q ^ 2 = 7 ^ n → 6 ≤ ZarembaPowersOf7.maxQuot (ZarembaPowersOf7.wordMatN (ZarembaPowersOf7.foldWord w z)).c (7 ^ n)",
+      "statement_sha256": "71d45c5afbd7a0d6db9560f83bedae3fd85cefef35ccb3ed46d814c22c4ccc37"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "name": "ZarembaPowersOf7.lemma3_obstruction_bound5_t",
+      "statement": "∀ {w : List ℕ} {q j t : ℕ}, ZarembaPowersOf7.IsPosWord w → (ZarembaPowersOf7.wordMatN w).a = q → 2 ≤ q → 1 ≤ j → 1 ≤ t → t * (q + (ZarembaPowersOf7.wordMatN w).b) < 7 ^ j * q → (7 ^ j * q - t * (ZarembaPowersOf7.wordMatN w).b) / (t * q) ≤ 5 → 7 ^ (j - 1) < t ∧ 2 ≤ t ∧ 7 ^ j / (6 + ↑(ZarembaPowersOf7.wordMatN w).b / ↑q) < ↑t ∧ 7 ^ j / 7 < 7 ^ j / (6 + ↑(ZarembaPowersOf7.wordMatN w).b / ↑q)",
+      "statement_sha256": "01f0e25c4e1909e99b84e9250fc70e380bab8ab3af6e40ee2ca50aefa6caeeab",
+      "statement_typed": "∀ {w : List ℕ} {q j t : ℕ}, ZarembaPowersOf7.IsPosWord w → (ZarembaPowersOf7.wordMatN w).a = q → 2 ≤ q → 1 ≤ j → 1 ≤ t → t * (q + (ZarembaPowersOf7.wordMatN w).b) < 7 ^ j * q → (7 ^ j * q - t * (ZarembaPowersOf7.wordMatN w).b) / (t * q) ≤ 5 → 7 ^ (j - 1) < t ∧ 2 ≤ t ∧ 7 ^ j / (6 + (↑(ZarembaPowersOf7.wordMatN w).b : ℚ) / (↑q : ℚ)) < (↑t : ℚ) ∧ 7 ^ j / 7 < 7 ^ j / (6 + (↑(ZarembaPowersOf7.wordMatN w).b : ℚ) / (↑q : ℚ))"
+    },
+    {
+      "name": "ZarembaPowersOf7.lemma3_obstruction_t1",
+      "statement": "∀ {w : List ℕ} {q j : ℕ}, ZarembaPowersOf7.IsPosWord w → (ZarembaPowersOf7.wordMatN w).a = q → 2 ≤ q → 1 ≤ j → (7 ^ j * q - 1 * (ZarembaPowersOf7.wordMatN w).b) / (1 * q) = 7 ^ j - 1 ∧ 6 ≤ 7 ^ j - 1",
+      "statement_sha256": "078b692b501730f9526c53e2b60530a7c7c5b6903b3b7996b7151261a9d3ea41"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "ZarembaPowersOf7.lemma3_twisted_fold_bound5_t_gt",
+      "statement": "∀ {w u : List ℕ} {a q j t A : ℕ}, ZarembaPowersOf7.IsPosWord w → ZarembaPowersOf7.IsPosWord u → (ZarembaPowersOf7.wordMatN w).a = q → (ZarembaPowersOf7.wordMatN w).c = a → 2 ≤ q → 1 ≤ j → (ZarembaPowersOf7.wordMatN (w ++ u)).a = 7 ^ j * q ^ 2 → (ZarembaPowersOf7.wordMatN (w ++ u)).c = A → ↑A = ↑a * 7 ^ j * ↑q - ↑t * (↑a * ↑(ZarembaPowersOf7.wordMatN w).b - ↑(ZarembaPowersOf7.wordMatN w).d * ↑q) → ZarembaPowersOf7.maxList (w ++ u) ≤ 5 → 7 ^ (j - 1) < t ∧ 2 ≤ t",
+      "statement_sha256": "4589c6e07728521dd0bcc0ee76ab2e71c269803ab663f63c608df217a9d40051",
+      "statement_typed": "∀ {w u : List ℕ} {a q j t A : ℕ}, ZarembaPowersOf7.IsPosWord w → ZarembaPowersOf7.IsPosWord u → (ZarembaPowersOf7.wordMatN w).a = q → (ZarembaPowersOf7.wordMatN w).c = a → 2 ≤ q → 1 ≤ j → (ZarembaPowersOf7.wordMatN (w ++ u)).a = 7 ^ j * q ^ 2 → (ZarembaPowersOf7.wordMatN (w ++ u)).c = A → (↑A : ℤ) = (↑a : ℤ) * 7 ^ j * (↑q : ℤ) - (↑t : ℤ) * ((↑a : ℤ) * (↑(ZarembaPowersOf7.wordMatN w).b : ℤ) - (↑(ZarembaPowersOf7.wordMatN w).d : ℤ) * (↑q : ℤ)) → ZarembaPowersOf7.maxList (w ++ u) ≤ 5 → 7 ^ (j - 1) < t ∧ 2 ≤ t"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "ZarembaPowersOf7.lemma3_twisted_fold_iff",
+      "statement": "∀ {w : List ℕ} {a q z A : ℕ}, ZarembaPowersOf7.IsPosWord w → (ZarembaPowersOf7.wordMatN w).a = q → (ZarembaPowersOf7.wordMatN w).c = a → 2 ≤ q → 2 ≤ z → ((∃ (u : List ℕ), ZarembaPowersOf7.IsPosWord u ∧ (ZarembaPowersOf7.wordMatN (w ++ u)).a = z * q ^ 2 ∧ (ZarembaPowersOf7.wordMatN (w ++ u)).c = A) ↔ ∃ (t : ℕ), 1 ≤ t ∧ t * (q + (ZarembaPowersOf7.wordMatN w).b) < z * q ∧ t.Coprime (z * q) ∧ ↑A = ↑a * ↑z * ↑q - ↑t * (↑a * ↑(ZarembaPowersOf7.wordMatN w).b - ↑(ZarembaPowersOf7.wordMatN w).d * ↑q))",
+      "statement_sha256": "70c6746c193f2cbb4c0ddd409f41039246617efa2f36385fbf837b105fece505",
+      "statement_typed": "∀ {w : List ℕ} {a q z A : ℕ}, ZarembaPowersOf7.IsPosWord w → (ZarembaPowersOf7.wordMatN w).a = q → (ZarembaPowersOf7.wordMatN w).c = a → 2 ≤ q → 2 ≤ z → ((∃ (u : List ℕ), ZarembaPowersOf7.IsPosWord u ∧ (ZarembaPowersOf7.wordMatN (w ++ u)).a = z * q ^ 2 ∧ (ZarembaPowersOf7.wordMatN (w ++ u)).c = A) ↔ ∃ (t : ℕ), 1 ≤ t ∧ t * (q + (ZarembaPowersOf7.wordMatN w).b) < z * q ∧ t.Coprime (z * q) ∧ (↑A : ℤ) = (↑a : ℤ) * (↑z : ℤ) * (↑q : ℤ) - (↑t : ℤ) * ((↑a : ℤ) * (↑(ZarembaPowersOf7.wordMatN w).b : ℤ) - (↑(ZarembaPowersOf7.wordMatN w).d : ℤ) * (↑q : ℤ)))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "ZarembaPowersOf7.lemma3_twisted_fold_t1_headD",
+      "statement": "∀ {w u : List ℕ} {a q j A : ℕ}, ZarembaPowersOf7.IsPosWord w → ZarembaPowersOf7.IsPosWord u → (ZarembaPowersOf7.wordMatN w).a = q → (ZarembaPowersOf7.wordMatN w).c = a → 2 ≤ q → 1 ≤ j → (ZarembaPowersOf7.wordMatN (w ++ u)).a = 7 ^ j * q ^ 2 → (ZarembaPowersOf7.wordMatN (w ++ u)).c = A → ↑A = ↑a * 7 ^ j * ↑q - 1 * (↑a * ↑(ZarembaPowersOf7.wordMatN w).b - ↑(ZarembaPowersOf7.wordMatN w).d * ↑q) → u.headD 0 = 7 ^ j - 1 ∧ 6 ≤ u.headD 0",
+      "statement_sha256": "ec259a41cd261b60f198a2811173176663f381bd18f4a9c8e1758c06a5dd495e",
+      "statement_typed": "∀ {w u : List ℕ} {a q j A : ℕ}, ZarembaPowersOf7.IsPosWord w → ZarembaPowersOf7.IsPosWord u → (ZarembaPowersOf7.wordMatN w).a = q → (ZarembaPowersOf7.wordMatN w).c = a → 2 ≤ q → 1 ≤ j → (ZarembaPowersOf7.wordMatN (w ++ u)).a = 7 ^ j * q ^ 2 → (ZarembaPowersOf7.wordMatN (w ++ u)).c = A → (↑A : ℤ) = (↑a : ℤ) * 7 ^ j * (↑q : ℤ) - 1 * ((↑a : ℤ) * (↑(ZarembaPowersOf7.wordMatN w).b : ℤ) - (↑(ZarembaPowersOf7.wordMatN w).d : ℤ) * (↑q : ℤ)) → u.headD 0 = 7 ^ j - 1 ∧ 6 ≤ u.headD 0"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ",
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "ZarembaPowersOf7.lemma3_twisted_fold_tail",
+      "statement": "∀ {w u : List ℕ} {a q z t A : ℕ}, ZarembaPowersOf7.IsPosWord w → ZarembaPowersOf7.IsPosWord u → (ZarembaPowersOf7.wordMatN w).a = q → (ZarembaPowersOf7.wordMatN w).c = a → 2 ≤ q → (ZarembaPowersOf7.wordMatN (w ++ u)).a = z * q ^ 2 → (ZarembaPowersOf7.wordMatN (w ++ u)).c = A → ↑A = ↑a * ↑z * ↑q - ↑t * (↑a * ↑(ZarembaPowersOf7.wordMatN w).b - ↑(ZarembaPowersOf7.wordMatN w).d * ↑q) → (ZarembaPowersOf7.wordMatN u).a = z * q - t * (ZarembaPowersOf7.wordMatN w).b ∧ (ZarembaPowersOf7.wordMatN u).c = t * q ∧ u.headD 0 = (z * q - t * (ZarembaPowersOf7.wordMatN w).b) / (t * q) ∧ ↑(u.headD 0) = ⌊↑z / ↑t - ↑(ZarembaPowersOf7.wordMatN w).b / ↑q⌋",
+      "statement_sha256": "b8cb90d02ca3f07a34bc6674aaf57db8f514f95e51f69126d182961fc2e07905",
+      "statement_typed": "∀ {w u : List ℕ} {a q z t A : ℕ}, ZarembaPowersOf7.IsPosWord w → ZarembaPowersOf7.IsPosWord u → (ZarembaPowersOf7.wordMatN w).a = q → (ZarembaPowersOf7.wordMatN w).c = a → 2 ≤ q → (ZarembaPowersOf7.wordMatN (w ++ u)).a = z * q ^ 2 → (ZarembaPowersOf7.wordMatN (w ++ u)).c = A → (↑A : ℤ) = (↑a : ℤ) * (↑z : ℤ) * (↑q : ℤ) - (↑t : ℤ) * ((↑a : ℤ) * (↑(ZarembaPowersOf7.wordMatN w).b : ℤ) - (↑(ZarembaPowersOf7.wordMatN w).d : ℤ) * (↑q : ℤ)) → (ZarembaPowersOf7.wordMatN u).a = z * q - t * (ZarembaPowersOf7.wordMatN w).b ∧ (ZarembaPowersOf7.wordMatN u).c = t * q ∧ u.headD 0 = (z * q - t * (ZarembaPowersOf7.wordMatN w).b) / (t * q) ∧ (↑(u.headD 0) : ℤ) = ⌊(↑z : ℚ) / (↑t : ℚ) - (↑(ZarembaPowersOf7.wordMatN w).b : ℚ) / (↑q : ℚ)⌋"
+    },
+    {
+      "name": "ZarembaPowersOf7.otherExpansion_valid",
+      "statement": "∀ {w : List ℕ}, ZarembaPowersOf7.IsCanonical w → ZarembaPowersOf7.IsPosWord (ZarembaPowersOf7.otherExpansion w) ∧ ZarembaPowersOf7.otherExpansion w ≠ w ∧ (ZarembaPowersOf7.wordMatN (ZarembaPowersOf7.otherExpansion w)).a = (ZarembaPowersOf7.wordMatN w).a ∧ (ZarembaPowersOf7.wordMatN (ZarembaPowersOf7.otherExpansion w)).c = (ZarembaPowersOf7.wordMatN w).c",
+      "statement_sha256": "ed1eee4651d3d6fc60aef842d58fb9bf0165b7318afc6ec3887d060e28b0133f"
+    },
+    {
+      "name": "ZarembaPowersOf7.paper_zaremba_main_summary",
+      "statement": "(∀ (n : ℕ), 1 ≤ n → ZarembaPowersOf7.oddPart n ≤ 41 ∨ n = 43 ∨ n = 86 → ZarembaPowersOf7.HasZarembaWitness (7 ^ n) 5) ∧ (∀ (n : ℕ), 1 ≤ n → ZarembaPowersOf7.oddPart n ≤ 15 → ZarembaPowersOf7.HasZarembaWitness (7 ^ n) 4) ∧ (∀ (n : ℕ), 1 ≤ n → ZarembaPowersOf7.oddPart n ≤ 13 → ZarembaPowersOf7.HasZarembaWitness (7 ^ n) 3) ∧ ¬ZarembaPowersOf7.HasZarembaWitness (7 ^ 7) 2 ∧ (∀ n ∈ [1, 2, 3, 4, 5, 6, 8], ZarembaPowersOf7.HasZarembaWitness (7 ^ n) 2) ∧ ∀ (n : ℕ), 1 ≤ n → ZarembaPowersOf7.HasZarembaWitness (7 ^ n) 6",
+      "statement_sha256": "c18303cfde4447dad7e18a6db9e14b89c5c762a5dbad12ae8bc75027088c370a"
+    },
+    {
+      "name": "ZarembaPowersOf7.paper_zaremba_main_summary_edition5",
+      "statement": "(∀ (n : ℕ), 1 ≤ n → ZarembaPowersOf7.oddPart n ≤ 41 ∨ n = 43 ∨ n = 86 → ZarembaPowersOf7.HasZarembaWitness (7 ^ n) 5) ∧ (∀ (n : ℕ), 1 ≤ n → ZarembaPowersOf7.oddPart n ≤ 17 → ZarembaPowersOf7.HasZarembaWitness (7 ^ n) 4) ∧ (∀ (n : ℕ), 1 ≤ n → ZarembaPowersOf7.oddPart n ≤ 17 → ZarembaPowersOf7.HasZarembaWitness (7 ^ n) 3) ∧ ¬ZarembaPowersOf7.HasZarembaWitness (7 ^ 7) 2 ∧ (∀ n ∈ [1, 2, 3, 4, 5, 6, 8], ZarembaPowersOf7.HasZarembaWitness (7 ^ n) 2) ∧ ∀ (n : ℕ), 1 ≤ n → ZarembaPowersOf7.HasZarembaWitness (7 ^ n) 6",
+      "statement_sha256": "d3ebb69d64737cd73f8d95d54111a4f6f9949549155b7d38396a5e5b972e5c05"
+    },
+    {
+      "name": "ZarembaPowersOf7.posWord_eq_canonical_or_other",
+      "statement": "∀ {w : List ℕ} {a q : ℕ}, ZarembaPowersOf7.IsPosWord w → (ZarembaPowersOf7.wordMatN w).a = q → (ZarembaPowersOf7.wordMatN w).c = a → a < q → w = ZarembaPowersOf7.cfEuclid a q ∨ w = ZarembaPowersOf7.otherExpansion (ZarembaPowersOf7.cfEuclid a q)",
+      "statement_sha256": "7b41d9b206956b0671cea2ed4a70f85a5ca25a66c68725538b51651510767f81"
+    },
+    {
+      "name": "ZarembaPowersOf7.prop2_bound2_exact_census",
+      "statement": "(∀ (a : ℕ), 0 < a ∧ a < 7 ^ 1 ∧ a.Coprime (7 ^ 1) ∧ ZarembaPowersOf7.maxQuot a (7 ^ 1) ≤ 2 ↔ a ∈ [5]) ∧ (∀ (a : ℕ), 0 < a ∧ a < 7 ^ 2 ∧ a.Coprime (7 ^ 2) ∧ ZarembaPowersOf7.maxQuot a (7 ^ 2) ≤ 2 ↔ a ∈ [30, 31, 19, 18]) ∧ (∀ (a : ℕ), 0 < a ∧ a < 7 ^ 3 ∧ a.Coprime (7 ^ 3) ∧ ZarembaPowersOf7.maxQuot a (7 ^ 3) ≤ 2 ↔ a ∈ [212, 199, 131, 144]) ∧ (∀ (a : ℕ), 0 < a ∧ a < 7 ^ 4 ∧ a.Coprime (7 ^ 4) ∧ ZarembaPowersOf7.maxQuot a (7 ^ 4) ≤ 2 ↔ a ∈ [1699]) ∧ (∀ (a : ℕ), 0 < a ∧ a < 7 ^ 5 ∧ a.Coprime (7 ^ 5) ∧ ZarembaPowersOf7.maxQuot a (7 ^ 5) ≤ 2 ↔ a ∈ [10286, 9861, 11891, 6521, 6946]) ∧ (∀ (a : ℕ), 0 < a ∧ a < 7 ^ 6 ∧ a.Coprime (7 ^ 6) ∧ ZarembaPowersOf7.maxQuot a (7 ^ 6) ≤ 2 ↔ a ∈ [82700]) ∧ (∀ (a : ℕ), 0 < a ∧ a < 7 ^ 7 ∧ a.Coprime (7 ^ 7) ∧ ZarembaPowersOf7.maxQuot a (7 ^ 7) ≤ 2 ↔ a ∈ []) ∧ ∀ (a : ℕ), 0 < a ∧ a < 7 ^ 8 ∧ a.Coprime (7 ^ 8) ∧ ZarembaPowersOf7.maxQuot a (7 ^ 8) ≤ 2 ↔ a ∈ [3562112, 3645753, 2202689, 2119048]",
+      "statement_sha256": "f05377947480a10c7bdab4b6ac92f0b5e21b215440c6f2e7721507d52d89bbd2"
+    },
+    {
+      "name": "ZarembaPowersOf7.prop2_bound2_exact_counts",
+      "statement": "[5].Nodup ∧ [5].length = 1 ∧ [30, 31, 19, 18].Nodup ∧ [30, 31, 19, 18].length = 4 ∧ [212, 199, 131, 144].Nodup ∧ [212, 199, 131, 144].length = 4 ∧ [1699].Nodup ∧ [1699].length = 1 ∧ [10286, 9861, 11891, 6521, 6946].Nodup ∧ [10286, 9861, 11891, 6521, 6946].length = 5 ∧ [82700].Nodup ∧ [82700].length = 1 ∧ [].Nodup ∧ [].length = 0 ∧ [3562112, 3645753, 2202689, 2119048].Nodup ∧ [3562112, 3645753, 2202689, 2119048].length = 4",
+      "statement_sha256": "e77435ef2602b32b89ef2dc29b679941d90b5fb8167fb44095f98c6cc7f05d59"
+    },
+    {
+      "name": "ZarembaPowersOf7.prop2_bound2_fails_at_7_pow_7",
+      "statement": "¬ZarembaPowersOf7.HasZarembaWitness (7 ^ 7) 2",
+      "statement_sha256": "d8c3c8cd1af99d9b6b18f25a9c3afc3ab8ac11da7f3cc18e058564e9d35df727"
+    },
+    {
+      "name": "ZarembaPowersOf7.prop2_bound2_ge3_at_7_pow_7",
+      "statement": "∀ (a : ℕ), 0 < a → a < 7 ^ 7 → a.Coprime (7 ^ 7) → 3 ≤ ZarembaPowersOf7.maxQuot a (7 ^ 7)",
+      "statement_sha256": "cd49b16dacfa36a525876d96eee8c27cc2b06e401bfb30b4e01aec5298ce098f"
+    },
+    {
+      "name": "ZarembaPowersOf7.prop2_bound2_holds_1_to_6_and_8",
+      "statement": "∀ n ∈ [1, 2, 3, 4, 5, 6, 8], ZarembaPowersOf7.HasZarembaWitness (7 ^ n) 2",
+      "statement_sha256": "b3cb13dd42d6f1cc7cc3a4f8fea872869773402ffa14624ea02fa8b9957e66a6"
+    },
+    {
+      "name": "ZarembaPowersOf7.prop2_bound3_all_le_14",
+      "statement": "∀ (n : ℕ), 1 ≤ n → n ≤ 14 → ZarembaPowersOf7.HasZarembaWitness (7 ^ n) 3",
+      "statement_sha256": "0e2d1d317e9003465415fbd75843a6ef0817436be939433eb3b71cb8e86b8ddf"
+    },
+    {
+      "name": "ZarembaPowersOf7.prop2_bound3_all_le_18",
+      "statement": "∀ (n : ℕ), 1 ≤ n → n ≤ 18 → ZarembaPowersOf7.HasZarembaWitness (7 ^ n) 3",
+      "statement_sha256": "9c2d6605262aa40240d7f351c0d626f18cef09ec1873019dd3a2ad392c24a23b"
+    },
+    {
+      "name": "ZarembaPowersOf7.prop2_bound3_doubling_15",
+      "statement": "∀ (j : ℕ), ZarembaPowersOf7.HasS2Witness (7 ^ (15 * 2 ^ j)) 3 ∧ ZarembaPowersOf7.HasZarembaWitness (7 ^ (15 * 2 ^ j)) 3",
+      "statement_sha256": "8aaa4bc86c0d35b68e3ba310fd1dc1be192399e12632abce52b4c115d2d1ff9a"
+    },
+    {
+      "name": "ZarembaPowersOf7.prop2_bound3_doubling_17",
+      "statement": "∀ (j : ℕ), ZarembaPowersOf7.HasS1Witness (7 ^ (17 * 2 ^ j)) 3 ∧ ZarembaPowersOf7.HasZarembaWitness (7 ^ (17 * 2 ^ j)) 3",
+      "statement_sha256": "7c5fcf8bcf200ee17ad4304c8214196fb13ce5b5b0697381809f24f282675483"
+    },
+    {
+      "name": "ZarembaPowersOf7.prop2_bound3_powers_of_7",
+      "statement": "∀ (n : ℕ), 1 ≤ n → ZarembaPowersOf7.oddPart n ≤ 13 → ZarembaPowersOf7.HasZarembaWitness (7 ^ n) 3",
+      "statement_sha256": "d8175e75bc58b8c425df0b4a20fe45e097ed7b2991257949c5e388b3f9dd17ff"
+    },
+    {
+      "name": "ZarembaPowersOf7.prop2_bound3_powers_of_7_odd_part_le_17",
+      "statement": "∀ (n : ℕ), 1 ≤ n → ZarembaPowersOf7.oddPart n ≤ 17 → ZarembaPowersOf7.HasZarembaWitness (7 ^ n) 3",
+      "statement_sha256": "514ad43e969787dda7d790c29870265739185c1b48ef3f83783ab294fe1c1274"
+    },
+    {
+      "name": "ZarembaPowersOf7.prop2_bound3_seed_7_pow_15_s2",
+      "statement": "0 < 2934154380156 ∧ 2934154380156 < 7 ^ 15 ∧ Nat.Coprime 2934154380156 (7 ^ 15) ∧ ZarembaPowersOf7.maxQuot 2934154380156 (7 ^ 15) = 3 ∧ ZarembaPowersOf7.IsS2 (ZarembaPowersOf7.cfEuclid 2934154380156 (7 ^ 15)) 3 ∧ (ZarembaPowersOf7.cfEuclid 2934154380156 (7 ^ 15)).length = 44 ∧ ZarembaPowersOf7.HasS2Witness (7 ^ 15) 3 ∧ ZarembaPowersOf7.HasZarembaWitness (7 ^ 15) 3",
+      "statement_sha256": "c724432f0be51bd8b56e57fcfecf7fd0b2a20565eaca4fc147b02e5c453a616c"
+    },
+    {
+      "name": "ZarembaPowersOf7.prop2_bound3_seed_7_pow_17_s1",
+      "statement": "0 < 96358713938786 ∧ 96358713938786 < 7 ^ 17 ∧ Nat.Coprime 96358713938786 (7 ^ 17) ∧ ZarembaPowersOf7.maxQuot 96358713938786 (7 ^ 17) = 3 ∧ ZarembaPowersOf7.IsS1 (ZarembaPowersOf7.cfEuclid 96358713938786 (7 ^ 17)) 3 ∧ (ZarembaPowersOf7.cfEuclid 96358713938786 (7 ^ 17)).length = 43 ∧ ZarembaPowersOf7.HasS1Witness (7 ^ 17) 3 ∧ ZarembaPowersOf7.HasZarembaWitness (7 ^ 17) 3",
+      "statement_sha256": "4c97f70ef5cbf1ae5a7f56de0850ec1cc0326a887e9c453039ab430bd069c371"
+    },
+    {
+      "name": "ZarembaPowersOf7.prop2_bound4_all_le_16",
+      "statement": "∀ (n : ℕ), 1 ≤ n → n ≤ 16 → ZarembaPowersOf7.HasZarembaWitness (7 ^ n) 4",
+      "statement_sha256": "c998feaf4a26a295252ef6ec4d37697a8caac77e176cbe3c11e9ffa53383d3fe"
+    },
+    {
+      "name": "ZarembaPowersOf7.prop2_bound4_all_le_18",
+      "statement": "∀ (n : ℕ), 1 ≤ n → n ≤ 18 → ZarembaPowersOf7.HasZarembaWitness (7 ^ n) 4",
+      "statement_sha256": "56dad2105f39149351d3122a75830e256990595b6b7c3eecf30a942089e54030"
+    },
+    {
+      "name": "ZarembaPowersOf7.prop2_bound4_odd_part_le_17",
+      "statement": "∀ (c j : ℕ), Odd c → c ≤ 17 → ZarembaPowersOf7.HasS1Witness (7 ^ (c * 2 ^ j)) 4 ∧ ZarembaPowersOf7.HasZarembaWitness (7 ^ (c * 2 ^ j)) 4",
+      "statement_sha256": "386e00455af2161ecb12b2f47a09341bf9f18d8fcfecd130bf7b27c87fd6a827"
+    },
+    {
+      "name": "ZarembaPowersOf7.prop2_bound4_powers_of_7",
+      "statement": "∀ (n : ℕ), 1 ≤ n → ZarembaPowersOf7.oddPart n ≤ 15 → ZarembaPowersOf7.HasZarembaWitness (7 ^ n) 4",
+      "statement_sha256": "16e00845abb6a2c77ef5b8ff346232cd63f29e0c3aa51b19440cce69cb48ab87"
+    },
+    {
+      "name": "ZarembaPowersOf7.prop2_bound4_powers_of_7_odd_part_le_17",
+      "statement": "∀ (n : ℕ), 1 ≤ n → ZarembaPowersOf7.oddPart n ≤ 17 → ZarembaPowersOf7.HasZarembaWitness (7 ^ n) 4",
+      "statement_sha256": "13c7275d106bffcfd027549e6e64651857a935c9ecff5c1f5ef74ab49eb08803"
+    },
+    {
+      "name": "ZarembaPowersOf7.prop4_bound6_closure_all_powers_of_7",
+      "statement": "∀ (n : ℕ), 1 ≤ n → ZarembaPowersOf7.HasZarembaWitness (7 ^ n) 6",
+      "statement_sha256": "c0f21f99140914f7d0bdc68bfd45c65008a1608d7ee9c4af21508c51b71dce52"
+    },
+    {
+      "name": "ZarembaPowersOf7.prop4_bound6_s1_all_powers_of_7",
+      "statement": "∀ (n : ℕ), 1 ≤ n → ZarembaPowersOf7.HasS1Witness (7 ^ n) 6",
+      "statement_sha256": "e7def204136f9ef2591c8c946ee962deb684869f5bff74ade39a3529b279dd34"
+    },
+    {
+      "name": "ZarembaPowersOf7.prop4_s1_doubling",
+      "statement": "∀ {c k : ℕ}, 3 ≤ k → ZarembaPowersOf7.HasS1Witness (7 ^ c) k → ∀ (j : ℕ), ZarembaPowersOf7.HasS1Witness (7 ^ (c * 2 ^ j)) k",
+      "statement_sha256": "df6a143ba13d44adaaf0ca89fc5353ab7e9e3d07f1230304cf1110fea01bf584"
+    },
+    {
+      "name": "ZarembaPowersOf7.prop4_s1_doubling_base",
+      "statement": "∀ {q k : ℕ}, 3 ≤ k → ZarembaPowersOf7.HasS1Witness q k → ∀ (j : ℕ), ZarembaPowersOf7.HasS1Witness (q ^ 2 ^ j) k",
+      "statement_sha256": "217f572a06d85a2ce6a970dc93381fee14b62b27ec7ffe6853e8856dfc087136"
+    },
+    {
+      "name": "ZarembaPowersOf7.prop4_s1_preservation",
+      "statement": "∀ {w : List ℕ} {k z : ℕ}, ZarembaPowersOf7.IsS1 w k → 3 ≤ k → 1 ≤ z → z ≤ k + 1 → ZarembaPowersOf7.IsS1 (ZarembaPowersOf7.foldWord w z) k ∧ ZarembaPowersOf7.canonicalize (ZarembaPowersOf7.foldWord w z) = ZarembaPowersOf7.foldWord w z ∧ (ZarembaPowersOf7.foldWord w z).headD 0 = w.headD 0 ∧ (ZarembaPowersOf7.foldWord w z).getLastD 0 = w.headD 0 ∧ (ZarembaPowersOf7.wordMatN (ZarembaPowersOf7.foldWord w z)).a = z * (ZarembaPowersOf7.wordMatN w).a ^ 2",
+      "statement_sha256": "182b343ba542b234bc819fbde77ff69107077842195d09711641d07e76c03696"
+    },
+    {
+      "name": "ZarembaPowersOf7.prop4_s2_doubling",
+      "statement": "∀ {c k : ℕ}, ZarembaPowersOf7.HasS2Witness (7 ^ c) k → ∀ (j : ℕ), ZarembaPowersOf7.HasS2Witness (7 ^ (c * 2 ^ j)) k",
+      "statement_sha256": "35d8f04eba57f0a3ea44d2e9b58337776248ff5e936c7539c08e25d195077cbd"
+    },
+    {
+      "name": "ZarembaPowersOf7.prop4_s2_doubling_base",
+      "statement": "∀ {q k : ℕ}, ZarembaPowersOf7.HasS2Witness q k → ∀ (j : ℕ), ZarembaPowersOf7.HasS2Witness (q ^ 2 ^ j) k",
+      "statement_sha256": "c694951c5544719abaa6e8870d9ae456f01da1129d2cde2ad51c1bd73cffb7d0"
+    },
+    {
+      "name": "ZarembaPowersOf7.prop4_s2_preservation",
+      "statement": "∀ {w : List ℕ} {k : ℕ}, ZarembaPowersOf7.IsS2 w k → ZarembaPowersOf7.IsS2 (ZarembaPowersOf7.canonicalize (ZarembaPowersOf7.foldWord w 1)) k ∧ (ZarembaPowersOf7.wordMatN (ZarembaPowersOf7.canonicalize (ZarembaPowersOf7.foldWord w 1))).a = (ZarembaPowersOf7.wordMatN w).a ^ 2",
+      "statement_sha256": "17ac4027f8e87f57761965be1b261e186033e37ee0ea3dd52f482800a8284e7c"
+    },
+    {
+      "name": "ZarembaPowersOf7.thm1_bound5_all_le_44",
+      "statement": "∀ (n : ℕ), 1 ≤ n → n ≤ 44 → ZarembaPowersOf7.HasZarembaWitness (7 ^ n) 5",
+      "statement_sha256": "8ba9ebb30ef816fc4f3038f21d31965da0186705f7c5fa701db9ba39f2592f87"
+    },
+    {
+      "name": "ZarembaPowersOf7.thm1_bound5_n43",
+      "statement": "ZarembaPowersOf7.HasZarembaWitness (7 ^ 43) 5",
+      "statement_sha256": "297d137e5ea3e3ec25aa4ac22309e95e8de0bb12684d883df593e9bee318f600"
+    },
+    {
+      "name": "ZarembaPowersOf7.thm1_bound5_n86",
+      "statement": "ZarembaPowersOf7.HasZarembaWitness (7 ^ 86) 5",
+      "statement_sha256": "a50b05d6a5dfa921bce4d35dad35af897d6274bfa3939638c44ed79bec777cf7"
+    },
+    {
+      "name": "ZarembaPowersOf7.thm1_bound5_odd_part_le_41",
+      "statement": "∀ (c j : ℕ), Odd c → c ≤ 41 → ZarembaPowersOf7.HasS1Witness (7 ^ (c * 2 ^ j)) 5 ∧ ZarembaPowersOf7.HasZarembaWitness (7 ^ (c * 2 ^ j)) 5",
+      "statement_sha256": "f00e716f2ffcd394a269639122ef833bad3062c6999ea0120f9ebe4a2110c3f3"
+    },
+    {
+      "name": "ZarembaPowersOf7.thm1_bound5_powers_of_7",
+      "statement": "∀ (n : ℕ), 1 ≤ n → ZarembaPowersOf7.oddPart n ≤ 41 ∨ n = 43 → ZarembaPowersOf7.HasZarembaWitness (7 ^ n) 5",
+      "statement_sha256": "ffd3b8eb32f93d6699b496da3af95773037c522825231b0a74f8eb1fdcd986b7"
+    },
+    {
+      "name": "ZarembaPowersOf7.thm1_bound5_powers_of_7_with_n86",
+      "statement": "∀ (n : ℕ), 1 ≤ n → ZarembaPowersOf7.oddPart n ≤ 41 ∨ n = 43 ∨ n = 86 → ZarembaPowersOf7.HasZarembaWitness (7 ^ n) 5",
+      "statement_sha256": "60dd7f549812ce6c56300825ad2823e0129f3797279ddaae78c016f91ab8baa0"
+    }
+  ]
+}

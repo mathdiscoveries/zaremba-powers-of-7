@@ -1,0 +1,659 @@
+{
+  "schema_version": 2,
+  "target": "ZarembaPowersOf7",
+  "spec_module": "Challenge",
+  "sources_sha256": "ab8fccbde6be638e8015999dcaa00f0956a01b8b141742c9063f74b63be4801f",
+  "open_problems": [],
+  "claims": [
+    {
+      "claim_id": "C01",
+      "informal_statement": "For every integer $n \\ge 1$ with $\\operatorname{oddPart}(n) \\le 41$ or $n = 43$, $7^n$ has a Zaremba witness of bound $5$ (`HasZarembaWitness (7 ^ n) 5`).",
+      "lean_theorem": "ZarembaPowersOf7.thm1_bound5_powers_of_7",
+      "lean_statement_sha256": "ffd3b8eb32f93d6699b496da3af95773037c522825231b0a74f8eb1fdcd986b7",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ZarembaPowersOf7Sanity.thm1_bound5_powers_of_7_nonvacuous"
+    },
+    {
+      "claim_id": "C02",
+      "informal_statement": "For every positive odd integer $c \\le 41$ and every $j \\ge 0$, $7^{c \\cdot 2^j}$ has both a bound-$5$ $S_1$ witness (`HasS1Witness (7 ^ (c * 2 ^ j)) 5`) and a bound-$5$ Zaremba witness (`HasZarembaWitness (7 ^ (c * 2 ^ j)) 5`).",
+      "lean_theorem": "ZarembaPowersOf7.thm1_bound5_odd_part_le_41",
+      "lean_statement_sha256": "f00e716f2ffcd394a269639122ef833bad3062c6999ea0120f9ebe4a2110c3f3",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ZarembaPowersOf7Sanity.thm1_bound5_odd_part_le_41_nonvacuous"
+    },
+    {
+      "claim_id": "C03",
+      "informal_statement": "$7^{43}$ has a Zaremba witness of bound $5$.",
+      "lean_theorem": "ZarembaPowersOf7.thm1_bound5_n43",
+      "lean_statement_sha256": "297d137e5ea3e3ec25aa4ac22309e95e8de0bb12684d883df593e9bee318f600",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C04",
+      "informal_statement": "For every integer $1 \\le n \\le 44$, $7^n$ has a Zaremba witness of bound $5$.",
+      "lean_theorem": "ZarembaPowersOf7.thm1_bound5_all_le_44",
+      "lean_statement_sha256": "8ba9ebb30ef816fc4f3038f21d31965da0186705f7c5fa701db9ba39f2592f87",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ZarembaPowersOf7Sanity.thm1_bound5_all_le_44_nonvacuous"
+    },
+    {
+      "claim_id": "C05",
+      "informal_statement": "For every integer $n \\ge 1$ with $\\operatorname{oddPart}(n) \\le 15$, $7^n$ has a Zaremba witness of bound $4$.",
+      "lean_theorem": "ZarembaPowersOf7.prop2_bound4_powers_of_7",
+      "lean_statement_sha256": "16e00845abb6a2c77ef5b8ff346232cd63f29e0c3aa51b19440cce69cb48ab87",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ZarembaPowersOf7Sanity.prop2_bound4_powers_of_7_nonvacuous"
+    },
+    {
+      "claim_id": "C06",
+      "informal_statement": "For every integer $1 \\le n \\le 16$, $7^n$ has a Zaremba witness of bound $4$.",
+      "lean_theorem": "ZarembaPowersOf7.prop2_bound4_all_le_16",
+      "lean_statement_sha256": "c998feaf4a26a295252ef6ec4d37697a8caac77e176cbe3c11e9ffa53383d3fe",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ZarembaPowersOf7Sanity.prop2_bound4_all_le_16_nonvacuous"
+    },
+    {
+      "claim_id": "C07",
+      "informal_statement": "For every integer $n \\ge 1$ with $\\operatorname{oddPart}(n) \\le 13$, $7^n$ has a Zaremba witness of bound $3$.",
+      "lean_theorem": "ZarembaPowersOf7.prop2_bound3_powers_of_7",
+      "lean_statement_sha256": "d8175e75bc58b8c425df0b4a20fe45e097ed7b2991257949c5e388b3f9dd17ff",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ZarembaPowersOf7Sanity.prop2_bound3_powers_of_7_nonvacuous"
+    },
+    {
+      "claim_id": "C08",
+      "informal_statement": "For every integer $1 \\le n \\le 14$, $7^n$ has a Zaremba witness of bound $3$.",
+      "lean_theorem": "ZarembaPowersOf7.prop2_bound3_all_le_14",
+      "lean_statement_sha256": "0e2d1d317e9003465415fbd75843a6ef0817436be939433eb3b71cb8e86b8ddf",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ZarembaPowersOf7Sanity.prop2_bound3_all_le_14_nonvacuous"
+    },
+    {
+      "claim_id": "C09",
+      "informal_statement": "$7^7$ has no Zaremba witness of bound $2$ ($\\neg \\operatorname{HasZarembaWitness}(7^7, 2)$).",
+      "lean_theorem": "ZarembaPowersOf7.prop2_bound2_fails_at_7_pow_7",
+      "lean_statement_sha256": "d8c3c8cd1af99d9b6b18f25a9c3afc3ab8ac11da7f3cc18e058564e9d35df727",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C10",
+      "informal_statement": "Every integer $0 < a < 7^7$ coprime to $7^7$ satisfies $\\operatorname{maxQuot}(a, 7^7) \\ge 3$.",
+      "lean_theorem": "ZarembaPowersOf7.prop2_bound2_ge3_at_7_pow_7",
+      "lean_statement_sha256": "cd49b16dacfa36a525876d96eee8c27cc2b06e401bfb30b4e01aec5298ce098f",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ZarembaPowersOf7Sanity.prop2_bound2_ge3_at_7_pow_7_nonvacuous"
+    },
+    {
+      "claim_id": "C11",
+      "informal_statement": "For every $n \\in \\{1, 2, 3, 4, 5, 6, 8\\}$, $7^n$ has a Zaremba witness of bound $2$.",
+      "lean_theorem": "ZarembaPowersOf7.prop2_bound2_holds_1_to_6_and_8",
+      "lean_statement_sha256": "b3cb13dd42d6f1cc7cc3a4f8fea872869773402ffa14624ea02fa8b9957e66a6",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ZarembaPowersOf7Sanity.prop2_bound2_holds_1_to_6_and_8_nonvacuous"
+    },
+    {
+      "claim_id": "C12",
+      "informal_statement": "The complete lists of bound-$2$ numerators $0 < a < 7^n$ coprime to $7^n$ for $n = 1, \\dots, 8$ are exactly $[5]$, $[30, 31, 19, 18]$, $[212, 199, 131, 144]$, $[1699]$, $[10286, 9861, 11891, 6521, 6946]$, $[82700]$, $[]$, and $[3562112, 3645753, 2202689, 2119048]$, respectively.",
+      "lean_theorem": "ZarembaPowersOf7.prop2_bound2_exact_census",
+      "lean_statement_sha256": "f05377947480a10c7bdab4b6ac92f0b5e21b215440c6f2e7721507d52d89bbd2",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C13",
+      "informal_statement": "Those eight numerator lists are duplicate-free (`Nodup`) with exact lengths $1, 4, 4, 1, 5, 1, 0, 4$, respectively.",
+      "lean_theorem": "ZarembaPowersOf7.prop2_bound2_exact_counts",
+      "lean_statement_sha256": "e77435ef2602b32b89ef2dc29b679941d90b5fb8167fb44095f98c6cc7f05d59",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C14",
+      "informal_statement": "For every positive word $w$ with $(\\operatorname{wordMatN} w).a = q \\ge 2$, $(\\operatorname{wordMatN} w).c = a$, and every $z \\ge 1$, the folded word $w' = \\operatorname{foldWord}(w, z)$ is a positive word with denominator $(\\operatorname{wordMatN} w').a = z q^2$, numerator $(\\operatorname{wordMatN} w').c = z a q + (-1)^{|w|}$ (as integers), $0 < (\\operatorname{wordMatN} w').c < z q^2$, $\\gcd((\\operatorname{wordMatN} w').c, z q^2) = 1$, and $\\operatorname{cfVal}(w') = a/q + (-1)^{|w|}/(z q^2)$.",
+      "lean_theorem": "ZarembaPowersOf7.lemma3_classical_fold",
+      "lean_statement_sha256": "b30cffd2d26d834ab72b3e41c090b6ece134c003253f9346fb95309fb0eb7f76",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ZarembaPowersOf7Sanity.lemma3_classical_fold_nonvacuous"
+    },
+    {
+      "claim_id": "C15",
+      "informal_statement": "For every list `init` of positive integers, integer `last` $\\ge 2$, and $z \\ge 1$, if $z \\ge 2$ then $\\operatorname{maxList}(\\operatorname{foldWord}(\\text{init} \\mathbin{+\\!+} [\\text{last}], z)) = \\max(\\operatorname{maxList}(\\text{init} \\mathbin{+\\!+} [\\text{last}]), z - 1)$, and if $z = 1$ then $\\operatorname{maxList}(\\operatorname{foldWord}(\\text{init} \\mathbin{+\\!+} [\\text{last}], 1)) = \\max(\\operatorname{maxList}(\\text{init}), \\text{last} + 1)$.",
+      "lean_theorem": "ZarembaPowersOf7.lemma3_classical_fold_max",
+      "lean_statement_sha256": "ab7251ccd0bcc06200ee060807193acb7e7ec37ed0c47941d4118cc7775a7346",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ZarembaPowersOf7Sanity.lemma3_classical_fold_max_nonvacuous"
+    },
+    {
+      "claim_id": "C16",
+      "informal_statement": "For every positive word $w$ with $(\\operatorname{wordMatN} w).a = q \\ge 2$, $(\\operatorname{wordMatN} w).c = a$, and every $z \\ge 2$ and $A \\in \\mathbb{N}$, there exists a positive suffix word $u$ with $(\\operatorname{wordMatN}(w \\mathbin{+\\!+} u)).a = z q^2$ and $(\\operatorname{wordMatN}(w \\mathbin{+\\!+} u)).c = A$ if and only if there exists $t \\ge 1$ with $t(q + (\\operatorname{wordMatN} w).b) < z q$, $\\gcd(t, z q) = 1$, and $A = a z q - t(a (\\operatorname{wordMatN} w).b - (\\operatorname{wordMatN} w).d \\cdot q)$ in $\\mathbb{Z}$.",
+      "lean_theorem": "ZarembaPowersOf7.lemma3_twisted_fold_iff",
+      "lean_statement_sha256": "70c6746c193f2cbb4c0ddd409f41039246617efa2f36385fbf837b105fece505",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ZarembaPowersOf7Sanity.lemma3_twisted_fold_iff_nonvacuous"
+    },
+    {
+      "claim_id": "C17",
+      "informal_statement": "Whenever positive words $w, u$ satisfy $(\\operatorname{wordMatN} w).a = q \\ge 2$, $(\\operatorname{wordMatN} w).c = a$, $(\\operatorname{wordMatN}(w \\mathbin{+\\!+} u)).a = z q^2$, $(\\operatorname{wordMatN}(w \\mathbin{+\\!+} u)).c = A$, and $A = a z q - t(a (\\operatorname{wordMatN} w).b - (\\operatorname{wordMatN} w).d \\cdot q)$ in $\\mathbb{Z}$, the suffix $u$ has $(\\operatorname{wordMatN} u).a = z q - t (\\operatorname{wordMatN} w).b$, $(\\operatorname{wordMatN} u).c = t q$, first entry $u.\\text{headD } 0 = \\lfloor (z q - t (\\operatorname{wordMatN} w).b) / (t q) \\rfloor$, and $(u.\\text{headD } 0 : \\mathbb{Z}) = \\lfloor z/t - (\\operatorname{wordMatN} w).b / q \\rfloor$.",
+      "lean_theorem": "ZarembaPowersOf7.lemma3_twisted_fold_tail",
+      "lean_statement_sha256": "b8cb90d02ca3f07a34bc6674aaf57db8f514f95e51f69126d182961fc2e07905",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ZarembaPowersOf7Sanity.lemma3_twisted_fold_tail_nonvacuous"
+    },
+    {
+      "claim_id": "C18",
+      "informal_statement": "For every positive word $w$ with $(\\operatorname{wordMatN} w).a = q \\ge 2$ and every $j \\ge 1$, $\\lfloor (7^j q - 1 \\cdot (\\operatorname{wordMatN} w).b) / (1 \\cdot q) \\rfloor = 7^j - 1 \\ge 6$.",
+      "lean_theorem": "ZarembaPowersOf7.lemma3_obstruction_t1",
+      "lean_statement_sha256": "078b692b501730f9526c53e2b60530a7c7c5b6903b3b7996b7151261a9d3ea41",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ZarembaPowersOf7Sanity.lemma3_obstruction_t1_nonvacuous"
+    },
+    {
+      "claim_id": "C19",
+      "informal_statement": "For every positive word $w$ with $(\\operatorname{wordMatN} w).a = q \\ge 2$, $j \\ge 1$, and $t \\ge 1$ satisfying $t(q + (\\operatorname{wordMatN} w).b) < 7^j q$ and $\\lfloor (7^j q - t (\\operatorname{wordMatN} w).b)/(t q) \\rfloor \\le 5$, we have $7^{j-1} < t$, $2 \\le t$, and $7^j / 7 < 7^j / (6 + (\\operatorname{wordMatN} w).b / q) < t$ in $\\mathbb{Q}$.",
+      "lean_theorem": "ZarembaPowersOf7.lemma3_obstruction_bound5_t",
+      "lean_statement_sha256": "01f0e25c4e1909e99b84e9250fc70e380bab8ab3af6e40ee2ca50aefa6caeeab",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ZarembaPowersOf7Sanity.lemma3_obstruction_bound5_t_nonvacuous"
+    },
+    {
+      "claim_id": "C20",
+      "informal_statement": "For every positive word $w$ with $(\\operatorname{wordMatN} w).a = q \\ge 2$, $(\\operatorname{wordMatN} w).c = a$, $z \\ge 1$, and odd $n$ with $z q^2 = 7^n$, the classical fold satisfies $\\operatorname{maxQuot}((\\operatorname{wordMatN}(\\operatorname{foldWord} w z)).c, 7^n) \\ge 6$.",
+      "lean_theorem": "ZarembaPowersOf7.lemma3_no_classical_fold_odd_power_7",
+      "lean_statement_sha256": "71d45c5afbd7a0d6db9560f83bedae3fd85cefef35ccb3ed46d814c22c4ccc37",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ZarembaPowersOf7Sanity.lemma3_no_classical_fold_odd_power_7_nonvacuous"
+    },
+    {
+      "claim_id": "C21",
+      "informal_statement": "Under the twisted-fold hypotheses with $z = 7^j$ ($j \\ge 1$) and $t = 1$, the suffix $u$ has $u.\\text{headD } 0 = 7^j - 1 \\ge 6$.",
+      "lean_theorem": "ZarembaPowersOf7.lemma3_twisted_fold_t1_headD",
+      "lean_statement_sha256": "ec259a41cd261b60f198a2811173176663f381bd18f4a9c8e1758c06a5dd495e",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ZarembaPowersOf7Sanity.lemma3_twisted_fold_t1_headD_nonvacuous"
+    },
+    {
+      "claim_id": "C22",
+      "informal_statement": "Under the twisted-fold hypotheses with $z = 7^j$ ($j \\ge 1$) and $\\operatorname{maxList}(w \\mathbin{+\\!+} u) \\le 5$, the twist parameter satisfies $7^{j-1} < t$ and $2 \\le t$.",
+      "lean_theorem": "ZarembaPowersOf7.lemma3_twisted_fold_bound5_t_gt",
+      "lean_statement_sha256": "4589c6e07728521dd0bcc0ee76ab2e71c269803ab663f63c608df217a9d40051",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ZarembaPowersOf7Sanity.lemma3_twisted_fold_bound5_t_gt_nonvacuous"
+    },
+    {
+      "claim_id": "C23",
+      "informal_statement": "If `IsS1 w k`, $k \\ge 3$, and $1 \\le z \\le k + 1$, then `foldWord w z` satisfies `IsS1 (foldWord w z) k`, is already canonical (`canonicalize (foldWord w z) = foldWord w z`), has both first and last entry equal to `w.headD 0`, and has denominator $z \\cdot ((\\operatorname{wordMatN} w).a)^2$.",
+      "lean_theorem": "ZarembaPowersOf7.prop4_s1_preservation",
+      "lean_statement_sha256": "182b343ba542b234bc819fbde77ff69107077842195d09711641d07e76c03696",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ZarembaPowersOf7Sanity.prop4_s1_preservation_nonvacuous"
+    },
+    {
+      "claim_id": "C24",
+      "informal_statement": "If $k \\ge 3$ and `HasS1Witness q k`, then `HasS1Witness (q ^ (2 ^ j)) k` for all $j \\ge 0$.",
+      "lean_theorem": "ZarembaPowersOf7.prop4_s1_doubling_base",
+      "lean_statement_sha256": "217f572a06d85a2ce6a970dc93381fee14b62b27ec7ffe6853e8856dfc087136",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ZarembaPowersOf7Sanity.prop4_s1_doubling_base_nonvacuous"
+    },
+    {
+      "claim_id": "C25",
+      "informal_statement": "If $k \\ge 3$ and `HasS1Witness (7 ^ c) k`, then `HasS1Witness (7 ^ (c * 2 ^ j)) k` for all $j \\ge 0$.",
+      "lean_theorem": "ZarembaPowersOf7.prop4_s1_doubling",
+      "lean_statement_sha256": "df6a143ba13d44adaaf0ca89fc5353ab7e9e3d07f1230304cf1110fea01bf584",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ZarembaPowersOf7Sanity.prop4_s1_doubling_nonvacuous"
+    },
+    {
+      "claim_id": "C26",
+      "informal_statement": "If `IsS2 w k`, then `canonicalize (foldWord w 1)` satisfies `IsS2 (canonicalize (foldWord w 1)) k` and has denominator $((\\operatorname{wordMatN} w).a)^2$.",
+      "lean_theorem": "ZarembaPowersOf7.prop4_s2_preservation",
+      "lean_statement_sha256": "17ac4027f8e87f57761965be1b261e186033e37ee0ea3dd52f482800a8284e7c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ZarembaPowersOf7Sanity.prop4_s2_preservation_nonvacuous"
+    },
+    {
+      "claim_id": "C27",
+      "informal_statement": "If `HasS2Witness q k`, then `HasS2Witness (q ^ (2 ^ j)) k` for all $j \\ge 0$.",
+      "lean_theorem": "ZarembaPowersOf7.prop4_s2_doubling_base",
+      "lean_statement_sha256": "c694951c5544719abaa6e8870d9ae456f01da1129d2cde2ad51c1bd73cffb7d0",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ZarembaPowersOf7Sanity.prop4_s2_doubling_base_nonvacuous"
+    },
+    {
+      "claim_id": "C28",
+      "informal_statement": "If `HasS2Witness (7 ^ c) k`, then `HasS2Witness (7 ^ (c * 2 ^ j)) k` for all $j \\ge 0$.",
+      "lean_theorem": "ZarembaPowersOf7.prop4_s2_doubling",
+      "lean_statement_sha256": "35d8f04eba57f0a3ea44d2e9b58337776248ff5e936c7539c08e25d195077cbd",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ZarembaPowersOf7Sanity.prop4_s2_doubling_nonvacuous"
+    },
+    {
+      "claim_id": "C29",
+      "informal_statement": "For every integer $n \\ge 1$, $7^n$ has a bound-$6$ $S_1$ witness (`HasS1Witness (7 ^ n) 6`).",
+      "lean_theorem": "ZarembaPowersOf7.prop4_bound6_s1_all_powers_of_7",
+      "lean_statement_sha256": "e7def204136f9ef2591c8c946ee962deb684869f5bff74ade39a3529b279dd34",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ZarembaPowersOf7Sanity.prop4_bound6_s1_all_powers_of_7_nonvacuous"
+    },
+    {
+      "claim_id": "C30",
+      "informal_statement": "For every integer $n \\ge 1$, $7^n$ has a bound-$6$ Zaremba witness (`HasZarembaWitness (7 ^ n) 6`).",
+      "lean_theorem": "ZarembaPowersOf7.prop4_bound6_closure_all_powers_of_7",
+      "lean_statement_sha256": "c0f21f99140914f7d0bdc68bfd45c65008a1608d7ee9c4af21508c51b71dce52",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ZarembaPowersOf7Sanity.prop4_bound6_closure_all_powers_of_7_nonvacuous"
+    },
+    {
+      "claim_id": "C31",
+      "informal_statement": "For every canonical word $w$, `otherExpansion w` is a positive word distinct from $w$ with the same denominator $(\\operatorname{wordMatN} w).a$ and numerator $(\\operatorname{wordMatN} w).c$.",
+      "lean_theorem": "ZarembaPowersOf7.otherExpansion_valid",
+      "lean_statement_sha256": "ed1eee4651d3d6fc60aef842d58fb9bf0165b7318afc6ec3887d060e28b0133f",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ZarembaPowersOf7Sanity.otherExpansion_valid_nonvacuous"
+    },
+    {
+      "claim_id": "C32",
+      "informal_statement": "Every positive word $w$ with $(\\operatorname{wordMatN} w).a = q$, $(\\operatorname{wordMatN} w).c = a$, and $a < q$ equals either `cfEuclid a q` or `otherExpansion (cfEuclid a q)`.",
+      "lean_theorem": "ZarembaPowersOf7.posWord_eq_canonical_or_other",
+      "lean_statement_sha256": "7b41d9b206956b0671cea2ed4a70f85a5ca25a66c68725538b51651510767f81",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ZarembaPowersOf7Sanity.posWord_eq_canonical_or_other_nonvacuous"
+    },
+    {
+      "claim_id": "C33",
+      "informal_statement": "`foldWord [3, 2] 1 = [3, 3, 1, 3]`, with denominator $49$ and numerator $15$.",
+      "lean_theorem": "ZarembaPowersOf7.example_fold1_3_2",
+      "lean_statement_sha256": "1dac81f1f394f8b88ac028ccbe02c6caa9884e7e4cb48aa27e4089879034c964",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C34",
+      "informal_statement": "`canonicalize (foldWord [3, 3, 1, 3] 1) = [3, 3, 1, 4, 2, 1, 3, 3]`, with denominator $7^4$ and numerator $736$.",
+      "lean_theorem": "ZarembaPowersOf7.example_fold1_iter",
+      "lean_statement_sha256": "f82fed86766ae7fe340f1243020441ccd2fdbf6f32de3fd1bc27f0952b8f5dab",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C35",
+      "informal_statement": "`foldWord [3, 2] 7 = [3, 2, 6, 1, 1, 3]`, with denominator $343$ and numerator $99$.",
+      "lean_theorem": "ZarembaPowersOf7.example_fold7_3_2",
+      "lean_statement_sha256": "62f8fc56394642228e2ae5fe9cbe3e52b1e2703371a9c9a193a207afe6ae5400",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C36",
+      "informal_statement": "`cfEuclid 5 6 = [1, 5]` and `otherExpansion [1, 5] = [1, 4, 1]`, both having denominator $6$ and numerator $5$.",
+      "lean_theorem": "ZarembaPowersOf7.example_five_six",
+      "lean_statement_sha256": "aaa2bdc0b047f7743a2002898607818c8ce0125a55c4ff6a742336c4134d55ae",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C37",
+      "informal_statement": "$\\varphi(7^7) = 705894$.",
+      "lean_theorem": "ZarembaPowersOf7.example_totient_7_7",
+      "lean_statement_sha256": "23093c5c5b897d584ed9e5f927f416cd48eb7ae2601fad7f7cf127f90fff3837",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C38",
+      "informal_statement": "$\\varphi(7^8) = 4941258$.",
+      "lean_theorem": "ZarembaPowersOf7.example_totient_7_8",
+      "lean_statement_sha256": "901c7168846957e78a16fe6b6c2567b48c8f85147e1290f746cbc338b04f9e29",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C39",
+      "informal_statement": "For every canonical word $w$ of length $\\ge 2$ with denominator $q \\ge 2$, $\\operatorname{maxList}(w) \\le 5$, first entry $5$, and last entry $\\le 4$, $q^2$ has a bound-$5$ Zaremba witness and `foldWord w 1` ends in $5$.",
+      "lean_theorem": "ZarembaPowersOf7.fold1_bound5_of_head5_last_le4",
+      "lean_statement_sha256": "ac4f622fa29c71cc7b809e2bca5681ba6921029ea6ae9d6655e58023f7358b0e",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ZarembaPowersOf7Sanity.fold1_bound5_of_head5_last_le4_nonvacuous"
+    },
+    {
+      "claim_id": "C40",
+      "informal_statement": "Legacy backward-compatible summary statement: `bound5N43Table` has `40` entries with `r.w.getLastD 0 ≤ 4`, and for every such entry `r`, `7^{86}` admits a bound-$5$ Zaremba witness (`HasZarembaWitness (7 ^ 86) 5`) and `(foldWord r.w 1).getLastD 0 = 5` (the full 47-entry table length and direct per-entry witness linkage are exposed in **C54**).",
+      "lean_theorem": "ZarembaPowersOf7.bound5N43Table_forty_fold_to_n86",
+      "lean_statement_sha256": "2c901c4b11b064ace591b9f352068ee5997e1a280abb77357c7850b0bbb1e5f2",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C41",
+      "informal_statement": "$7^{86}$ has a Zaremba witness of bound $5$.",
+      "lean_theorem": "ZarembaPowersOf7.thm1_bound5_n86",
+      "lean_statement_sha256": "a50b05d6a5dfa921bce4d35dad35af897d6274bfa3939638c44ed79bec777cf7",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C42",
+      "informal_statement": "For every integer $n \\ge 1$ with $\\operatorname{oddPart}(n) \\le 41$ or $n = 43$ or $n = 86$, $7^n$ has a Zaremba witness of bound $5$.",
+      "lean_theorem": "ZarembaPowersOf7.thm1_bound5_powers_of_7_with_n86",
+      "lean_statement_sha256": "60dd7f549812ce6c56300825ad2823e0129f3797279ddaae78c016f91ab8baa0",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ZarembaPowersOf7Sanity.thm1_bound5_powers_of_7_with_n86_nonvacuous"
+    },
+    {
+      "claim_id": "C43",
+      "informal_statement": "Unified summary: bound $5$ holds for every $7^n$ with $n \\ge 1$ and ($\\operatorname{oddPart}(n) \\le 41$ or $n = 43$ or $n = 86$); bound $4$ holds for all $n \\ge 1$ with $\\operatorname{oddPart}(n) \\le 15$; bound $3$ holds for all $n \\ge 1$ with $\\operatorname{oddPart}(n) \\le 13$; bound $2$ fails at $7^7$ and holds for $n \\in \\{1, 2, 3, 4, 5, 6, 8\\}$; and bound $6$ holds for all $n \\ge 1$.",
+      "lean_theorem": "ZarembaPowersOf7.paper_zaremba_main_summary",
+      "lean_statement_sha256": "c18303cfde4447dad7e18a6db9e14b89c5c762a5dbad12ae8bc75027088c370a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C44",
+      "informal_statement": "The numerator $a = 2{,}934{,}154{,}380{,}156$ satisfies $0 < a < 7^{15}$, $\\gcd(a, 7^{15}) = 1$, $\\operatorname{maxQuot}(a, 7^{15}) = 3$, its canonical continued fraction `cfEuclid a (7 ^ 15)` satisfies `IsS2` at bound $3$ and has length $44$, and $7^{15}$ has both a bound-$3$ $S_2$ witness (`HasS2Witness (7 ^ 15) 3`) and a bound-$3$ Zaremba witness (`HasZarembaWitness (7 ^ 15) 3`).",
+      "lean_theorem": "ZarembaPowersOf7.prop2_bound3_seed_7_pow_15_s2",
+      "lean_statement_sha256": "c724432f0be51bd8b56e57fcfecf7fd0b2a20565eaca4fc147b02e5c453a616c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C45",
+      "informal_statement": "The numerator $a = 96{,}358{,}713{,}938{,}786$ satisfies $0 < a < 7^{17}$, $\\gcd(a, 7^{17}) = 1$, $\\operatorname{maxQuot}(a, 7^{17}) = 3$, its canonical continued fraction `cfEuclid a (7 ^ 17)` satisfies `IsS1` at bound $3$ and has length $43$, and $7^{17}$ has both a bound-$3$ $S_1$ witness (`HasS1Witness (7 ^ 17) 3`) and a bound-$3$ Zaremba witness (`HasZarembaWitness (7 ^ 17) 3`).",
+      "lean_theorem": "ZarembaPowersOf7.prop2_bound3_seed_7_pow_17_s1",
+      "lean_statement_sha256": "4c97f70ef5cbf1ae5a7f56de0850ec1cc0326a887e9c453039ab430bd069c371",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C46",
+      "informal_statement": "For every integer $j \\ge 0$, $7^{15 \\cdot 2^j}$ has both a bound-$3$ $S_2$ witness (`HasS2Witness (7 ^ (15 * 2 ^ j)) 3`) and a bound-$3$ Zaremba witness (`HasZarembaWitness (7 ^ (15 * 2 ^ j)) 3`).",
+      "lean_theorem": "ZarembaPowersOf7.prop2_bound3_doubling_15",
+      "lean_statement_sha256": "8aaa4bc86c0d35b68e3ba310fd1dc1be192399e12632abce52b4c115d2d1ff9a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C47",
+      "informal_statement": "For every integer $j \\ge 0$, $7^{17 \\cdot 2^j}$ has both a bound-$3$ $S_1$ witness (`HasS1Witness (7 ^ (17 * 2 ^ j)) 3`) and a bound-$3$ Zaremba witness (`HasZarembaWitness (7 ^ (17 * 2 ^ j)) 3`).",
+      "lean_theorem": "ZarembaPowersOf7.prop2_bound3_doubling_17",
+      "lean_statement_sha256": "7c5fcf8bcf200ee17ad4304c8214196fb13ce5b5b0697381809f24f282675483",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C48",
+      "informal_statement": "For every integer $n \\ge 1$ with $\\operatorname{oddPart}(n) \\le 17$, $7^n$ has a Zaremba witness of bound $3$.",
+      "lean_theorem": "ZarembaPowersOf7.prop2_bound3_powers_of_7_odd_part_le_17",
+      "lean_statement_sha256": "514ad43e969787dda7d790c29870265739185c1b48ef3f83783ab294fe1c1274",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ZarembaPowersOf7Sanity.prop2_bound3_powers_of_7_odd_part_le_17_nonvacuous"
+    },
+    {
+      "claim_id": "C49",
+      "informal_statement": "For every integer $1 \\le n \\le 18$, $7^n$ has a Zaremba witness of bound $3$.",
+      "lean_theorem": "ZarembaPowersOf7.prop2_bound3_all_le_18",
+      "lean_statement_sha256": "9c2d6605262aa40240d7f351c0d626f18cef09ec1873019dd3a2ad392c24a23b",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ZarembaPowersOf7Sanity.prop2_bound3_all_le_18_nonvacuous"
+    },
+    {
+      "claim_id": "C50",
+      "informal_statement": "For every positive odd integer $c \\le 17$ and every $j \\ge 0$, $7^{c \\cdot 2^j}$ has both a bound-$4$ $S_1$ witness (`HasS1Witness (7 ^ (c * 2 ^ j)) 4`) and a bound-$4$ Zaremba witness (`HasZarembaWitness (7 ^ (c * 2 ^ j)) 4`).",
+      "lean_theorem": "ZarembaPowersOf7.prop2_bound4_odd_part_le_17",
+      "lean_statement_sha256": "386e00455af2161ecb12b2f47a09341bf9f18d8fcfecd130bf7b27c87fd6a827",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ZarembaPowersOf7Sanity.prop2_bound4_odd_part_le_17_nonvacuous"
+    },
+    {
+      "claim_id": "C51",
+      "informal_statement": "For every integer $n \\ge 1$ with $\\operatorname{oddPart}(n) \\le 17$, $7^n$ has a Zaremba witness of bound $4$.",
+      "lean_theorem": "ZarembaPowersOf7.prop2_bound4_powers_of_7_odd_part_le_17",
+      "lean_statement_sha256": "13c7275d106bffcfd027549e6e64651857a935c9ecff5c1f5ef74ab49eb08803",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ZarembaPowersOf7Sanity.prop2_bound4_powers_of_7_odd_part_le_17_nonvacuous"
+    },
+    {
+      "claim_id": "C52",
+      "informal_statement": "For every integer $1 \\le n \\le 18$, $7^n$ has a Zaremba witness of bound $4$.",
+      "lean_theorem": "ZarembaPowersOf7.prop2_bound4_all_le_18",
+      "lean_statement_sha256": "56dad2105f39149351d3122a75830e256990595b6b7c3eecf30a942089e54030",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ZarembaPowersOf7Sanity.prop2_bound4_all_le_18_nonvacuous"
+    },
+    {
+      "claim_id": "C53",
+      "informal_statement": "Unified Edition 5 summary: bound $5$ holds for every $7^n$ with $n \\ge 1$ and ($\\operatorname{oddPart}(n) \\le 41$ or $n = 43$ or $n = 86$); bound $4$ holds for all $n \\ge 1$ with $\\operatorname{oddPart}(n) \\le 17$; bound $3$ holds for all $n \\ge 1$ with $\\operatorname{oddPart}(n) \\le 17$; bound $2$ fails at $7^7$ and holds for $n \\in \\{1, 2, 3, 4, 5, 6, 8\\}$; and bound $6$ holds for all $n \\ge 1$.",
+      "lean_theorem": "ZarembaPowersOf7.paper_zaremba_main_summary_edition5",
+      "lean_statement_sha256": "d3ebb69d64737cd73f8d95d54111a4f6f9949549155b7d38396a5e5b972e5c05",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": ""
+    },
+    {
+      "claim_id": "C54",
+      "informal_statement": "`bound5N43Table` has length $47$, exactly $40$ of its $47$ entries satisfy `r.w.getLastD 0 ≤ 4`, and for every such entry $r$, the folded word $w' = \\operatorname{foldWord}(r.w, 1)$ is itself a canonical bound-$5$ continued-fraction witness for $7^{86}$ with denominator $(\\operatorname{wordMatN} w').a = 7^{86}$, $\\operatorname{maxList}(w') \\le 5$, trailing entry $w'.\\operatorname{getLastD}(0) = 5$, and reduced numerator $a' = (\\operatorname{wordMatN} w').c$ satisfying $0 < a' < 7^{86}$, $\\gcd(a', 7^{86}) = 1$, $\\operatorname{cfEuclid}(a', 7^{86}) = w'$, and $\\operatorname{maxQuot}(a', 7^{86}) \\le 5$.",
+      "lean_theorem": "ZarembaPowersOf7.bound5N43Table_forty_fold_to_n86_exact",
+      "lean_statement_sha256": "8107a8e94eb5b29610cd5da177478f53702591d166c5f1f4767640cd3d12472f",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": ""
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "ZarembaPowersOf7.IsS1",
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "The endpoint bounds require 2≤head≤k−1. For k≤2 even truncated subtraction makes this impossible, and for k≥3 it is ordinary subtraction at both ends."
+    },
+    {
+      "declaration": "ZarembaPowersOf7.cfEuclidAux",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "The zero-divisor branch returns []. Only the successor branch divides, taking the floor of x/(y+1)."
+    },
+    {
+      "declaration": "ZarembaPowersOf7.foldWord",
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "Every claimed fold has z≥1 and a positive final digit. Equality to 1 gives a genuine zero for normalization in either subtraction. Empty input bypasses both."
+    },
+    {
+      "declaration": "ZarembaPowersOf7.lemma3_classical_fold",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "Both divisions are in ℚ. The hypotheses give q≥2 and zq²≥4, so both denominators are positive."
+    },
+    {
+      "declaration": "ZarembaPowersOf7.lemma3_classical_fold_max",
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "The z−1 expression occurs under 2≤z. The separate z=1 formula uses last+1."
+    },
+    {
+      "declaration": "ZarembaPowersOf7.lemma3_obstruction_bound5_t",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "The floor uses natural division by tq≥2. The rational denominators q, 7 and 6+b/q are positive."
+    },
+    {
+      "declaration": "ZarembaPowersOf7.lemma3_obstruction_bound5_t",
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "Strict feasibility gives 7^j q−tb>tq>0, and j≥1 makes j−1 exact even at j=1."
+    },
+    {
+      "declaration": "ZarembaPowersOf7.lemma3_obstruction_t1",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "The divisor 1·q≥2 is positive. Natural division gives the required floor of 7^j−b/q."
+    },
+    {
+      "declaration": "ZarembaPowersOf7.lemma3_obstruction_t1",
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "The preceding continuant b satisfies 0<b<q by the positive recurrence, including singleton q≥2 with b=1. Thus 7^j q>b and 7^j≥7."
+    },
+    {
+      "declaration": "ZarembaPowersOf7.lemma3_twisted_fold_bound5_t_gt",
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "Both subtractions in the numerator hypothesis are in ℤ as confirmed by the packet casts. The natural exponent j−1 is guarded by j≥1."
+    },
+    {
+      "declaration": "ZarembaPowersOf7.lemma3_twisted_fold_iff",
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "Both differences in A=azq−t(ab−dq) are signed. The packet casts every factor into ℤ, preserving ab−dq=−1 for [3,2]."
+    },
+    {
+      "declaration": "ZarembaPowersOf7.lemma3_twisted_fold_t1_headD",
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "The determinant and outer difference are in ℤ. In the head equation 7^j−1 is exact since j≥1."
+    },
+    {
+      "declaration": "ZarembaPowersOf7.lemma3_twisted_fold_tail",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "The prefix matrix sends (zq−tb,tq) to (zq²,A) over ℤ and is invertible. Hence tq is the positive bottom entry of the suffix. With q≥2, all divisors tq, t and q are positive and the two floors agree."
+    },
+    {
+      "declaration": "ZarembaPowersOf7.lemma3_twisted_fold_tail",
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "With Δ=qd−ab=±1, the signed equation is A=azq+tΔ. The inverse prefix gives suffix top (dzq²−bA)/Δ=zq−tb>0 by positivity of the suffix. Neither natural subtraction truncates."
+    },
+    {
+      "declaration": "ZarembaPowersOf7.oddPart",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "For positive n, 2^v₂(n) is positive and divides n exactly. All uses require n≥1, so the convention at zero is immaterial."
+    },
+    {
+      "declaration": "ZarembaPowersOf7.otherExpansion",
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "C31 assumes last≥2. In C32 the positive column has 0<a<q, so the final exact Euclidean quotient is at least 2. C36 splits 5. The decrement always leaves a positive digit."
+    }
+  ],
+  "omitted_internal_footgun_signoffs": 2,
+  "scope": {
+    "summary": "All 54 source claims compared against Challenge.lean, the packet and both copies of the blind English, with 18 arithmetic signoffs and 35 required Sanity type matches.",
+    "disclosures": [
+      "This is a comparison of statement content. Challenge contains proof placeholders. Sanity declarations and examples were inspected from source without importing solution modules, compiling Lean or checking proof terms.",
+      "C12 specifies membership. C13 adds multiplicities and counts. C40 asks for existence separately from the last digit. C54 requires the actual fold for each selected row.",
+      "The blind rendering uses Q/a for the Euclidean digits, equivalently a/Q with the initial zero. Its C54 quantifier is over table records as specified by the rendering’s hypothesis summary. For a singleton word the defining matrix has d=0. The generic continuant shorthand in the rendering needs the negative-index convention K₋₁=0 there.",
+      "The packet abbreviates the table. I used the complete Challenge literals for data checks. The first record visible in the packet is inside a nested tail binding, not the table head.",
+      "The metadata sources_sha256 is preserved as supplied. It differs from the standalone the informal claim ledger byte hash 71f99992e66209801cdb4d4fbeaf49ae66d4d89a8994d0a8279b6c9b6e420c65. The source digest construction is unspecified. All 54 quotes were checked directly against the informal claim ledger.",
+      "Finite arithmetic checks supplement the type comparison and do not establish the unbounded claims."
+    ]
+  }
+}

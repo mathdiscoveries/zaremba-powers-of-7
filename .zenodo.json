@@ -6,7 +6,7 @@
     }
   ],
   "title": "Zaremba's Conjecture at Bound 5 for Powers of 7 through Odd Part 41 and Exponents 43 and 86 (Lean 4 Formalization)",
-  "description": "Complete pure-kernel Lean 4.35 + Mathlib formalization covering all 4 of 4 proved main results (Theorem 1 including n = 86, Proposition 2, Lemma 3, Proposition 4; 150 axiom-audited public declarations in ZarembaPowersOf7.VerifyDraft2, 43 compared theorems in Challenge.lean / Solution.lean, zero sorry, zero native_decide, standard axioms propext, Classical.choice, and Quot.sound only). Exponent n = 45, exponent n = 172, and bound 5 for all 7^n remain unsettled (n = 86 is settled by one F_1 fold). AI research agents built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof.",
+  "description": "Complete pure-kernel Lean 4.35 + Mathlib formalization covering all 4 of 4 proved main results (Theorem 1 including n = 86, Proposition 2 extended in Edition 5 through odd part 17 at both bound 4 and bound 3 via explicit bound-3 seeds for 7^15 of shape S2 and 7^17 of shape S1, Lemma 3, Proposition 4; 166 public theorems and lemmas explicitly listed in ZarembaPowersOf7/Verify.lean and mirrored in ZarembaPowersOf7/VerifyDraft2.lean, 54 compared theorems stated in Challenge.lean with intentional Palomar Comparator sorry placeholders and proved in Solution.lean, against which Comparator checks Solution.lean; zero sorry in Solution.lean and the audited library modules, zero native_decide, standard axioms propext, Classical.choice, and Quot.sound only). Exponent n = 45, exponent n = 172, and bound 5 for all 7^n remain unsettled (n = 86 is settled by one F_1 fold; bound 3 and bound 4 are settled through odd part 17, hence all 1 <= n <= 18). AI systems generated and checked this work. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -33,7 +33,37 @@
       "identifier": "https://arxiv.org/abs/2310.09801",
       "relation": "references",
       "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1080/10586458.2023.2293285",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.4007/annals.2014.180.1.3",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/s00039-015-0327-6",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.4064/aa-23-2-207-215",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/BF01559394",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/B978-0-12-775950-0.50009-1",
+      "relation": "references",
+      "resource_type": "publication-article"
     }
   ],
-  "notes": "Unrefereed. Generated and checked by AI research agents built and directed by Tyler B. Hughes."
+  "notes": "Unrefereed. Generated and checked by AI systems."
 }

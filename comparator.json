@@ -44,7 +44,18 @@
     "ZarembaPowersOf7.bound5N43Table_forty_fold_to_n86",
     "ZarembaPowersOf7.thm1_bound5_n86",
     "ZarembaPowersOf7.thm1_bound5_powers_of_7_with_n86",
-    "ZarembaPowersOf7.paper_zaremba_main_summary"
+    "ZarembaPowersOf7.paper_zaremba_main_summary",
+    "ZarembaPowersOf7.prop2_bound3_seed_7_pow_15_s2",
+    "ZarembaPowersOf7.prop2_bound3_seed_7_pow_17_s1",
+    "ZarembaPowersOf7.prop2_bound3_doubling_15",
+    "ZarembaPowersOf7.prop2_bound3_doubling_17",
+    "ZarembaPowersOf7.prop2_bound3_powers_of_7_odd_part_le_17",
+    "ZarembaPowersOf7.prop2_bound3_all_le_18",
+    "ZarembaPowersOf7.prop2_bound4_odd_part_le_17",
+    "ZarembaPowersOf7.prop2_bound4_powers_of_7_odd_part_le_17",
+    "ZarembaPowersOf7.prop2_bound4_all_le_18",
+    "ZarembaPowersOf7.paper_zaremba_main_summary_edition5",
+    "ZarembaPowersOf7.bound5N43Table_forty_fold_to_n86_exact"
   ],
   "definition_names": [],
   "permitted_axioms": [
