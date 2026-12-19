@@ -24,14 +24,14 @@ namespace ZarembaPowersOf7
 
 /-! ## Section 1: Pure-Kernel Sanity Witnesses (Section 2 & Proposition 2) -/
 
-/-- Section 2 worked example: `F₁(3, 2) = (3, 3, 1, 3)` with reduced value `15 / 49`. -/
+/-- Section 2 worked example: `F₁(3, 2) = (3, 3, 1, 3)` with `wordMatN` first column `(49, 15)` (value `15 / 49`). -/
 theorem example_fold1_3_2 :
     foldWord [3, 2] 1 = [3, 3, 1, 3] ∧
     (wordMatN [3, 3, 1, 3]).a = 49 ∧
     (wordMatN [3, 3, 1, 3]).c = 15 :=
   ⟨rfl, rfl, rfl⟩
 
-/-- Section 2 worked example: `F₁(3, 3, 1, 3) = (3, 3, 1, 4, 2, 1, 3, 3)` with value `736 / 7^4`. -/
+/-- Section 2 worked example: `canonicalize (F₁(3, 3, 1, 3)) = (3, 3, 1, 4, 2, 1, 3, 3)` with `wordMatN` first column `(7^4, 736)`. -/
 theorem example_fold1_iter :
     canonicalize (foldWord [3, 3, 1, 3] 1) = [3, 3, 1, 4, 2, 1, 3, 3] ∧
     (wordMatN [3, 3, 1, 4, 2, 1, 3, 3]).a = 7 ^ 4 ∧
@@ -41,14 +41,15 @@ theorem example_fold1_iter :
   rw [hfold]
   exact canonicalize_of_isCanonical ⟨⟨by decide, by decide⟩, by decide⟩
 
-/-- Section 2 worked example: `F₇(3, 2) = (3, 2, 6, 1, 1, 3)` with value `99 / 343`. -/
+/-- Section 2 worked example: `F₇(3, 2) = (3, 2, 6, 1, 1, 3)` with `wordMatN` first column `(343, 99)` (value `99 / 343`). -/
 theorem example_fold7_3_2 :
     foldWord [3, 2] 7 = [3, 2, 6, 1, 1, 3] ∧
     (wordMatN [3, 2, 6, 1, 1, 3]).a = 343 ∧
     (wordMatN [3, 2, 6, 1, 1, 3]).c = 99 :=
   ⟨rfl, rfl, rfl⟩
 
-/-- Section 2 convention contrast: `5/6 = [0; 1, 5] = [0; 1, 4, 1]`. -/
+/-- Section 2 convention contrast: `cfEuclid 5 6 = [1, 5]` and `otherExpansion [1, 5] = [1, 4, 1]`,
+both with `wordMatN` first column `(6, 5)` (`5/6 = [0; 1, 5] = [0; 1, 4, 1]`). -/
 theorem example_five_six :
     cfEuclid 5 6 = [1, 5] ∧
     otherExpansion [1, 5] = [1, 4, 1] ∧
@@ -270,9 +271,13 @@ private theorem fold1_bound5_of_head5_last_le4_word {w : List ℕ} {q : ℕ}
     rw [hcf_eq]
     exact hmax_fold
 
-/-- One-step `F₁` folding of any canonical bound-5 witness `w` of length `≥ 2` beginning with `a₁ = 5`
-and ending with `a_L ≤ 4`: yields a canonical bound-5 witness for `q²` whose trailing entry is `5`
-(blocking a second `F₁` fold at bound 5). -/
+/-- Weaker wrapper for one-step `F₁` folding of any canonical bound-5 witness `w` of length `≥ 2`
+beginning with `a₁ = 5` and ending with `a_L ≤ 4`: this compared declaration guarantees existence
+of a bound-5 witness for `q²` (`HasZarembaWitness (q ^ 2) 5`) and separately that the folded word
+`foldWord w 1` ends in `5` (blocking a second `F₁` fold at bound 5). The direct linkage proving that
+`foldWord w 1` itself is that canonical bound-5 witness is established in the private helper
+`fold1_bound5_of_head5_last_le4_word` above and exposed in Comparator for the `7^43` table in
+`bound5N43Table_forty_fold_to_n86_exact` (C54). -/
 theorem fold1_bound5_of_head5_last_le4 {w : List ℕ} {q : ℕ}
     (hw : IsCanonical w) (hlen : 2 ≤ w.length)
     (hq : (wordMatN w).a = q) (hq2 : 2 ≤ q)
@@ -343,8 +348,8 @@ theorem bound5N43Table_forty_fold_to_n86 :
   exact ⟨⟨(wordMatN (foldWord r.w 1)).c, h.2.2.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2.1,
     h.2.2.2.2.2.2.2.2⟩, h.2.2.2.1⟩
 
-/-- Explicit pure-kernel bound-5 witness for `7^86` obtained by one `F₁` fold from the shortest
-route-`a` witness for `7^43`. -/
+/-- Pure-kernel bound-5 witness for `7^86` obtained by applying one `F₁` fold to an eligible entry
+(`r.w.getLastD 0 ≤ 4`) from the 40 eligible rows of `bound5N43Table`. -/
 theorem thm1_bound5_n86 : HasZarembaWitness (7 ^ 86) 5 := by
   have hne : (bound5N43Table.filter (fun r => Nat.ble (r.w.getLastD 0) 4)) ≠ [] := by
     intro h
@@ -364,7 +369,9 @@ theorem thm1_bound5_powers_of_7_with_n86 (n : ℕ) (hn : 1 ≤ n)
   · exact thm1_bound5_n86
 
 /-- Unified headline summary combining the Zaremba existence and obstruction results across
-bounds 2, 3, 4, 5, and 6 (Theorem 1 including `n = 86`, Proposition 2, and Proposition 4(3)). -/
+bounds 2, 3, 4, 5, and 6: Theorem 1 (including `n = 86`), Proposition 2 base frontiers (odd part
+`≤ 15` at bound 4, odd part `≤ 13` at bound 3, bound-2 failure at `7^7`, and bound-2 existence for
+`n ∈ {1, 2, 3, 4, 5, 6, 8}`), and Proposition 4(3). -/
 theorem paper_zaremba_main_summary :
     (∀ n : ℕ, 1 ≤ n → (oddPart n ≤ 41 ∨ n = 43 ∨ n = 86) → HasZarembaWitness (7 ^ n) 5) ∧
     (∀ n : ℕ, 1 ≤ n → oddPart n ≤ 15 → HasZarembaWitness (7 ^ n) 4) ∧
@@ -378,7 +385,10 @@ theorem paper_zaremba_main_summary :
 
 /-- Unified Edition 5 headline summary combining Theorem 1 (including `n = 86`), Proposition 2
 extended through odd part `17` at both bound 4 and bound 3 (via the `7^15` S2 and `7^17` S1
-bound-3 seeds), complete exact bound-2 census through `7^8`, and Proposition 4(3). -/
+bound-3 seeds), the bound-2 existence/nonexistence clauses for `1 ≤ n ≤ 8` (failure at `7^7`,
+existence for `n ∈ {1, 2, 3, 4, 5, 6, 8}`), and Proposition 4(3). For the complete exact bound-2
+numerator lists and counts through `7^8`, see the separately compared theorems
+`prop2_bound2_exact_census` and `prop2_bound2_exact_counts`. -/
 theorem paper_zaremba_main_summary_edition5 :
     (∀ n : ℕ, 1 ≤ n → (oddPart n ≤ 41 ∨ n = 43 ∨ n = 86) → HasZarembaWitness (7 ^ n) 5) ∧
     (∀ n : ℕ, 1 ≤ n → oddPart n ≤ 17 → HasZarembaWitness (7 ^ n) 4) ∧

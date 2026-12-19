@@ -11,7 +11,13 @@ import Mathlib.Tactic
 # Sanity and Definition Calibration Suite for `ZarembaPowersOf7`
 
 Hypothesis-satisfiability witnesses and binder-inhabitation checks for quantified compared theorems
-in `Challenge.lean`, plus affirmative/negative calibration tests for every public definition.
+in `Challenge.lean`, plus affirmative/negative calibration tests for all 33 `Challenge.lean`
+definitions (`Mat2N.{one, M, mul, transpose, toZ}`, `Mat2Z.{one, M, mul, det, transpose}`,
+`wordMatN`, `wordMatZ`, `wordFirstCol`, `cfEuclidAux`, `cfEuclid`, `cfVal`, `maxList`, `maxQuot`,
+`HasZarembaWitness`, `IsPosWord`, `IsCanonical`, `otherExpansion`, `normalizeZerosAux`,
+`normalizeZeros`, `mergeTrailingOnesRev`, `canonicalize`, `foldWord`, `IsS1`, `IsS2`, `oddPart`,
+`HasS1Witness`, `HasS2Witness`, and `bound5N43Table`; proof-library helper definitions such as
+`checkN43Row` and `collectBound2` are outside this calibration suite).
 Pure-kernel Lean 4, zero `sorry`, zero `native_decide`, standard axioms only.
 -/
 

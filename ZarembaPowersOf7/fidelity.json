@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "ZarembaPowersOf7",
   "spec_module": "Challenge",
-  "sources_sha256": "ab8fccbde6be638e8015999dcaa00f0956a01b8b141742c9063f74b63be4801f",
+  "sources_sha256": "f6257e25dce1c90319882944dd27fb937c9ad79e4a696d772ac02546f38c3030",
   "open_problems": [],
   "claims": [
     {
@@ -560,6 +560,18 @@
       "justification": "The zero-divisor branch returns []. Only the successor branch divides, taking the floor of x/(y+1)."
     },
     {
+      "declaration": "ZarembaPowersOf7.cfEuclidAux.eq_def",
+      "kind": "division_operator",
+      "status": "safe",
+      "justification": "The recursive equation divides only in the successor case, where y+1≥1. This gives the Euclidean quotient."
+    },
+    {
+      "declaration": "ZarembaPowersOf7.cfEuclidAux.eq_def",
+      "kind": "modulo_operator",
+      "status": "safe",
+      "justification": "The same successor divisor gives a remainder in [0,y+1), the required strictly smaller next argument."
+    },
+    {
       "declaration": "ZarembaPowersOf7.foldWord",
       "kind": "nat_truncating_sub",
       "status": "safe",
@@ -644,7 +656,6 @@
       "justification": "C31 assumes last≥2. In C32 the positive column has 0<a<q, so the final exact Euclidean quotient is at least 2. C36 splits 5. The decrement always leaves a positive digit."
     }
   ],
-  "omitted_internal_footgun_signoffs": 2,
   "scope": {
     "summary": "All 54 source claims compared against Challenge.lean, the packet and both copies of the blind English, with 18 arithmetic signoffs and 35 required Sanity type matches.",
     "disclosures": [
@@ -655,5 +666,6 @@
       "The metadata sources_sha256 is preserved as supplied. It differs from the standalone the informal claim ledger byte hash 71f99992e66209801cdb4d4fbeaf49ae66d4d89a8994d0a8279b6c9b6e420c65. The source digest construction is unspecified. All 54 quotes were checked directly against the informal claim ledger.",
       "Finite arithmetic checks supplement the type comparison and do not establish the unbounded claims."
     ]
-  }
+  },
+  "shipped_source_files": 10
 }

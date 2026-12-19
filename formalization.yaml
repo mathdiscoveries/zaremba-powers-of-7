@@ -154,7 +154,8 @@ status:
     leanprover/lean4:v4.35.0 with Mathlib, zero sorry in Solution.lean and the audited library
     modules, zero native_decide, and only standard axioms [propext, Classical.choice, Quot.sound].
     sorry_count does not count the intentional Palomar Comparator sorry placeholders in
-    Challenge.lean, against which Comparator checks Solution.lean. Exponent n = 45 and bound 5 for
+    Challenge.lean, configured so Palomar Comparator will check Solution.lean against
+    Challenge.lean after submission. Exponent n = 45 and bound 5 for
     all 7^n remain open (n = 86 is settled by one F_1 fold; bound 3 and bound 4 are settled through
     odd part 17, hence all 1 <= n <= 18).
   sorry_count: 0
@@ -176,12 +177,12 @@ automation:
   notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
-  divergences: "None; locked blind cross-family statement-fidelity audit graded all 54 of 54 compared claims exact (0 reds, 0 yellows), including all 4 proved main results, all 10 Edition 5 claims C44-C53 for bound-3/4 odd-part <= 17, and C54 (bound5N43Table_forty_fold_to_n86_exact) exposing both bound5N43Table.length = 47 and the direct per-entry canonical bound-5 witness linkage for foldWord r.w 1 while retaining legacy C40 (bound5N43Table_forty_fold_to_n86) backward-compatibly. Exponent n = 45 and bound 5 for all 7^n remain open (Conjecture 5; n = 86 is settled)."
+  divergences: "None recorded in the local statement-fidelity manifest (ZarembaPowersOf7/fidelity.json), which records exact alignment for all 54 of 54 compared claims (0 reds, 0 yellows), including all 4 proved main results, all 10 Edition 5 claims C44-C53 for bound-3/4 odd-part <= 17, and C54 (bound5N43Table_forty_fold_to_n86_exact) exposing both bound5N43Table.length = 47 and the direct per-entry canonical bound-5 witness linkage for foldWord r.w 1 while retaining legacy C40 (bound5N43Table_forty_fold_to_n86) backward-compatibly. Exponent n = 45 and bound 5 for all 7^n remain open (Conjecture 5; n = 86 is settled)."
 
 review:
   status: unchecked
   reviewers: []
-  notes: "Checked via ZarembaPowersOf7/Verify.lean and mirrored in ZarembaPowersOf7/VerifyDraft2.lean (zero sorry in Solution.lean and the audited library modules, zero native_decide, standard axioms only). No separate automated or human review is claimed beyond mechanical Lean verification. No human mathematician has yet refereed the proof."
+  notes: "Locally checked via lake build, ZarembaPowersOf7/Verify.lean (mirrored in ZarembaPowersOf7/VerifyDraft2.lean; zero sorry in Solution.lean and the audited library modules, zero native_decide, standard axioms only), local Comparator checks, and the recorded AI-assisted local statement-fidelity manifest (ZarembaPowersOf7/fidelity.json). Palomar submission-pipeline review is pending submission. No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "ZarembaPowersOf7"

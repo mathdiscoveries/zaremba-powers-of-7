@@ -242,7 +242,7 @@ theorem coprime_wordMatN_topRow (w : List ℕ) :
 
 /-! ## Section 2: Continued-Fraction Evaluation, Euclid's Algorithm, and Shapes -/
 
-/-- Auxiliary Euclidean quotient sequence on `(x, y)` (matches `recompute.py`'s `cf_euclid`). -/
+/-- Auxiliary Euclidean quotient sequence on `(x, y)`. -/
 def cfEuclidAux (x : ℕ) : ℕ → List ℕ
   | 0 => []
   | y + 1 => (x / (y + 1)) :: cfEuclidAux (y + 1) (x % (y + 1))
@@ -281,7 +281,7 @@ def IsCanonical (w : List ℕ) : Prop :=
 def otherExpansion (w : List ℕ) : List ℕ :=
   List.casesOn w.reverse [] (fun last revInit => revInit.reverse ++ [last - 1, 1])
 
-/-- Auxiliary zero-merging accumulator (left-to-right pass matching `recompute.py`). -/
+/-- Auxiliary zero-merging accumulator (left-to-right pass). -/
 def normalizeZerosAux : List ℕ → List ℕ → List ℕ
   | acc, [] => acc.reverse
   | 0 :: x :: acc, c :: rest => normalizeZerosAux ((x + c) :: acc) rest
@@ -311,7 +311,7 @@ def convergentDenomsAux (qPrev qCurr : ℕ) : List ℕ → List ℕ
     let qNext := c * qCurr + qPrev
     qNext :: convergentDenomsAux qCurr qNext cs
 
-/-- Convergent denominators `[q₁, ..., q_L]` of a word `w` (matches `recompute.py`). -/
+/-- Convergent denominators `[q₁, ..., q_L]` of a word `w`. -/
 def convergentDenoms (w : List ℕ) : List ℕ := convergentDenomsAux 0 1 w
 
 /-- Dubno's shape S1 at bound `k`: canonical, `L ≥ 2`, `max ≤ k`, and `2 ≤ a₁, a_L ≤ k - 1`. -/
@@ -547,8 +547,9 @@ theorem cfEuclid_of_canonical {w : List ℕ} (hw : IsCanonical w) :
       rw [cfEuclidAux_step hqpos hlt]
       exact congrArg (k :: ·) hrec
 
-/-- Converse bridge: Euclid's algorithm on `0 < a < q` with `Nat.Coprime a q` produces a
-canonical word whose `wordMatN` first column is `(q, a)`. -/
+/-- Converse bridge: Euclid's algorithm on `0 < y < x` produces a canonical word whose
+`wordMatN` first column satisfies `.a * Nat.gcd x y = x` and `.c * Nat.gcd x y = y`
+(hence first column `(x, y)` when `Nat.Coprime x y`). -/
 theorem wordMatN_cfEuclidAux : ∀ y x : ℕ, 0 < y → y < x →
     IsCanonical (cfEuclidAux x y) ∧
     (wordMatN (cfEuclidAux x y)).a * Nat.gcd x y = x ∧
@@ -621,7 +622,7 @@ theorem wordMatN_cfEuclid {a q : ℕ} (ha : 0 < a) (hlt : a < q) (hcop : Nat.Cop
   refine ⟨hcanon, hqa, hca, ?_⟩
   rw [cfVal_eq_wordMatN hcanon.1.2, hqa, hca]
 
-/-! ## Section 5: Unconditional Matrix Preservation of `normalizeZeros` and `canonicalize` -/
+/-! ## Section 5: Matrix Preservation of `normalizeZeros` and First-Column Preservation of `canonicalize` -/
 
 theorem wordMatN_normalizeZerosAux (acc rest : List ℕ) :
     wordMatN (normalizeZerosAux acc rest) = wordMatN (acc.reverse ++ rest) := by
@@ -748,8 +749,9 @@ theorem canonicalize_of_isCanonical {w : List ℕ} (hw : IsCanonical w) :
         | succ m2 => simp [mergeTrailingOnesRev]
     rw [hmerge, ← hrev, List.reverse_reverse]
 
-/-- Every positive word `w` with `wordMatN w` having first column `(q, a)` (`0 < a < q`,
-`Nat.Coprime a q`) is either `cfEuclid a q` or `otherExpansion (cfEuclid a q)`. -/
+/-- Every positive word `w` with `wordMatN w` having first column `(q, a)` and `a < q`
+(positivity `0 < a` and `Nat.Coprime a q` follow from `IsPosWord w`) is either `cfEuclid a q`
+or `otherExpansion (cfEuclid a q)`. -/
 theorem posWord_eq_canonical_or_other {w : List ℕ} {a q : ℕ}
     (hw : IsPosWord w) (hq : (wordMatN w).a = q) (ha : (wordMatN w).c = a) (hlt : a < q) :
     w = cfEuclid a q ∨ w = otherExpansion (cfEuclid a q) := by

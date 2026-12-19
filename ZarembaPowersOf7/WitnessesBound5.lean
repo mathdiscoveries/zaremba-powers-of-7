@@ -19,16 +19,20 @@ Powers of 7 through Odd Part 41 and Exponent 43* (Tyler B. Hughes):
    twisted-fold intermediate convergent denominators `7^m` and `7^(2m + j₁)` for
    `c ∈ {31, 33, 35, 37, 39, 41}`.
 2. Pure-kernel verification of all 47 distinct explicit bound-5 witnesses for `n = 43`
-   (34 via route `a`: `7^17` folded by `7^9`; 13 via route `b`: `7^18` folded by `7^7`),
-   their exact twisted-fold numerator identities `A = a_par * 7^(m + j) - sign * t`,
-   convergent denominators `7^8` and `7^m`, length range `90..111`, endpoint distribution
-   `(5,2): 20, (5,3): 10, (5,4): 10, (5,5): 7`, and `0/47` S1 status (`a₁ = 5` for all 47).
+   (34 tagged route `a`: `2 * 17 + 9 = 43`; 13 tagged route `b`: `2 * 18 + 7 = 43`):
+   `checkN43Row` checks in the kernel that each row satisfies `r.a = r.pnum * 7^(r.pexp + r.j) ± r.t`
+   for its stored metadata `(r.pnum, r.signPos, r.t)`, passes `checkCanonWitness (7^43) r.a 5 r.w`,
+   has `7^8` and `7^(r.pexp)` among `convergentDenoms r.w`, has length in `90..111`, and has
+   `a₁ = 5` (the connection between stored `(r.pnum, r.signPos)` and the prefix matrix of `r.w` is
+   not checked by `checkN43Row`), with endpoint distribution `(5,2): 20, (5,3): 10, (5,4): 10, (5,5): 7`
+   and `0/47` S1 status (`a₁ = 5` for all 47).
 3. Main headline theorems combining the 21 S1 witnesses with Proposition 4(1) (`F₁` doubling)
    and the `n = 43` witnesses:
    - `thm1_bound5_odd_part_le_41`
    - `thm1_bound5_n43`
    - `thm1_bound5_powers_of_7` (full Theorem 1)
-   - `thm1_bound5_all_le_44` (every exponent `1 ≤ n ≤ 44` is settled; least unsettled is `45`).
+   - `thm1_bound5_all_le_44` (every exponent `1 ≤ n ≤ 44` is settled; `n = 45` is the smallest
+     exponent outside this formalized range).
 -/
 
 @[expose] public section
@@ -91,7 +95,8 @@ theorem canonWitness_of_checkCanonWitness {q a k : ℕ} {w : List ℕ}
 
 /-! ## Section 2: All 21 Explicit S1 Bound-5 Witnesses (`c ∈ {1, 3, ..., 41}`) -/
 
-/-- Table 1 record: `(c, a_c, cfEuclid a_c (7^c))` for all 21 odd parts `1 ≤ c ≤ 41`. -/
+/-- Table 1 record: `(c, a_c, w_c)` for all 21 odd parts `1 ≤ c ≤ 41` (where
+`bound5S1Table_all_valid` verifies `w_c = cfEuclid a_c (7^c)` and shape S1 at bound 5). -/
 def bound5S1Table : List (ℕ × ℕ × List ℕ) := [
   -- c = 1 (search/Komatsu-range), len = 2, ends = (3, 2), max = 3
   (1, 2, [3, 2]),
@@ -161,7 +166,9 @@ theorem bound5S1Table_stats :
     (bound5S1Table.map (fun r => r.2.2.count 5)).sum = 72 := by
   refine ⟨rfl, by decide, by decide, by decide, by decide, by decide, by decide⟩
 
-/-- Two-step twisted-fold convergent denominators `7^m` and `7^(2m + j₁)` for `c ∈ {31..41}`. -/
+/-- Boolean check that the Table 1 words for `c ∈ {31, 33, 35, 37, 39, 41}` contain `7^m` and
+`7^mid` among `convergentDenoms` for the hardcoded `(c, m, mid)` triples
+`(31, 6, 15), (33, 6, 15), (35, 7, 17), (37, 7, 17), (39, 8, 18), (41, 8, 19)`. -/
 def twoStepFoldCheck : Bool :=
   let metas : List (ℕ × ℕ × ℕ) := [(31, 6, 15), (33, 6, 15), (35, 7, 17), (37, 7, 17), (39, 8, 18), (41, 8, 19)]
   metas.all fun (c, m, mid) =>
@@ -190,9 +197,9 @@ theorem hasS1Witness_bound5_odd_le_41 {c : ℕ} (hodd : Odd c) (hle : c ≤ 41) 
 
 /-! ## Section 3: All 47 Explicit Bound-5 Witnesses for `n = 43` -/
 
-/-- Metadata and exact canonical word for each of the 47 witnesses at `n = 43`.
-Tuple: `(isRouteA, pexp, j, pnum, signPos, t, a, w)` where `A = pnum * 7^(pexp + j) - sign * t`
-with `sign = 1` if `signPos` and `sign = -1` otherwise. -/
+/-- Stored metadata and canonical word for each of the 47 witnesses at `n = 43`.
+Fields `(isRouteA, pexp, j, pnum, signPos, t, a, w)`; `checkN43Row` checks arithmetically that
+`a = pnum * 7^(pexp + j) - t` if `signPos` and `a = pnum * 7^(pexp + j) + t` otherwise. -/
 structure N43Witness where
   isRouteA : Bool
   pexp : ℕ
@@ -316,7 +323,7 @@ def checkN43Row (r : N43Witness) : Bool :=
 
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 8000000 in
-/-- Pure-kernel check of all 47 witnesses for `n = 43`. -/
+/-- Pure-kernel check that every row of `bound5N43Table` passes `checkN43Row`. -/
 theorem bound5N43Table_all_valid :
     bound5N43Table.all checkN43Row = true := rfl
 
@@ -327,9 +334,10 @@ theorem bound5N43Table_nodup :
 
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 4000000 in
-/-- Exact counts for `n = 43`: 47 total (34 route `a`, 13 route `b`), endpoints
-`(5,2): 20, (5,3): 10, (5,4): 10, (5,5): 7`, `0/47` S1, `4,632` total quotients, and digit
-distribution `(2032, 1042, 694, 465, 399)`. -/
+/-- Exact table counts for `n = 43`: 47 total (34 tagged route `a`, 13 tagged route `b`), endpoints
+`(5,2): 20, (5,3): 10, (5,4): 10, (5,5): 7` (all 47 have `a₁ = 5`; non-S1 status is proved in
+`bound5N43Table_every_valid_not_s1`), `4,632` total quotients, and digit distribution
+`(2032, 1042, 694, 465, 399)`. -/
 theorem bound5N43Table_stats :
     bound5N43Table.length = 47 ∧
     (bound5N43Table.filter (fun r => r.isRouteA)).length = 34 ∧
@@ -376,8 +384,9 @@ theorem thm1_bound5_odd_part_le_41 (c j : ℕ) (hodd : Odd c) (hle : c ≤ 41) :
   have hs1 := prop4_s1_doubling (by omega) (hasS1Witness_bound5_odd_le_41 hodd hle) j
   exact ⟨hs1, hasZarembaWitness_of_hasS1Witness hs1⟩
 
-/-- **Theorem 1(2)**: `7^43` admits a coprime numerator with `K(a / 7^43) ≤ 5`
-(and indeed 47 distinct explicit non-S1 witnesses in `bound5N43Table`). -/
+/-- **Theorem 1(2)**: `7^43` admits a coprime numerator with `K(a / 7^43) ≤ 5` (extracted from the
+47 distinct non-S1 witnesses in `bound5N43Table`; see `bound5N43Table_stats`,
+`bound5N43Table_nodup`, and `bound5N43Table_every_valid_not_s1`). -/
 theorem thm1_bound5_n43 : HasZarembaWitness (7 ^ 43) 5 := by
   have hne : bound5N43Table ≠ [] := by
     intro h
@@ -402,8 +411,8 @@ theorem thm1_bound5_powers_of_7 (n : ℕ) (hn : 1 ≤ n) (h : oddPart n ≤ 41 �
     exact (thm1_bound5_odd_part_le_41 (oddPart n) (n.factorization 2) hodd hle).2
   · exact thm1_bound5_n43
 
-/-- **Theorem 1 Corollary**: every exponent `1 ≤ n ≤ 44` is settled at bound 5 (so the
-least unsettled exponent at bound 5 is `n = 45`). -/
+/-- **Theorem 1 Corollary**: every exponent `1 ≤ n ≤ 44` is settled at bound 5
+(this theorem covers `1 ≤ n ≤ 44`; `n = 45` is the smallest exponent outside this formalized range). -/
 theorem thm1_bound5_all_le_44 (n : ℕ) (hn1 : 1 ≤ n) (hn44 : n ≤ 44) :
     HasZarembaWitness (7 ^ n) 5 := by
   apply thm1_bound5_powers_of_7 n hn1

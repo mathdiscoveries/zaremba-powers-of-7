@@ -15,12 +15,14 @@ Powers of 7 through Odd Part 41 and Exponent 43* (Tyler B. Hughes):
 
 1. **Proposition 2(1) (Bound 4)**: all 8 explicit S1 witnesses for odd `c ∈ {1, 3, ..., 15}`
    plus Proposition 4(1) (`F₁` doubling) prove `HasZarembaWitness (7^n) 4` for every `n ≥ 1`
-   with `oddPart n ≤ 15` (and hence every `1 ≤ n ≤ 16`; least unsettled is `17`).
+   with `oddPart n ≤ 15` (and hence every `1 ≤ n ≤ 16`; historical limit of this base table
+   before the Edition 5 extension in Section 2b below, which settles odd part `≤ 17` and all `1 ≤ n ≤ 18`).
 2. **Proposition 2(2) (Bound 3)**: Komatsu's seeds `5/7 = [0; 1, 2, 2]` and
    `30/49 = [0; 1, 1, 1, 1, 2, 1, 2]` (shape S2) plus 6 explicit S2 witnesses for
    `c ∈ {3, 5, ..., 13}` (extending Komatsu's `c ≤ 11` via `59,478,693,243 / 7^13`) and
    Proposition 4(2) prove `HasZarembaWitness (7^n) 3` for every `n ≥ 1` with `oddPart n ≤ 13`
-   (and hence every `1 ≤ n ≤ 14`; least unsettled is `15`). Also verifies all 11 printed
+   (and hence every `1 ≤ n ≤ 14`; historical limit of this base table before the Edition 5
+   extension in Section 2b below, which settles odd part `≤ 17` and all `1 ≤ n ≤ 18`). Also verifies all 11 printed
    expansions from Komatsu (2005).
 3. **Proposition 2(3) (Bound 2, exhaustive through `7^8`)**: certified Stern-Brocot /
    continued-fraction interval-pruning search `collectBound2` (using the self-inductive
@@ -87,8 +89,8 @@ theorem prop2_bound4_powers_of_7 (n : ℕ) (hn : 1 ≤ n) (hle : oddPart n ≤ 1
   exact hasZarembaWitness_of_hasS1Witness
     (prop4_s1_doubling (by omega) (hasS1Witness_bound4_odd_le_15 hodd hle) (n.factorization 2))
 
-/-- **Proposition 2(1) Corollary**: every `1 ≤ n ≤ 16` is settled at bound 4
-(least unsettled exponent is `n = 17`). -/
+/-- **Proposition 2(1) Corollary**: every `1 ≤ n ≤ 16` is settled at bound 4 from the
+odd-part `≤ 15` base table (extended to all odd parts `≤ 17` and `1 ≤ n ≤ 18` in Section 2b below). -/
 theorem prop2_bound4_all_le_16 (n : ℕ) (hn1 : 1 ≤ n) (hn16 : n ≤ 16) :
     HasZarembaWitness (7 ^ n) 4 := by
   apply prop2_bound4_powers_of_7 n hn1
@@ -192,8 +194,8 @@ theorem prop2_bound3_powers_of_7 (n : ℕ) (hn : 1 ≤ n) (hle : oddPart n ≤ 1
     exact hasZarembaWitness_of_hasS2Witness
       (prop4_s2_doubling (hasS2Witness_bound3_odd_3_to_13 hodd h3 hle) (n.factorization 2))
 
-/-- **Proposition 2(2) Corollary**: every `1 ≤ n ≤ 14` is settled at bound 3
-(least unsettled exponent is `n = 15`). -/
+/-- **Proposition 2(2) Corollary**: every `1 ≤ n ≤ 14` is settled at bound 3 from the
+odd-part `≤ 13` base table (extended to all odd parts `≤ 17` and `1 ≤ n ≤ 18` in Section 2b below). -/
 theorem prop2_bound3_all_le_14 (n : ℕ) (hn1 : 1 ≤ n) (hn14 : n ≤ 14) :
     HasZarembaWitness (7 ^ n) 3 := by
   apply prop2_bound3_powers_of_7 n hn1
@@ -308,7 +310,7 @@ theorem prop2_bound3_powers_of_7_odd_part_le_17 (n : ℕ) (hn : 1 ≤ n) (hle : 
       exact (prop2_bound3_doubling_17 (n.factorization 2)).2
 
 /-- **Proposition 2(2) Corollary (Edition 5)**: every `1 ≤ n ≤ 18` is settled at bound 3
-(least unsettled exponent is `n = 19`). -/
+(this theorem covers `1 ≤ n ≤ 18`; `n = 19` is the smallest exponent outside this formalized range). -/
 theorem prop2_bound3_all_le_18 (n : ℕ) (hn1 : 1 ≤ n) (hn18 : n ≤ 18) :
     HasZarembaWitness (7 ^ n) 3 := by
   apply prop2_bound3_powers_of_7_odd_part_le_17 n hn1
@@ -349,7 +351,7 @@ theorem prop2_bound4_powers_of_7_odd_part_le_17 (n : ℕ) (hn : 1 ≤ n) (hle : 
   exact (prop2_bound4_odd_part_le_17 (oddPart n) (n.factorization 2) hodd hle).2
 
 /-- **Proposition 2(1) Corollary (Edition 5)**: every `1 ≤ n ≤ 18` is settled at bound 4
-(least unsettled exponent is `n = 19`). -/
+(this theorem covers `1 ≤ n ≤ 18`; `n = 19` is the smallest exponent outside this formalized range). -/
 theorem prop2_bound4_all_le_18 (n : ℕ) (hn1 : 1 ≤ n) (hn18 : n ≤ 18) :
     HasZarembaWitness (7 ^ n) 4 :=
   hasZarembaWitness_mono (by omega) (prop2_bound3_all_le_18 n hn1 hn18)
@@ -377,8 +379,8 @@ theorem komatsu2005_all_11_verified :
 /-! ## Section 3: Proposition 2(3) — Exhaustive Bound-2 Search through `7^8` & Failure at `7^7` -/
 
 /-- Self-inductive tail ratio invariant for canonical words over `{1, 2}`:
-every nonempty canonical word `u` with all entries `∈ {1, 2}` has `1 ≤ y`, `2 ≤ x`,
-`4 * y ≤ 3 * x` (`x/y ≥ 4/3`), and `4 * x ≤ 11 * y` (`x/y ≤ 11/4`). -/
+every nonempty canonical word `u` with all entries `∈ {1, 2}` and `(x, y) = ((wordMatN u).a, (wordMatN u).c)`
+has `1 ≤ y`, `2 ≤ x`, `4 * y ≤ 3 * x` (`x/y ≥ 4/3`), and `4 * x ≤ 11 * y` (`x/y ≤ 11/4`). -/
 theorem bound2_canonical_tail_bounds {u : List ℕ}
     (hcanon : IsCanonical u) (hmax : maxList u ≤ 2) :
     1 ≤ (wordMatN u).c ∧ 2 ≤ (wordMatN u).a ∧
@@ -408,9 +410,13 @@ theorem bound2_canonical_tail_bounds {u : List ℕ}
       have hd_cases : d = 1 ∨ d = 2 := by omega
       rcases hd_cases with rfl | rfl <;> refine ⟨by omega, by omega, by omega, by omega⟩
 
-/-- Certified Stern-Brocot / continued-fraction interval-pruning enumerator for all
-coprime bound-2 numerators of `Q` (`7 ∣ Q`). Returns `none` only if `fuel` runs out;
-`some hits` guarantees EVERY coprime `a ∈ (0, Q)` with `K(a / Q) ≤ 2` belongs to `hits`. -/
+/-- Auxiliary Stern-Brocot / continued-fraction interval-pruning enumerator for canonical
+bound-2 extensions of a supplied prefix state `(q, qPrev, p, pPrev, parity, lastD)` reaching
+denominator `Q` (`7 ∣ Q`). Returns `none` only if `fuel` runs out; `some hits` guarantees that
+every coprime `a ∈ (0, Q)` whose canonical bound-2 expansion extends the supplied prefix state
+(together with all elements already in `acc`) belongs to `hits`. Global completeness over all
+coprime `a ∈ (0, Q)` with `K(a / Q) ≤ 2` is obtained from the top-level call `collectBound2 Q fuel`
+below (which starts from the empty prefix). -/
 def collectBound2Aux (Q : ℕ) : ℕ → ℕ → ℕ → ℕ → ℕ → Bool → ℕ → List ℕ → Option (List ℕ)
   | 0, _, _, _, _, _, _, _ => none
   | fuel + 1, q, qPrev, p, pPrev, parity, lastD, acc =>
@@ -792,7 +798,8 @@ private theorem exact_bound2_iff_of_table {n : ℕ} {hits : List ℕ}
 
 /-- **Proposition 2(3) (Complete Exact Bound-2 Census for `7^1` through `7^8`)**:
 characterizes the EXACT set of bound-2 coprime numerators for every `1 ≤ n ≤ 8`
-(exact counts `1, 4, 4, 1, 5, 1, 0, 4`, all `Nodup`). -/
+(pairwise distinctness and exact counts `1, 4, 4, 1, 5, 1, 0, 4` are proved separately in
+`prop2_bound2_exact_counts`). -/
 theorem prop2_bound2_exact_census :
     (∀ a, (0 < a ∧ a < 7 ^ 1 ∧ Nat.Coprime a (7 ^ 1) ∧ maxQuot a (7 ^ 1) ≤ 2) ↔ a ∈ ([5] : List ℕ)) ∧
     (∀ a, (0 < a ∧ a < 7 ^ 2 ∧ Nat.Coprime a (7 ^ 2) ∧ maxQuot a (7 ^ 2) ≤ 2) ↔ a ∈ ([30, 31, 19, 18] : List ℕ)) ∧

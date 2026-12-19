@@ -1,8 +1,7 @@
 {
   "status": "PASS",
   "verify_file": "ZarembaPowersOf7/Verify.lean",
-  "declarations_verified": 166,
-  "axioms_stdout_sha256": "c1acd70fc1f3474d7d3aa082169a05a578573711771bca5947f0b0eacab6893e",
+  "print_axioms_statements": 166,
   "kernel_bound": true,
   "spec_footguns": [
     {
@@ -276,6 +275,989 @@
     },
     "errors": []
   },
+  "target": "ZarembaPowersOf7",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "ZarembaPowersOf7/Sanity.lean",
+  "source_files": 10,
+  "sources_sha256": "f6257e25dce1c90319882944dd27fb937c9ad79e4a696d772ac02546f38c3030",
+  "per_file_sha256": {
+    "ZarembaPowersOf7.lean": "723b8a636b45265a937b20f699d4f4ce45e512d84a4636bd1da7cddefcc93edb",
+    "ZarembaPowersOf7/Defs.lean": "bc468c42a691cf6cf677cebc6c84cbd21896e2784f5f8a7d58f74df211670dd0",
+    "ZarembaPowersOf7/Doubling.lean": "728deef228cf8ee6f29a0ed5a71eeb9d0507611fec54a8da491a26297b14d6cf",
+    "ZarembaPowersOf7/Folding.lean": "06ecfd8cb38610c1c39fb5fd89281d0980d614317b51bd47088968ad6eb5b6e2",
+    "ZarembaPowersOf7/PaperDraft2.lean": "2aef193631024d25c96142c418440e618f8940dd799c2d6ca7ddbee331f14c8a",
+    "ZarembaPowersOf7/Sanity.lean": "7d3bc221643319d4232522bd1b610fc40ab0dd084ac7b177220e8d061b82ee88",
+    "ZarembaPowersOf7/SmallerBounds.lean": "ba6a1ee1fbce9eced2ec400285b0039a6351935b17296075a4594fcd3e688a24",
+    "ZarembaPowersOf7/Verify.lean": "7e86e103e34f85301eb77d3bfb968138616689f8953f5f775362c93ecad91d78",
+    "ZarembaPowersOf7/VerifyDraft2.lean": "7e86e103e34f85301eb77d3bfb968138616689f8953f5f775362c93ecad91d78",
+    "ZarembaPowersOf7/WitnessesBound5.lean": "702ca7f63bc014e0ebf007d9504589466b4b2dd652bde0520dcee9ba23f1edae"
+  },
+  "inputs_sha256": {
+    "ZarembaPowersOf7/Verify.lean": "7e86e103e34f85301eb77d3bfb968138616689f8953f5f775362c93ecad91d78",
+    "ZarembaPowersOf7.lean": "723b8a636b45265a937b20f699d4f4ce45e512d84a4636bd1da7cddefcc93edb",
+    "ZarembaPowersOf7/Defs.lean": "bc468c42a691cf6cf677cebc6c84cbd21896e2784f5f8a7d58f74df211670dd0",
+    "ZarembaPowersOf7/Doubling.lean": "728deef228cf8ee6f29a0ed5a71eeb9d0507611fec54a8da491a26297b14d6cf",
+    "ZarembaPowersOf7/Folding.lean": "06ecfd8cb38610c1c39fb5fd89281d0980d614317b51bd47088968ad6eb5b6e2",
+    "ZarembaPowersOf7/PaperDraft2.lean": "2aef193631024d25c96142c418440e618f8940dd799c2d6ca7ddbee331f14c8a",
+    "ZarembaPowersOf7/SmallerBounds.lean": "ba6a1ee1fbce9eced2ec400285b0039a6351935b17296075a4594fcd3e688a24",
+    "ZarembaPowersOf7/WitnessesBound5.lean": "702ca7f63bc014e0ebf007d9504589466b4b2dd652bde0520dcee9ba23f1edae",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "5ab2ab1ddcadb07acb1dec8f8e928354331e3c9db3a73022a3a5c4c228a27e88"
+  },
+  "per_file_code_signatures": {
+    "ZarembaPowersOf7.lean": {
+      "code_sha256": "98fbd6bd2dbaa37c4b13157042e421adca726654c2ae5172d4b7ef17bb4d56de",
+      "code_lines": 7,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ZarembaPowersOf7/Defs.lean": {
+      "code_sha256": "fcba7b0e15b1f724f8b014e7052009feca756ccd0882529bab82d57093b2bec4",
+      "code_lines": 714,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          86,
+          false,
+          "decl_doc"
+        ],
+        [
+          89,
+          false,
+          "decl_doc"
+        ],
+        [
+          92,
+          false,
+          "decl_doc"
+        ],
+        [
+          157,
+          false,
+          "mod_doc"
+        ],
+        [
+          157,
+          false,
+          "decl_doc"
+        ],
+        [
+          162,
+          false,
+          "decl_doc"
+        ],
+        [
+          163,
+          false,
+          "decl_doc"
+        ],
+        [
+          166,
+          false,
+          "decl_doc"
+        ],
+        [
+          169,
+          false,
+          "decl_doc"
+        ],
+        [
+          170,
+          false,
+          "decl_doc"
+        ],
+        [
+          172,
+          false,
+          "decl_doc"
+        ],
+        [
+          174,
+          false,
+          "decl_doc"
+        ],
+        [
+          176,
+          false,
+          "decl_doc"
+        ],
+        [
+          178,
+          false,
+          "decl_doc"
+        ],
+        [
+          182,
+          false,
+          "decl_doc"
+        ],
+        [
+          183,
+          false,
+          "decl_doc"
+        ],
+        [
+          187,
+          false,
+          "decl_doc"
+        ],
+        [
+          189,
+          false,
+          "decl_doc"
+        ],
+        [
+          191,
+          false,
+          "decl_doc"
+        ],
+        [
+          196,
+          false,
+          "decl_doc"
+        ],
+        [
+          197,
+          false,
+          "decl_doc"
+        ],
+        [
+          201,
+          false,
+          "decl_doc"
+        ],
+        [
+          204,
+          false,
+          "decl_doc"
+        ],
+        [
+          205,
+          false,
+          "mod_doc"
+        ],
+        [
+          268,
+          false,
+          "mod_doc"
+        ],
+        [
+          367,
+          false,
+          "decl_doc"
+        ],
+        [
+          399,
+          false,
+          "decl_doc"
+        ],
+        [
+          457,
+          false,
+          "decl_doc"
+        ],
+        [
+          468,
+          false,
+          "mod_doc"
+        ],
+        [
+          586,
+          false,
+          "decl_doc"
+        ],
+        [
+          638,
+          false,
+          "decl_doc"
+        ],
+        [
+          683,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ZarembaPowersOf7/Doubling.lean": {
+      "code_sha256": "7dc9a7e990e65e8646c02a75a2717906f64b1f979360e06a05c7716da784b960",
+      "code_lines": 265,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          112,
+          false,
+          "decl_doc"
+        ],
+        [
+          117,
+          false,
+          "mod_doc"
+        ],
+        [
+          117,
+          false,
+          "decl_doc"
+        ],
+        [
+          221,
+          false,
+          "decl_doc"
+        ],
+        [
+          231,
+          false,
+          "decl_doc"
+        ],
+        [
+          236,
+          false,
+          "mod_doc"
+        ],
+        [
+          236,
+          false,
+          "decl_doc"
+        ],
+        [
+          240,
+          false,
+          "decl_doc"
+        ],
+        [
+          261,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ZarembaPowersOf7/Folding.lean": {
+      "code_sha256": "bb1080e6b14a7cf46fb99cb26eaf9bf6f708aec897cb94785cb976a7759d2aa6",
+      "code_lines": 773,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          157,
+          false,
+          "mod_doc"
+        ],
+        [
+          157,
+          false,
+          "decl_doc"
+        ],
+        [
+          194,
+          false,
+          "decl_doc"
+        ],
+        [
+          307,
+          false,
+          "decl_doc"
+        ],
+        [
+          320,
+          false,
+          "mod_doc"
+        ],
+        [
+          320,
+          false,
+          "decl_doc"
+        ],
+        [
+          485,
+          false,
+          "decl_doc"
+        ],
+        [
+          596,
+          false,
+          "decl_doc"
+        ],
+        [
+          614,
+          false,
+          "decl_doc"
+        ],
+        [
+          662,
+          false,
+          "decl_doc"
+        ],
+        [
+          741,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ZarembaPowersOf7/PaperDraft2.lean": {
+      "code_sha256": "031c5d57b673c582a149d32c1192a361466513af662640f0051a23cb34eac0af",
+      "code_lines": 319,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "mod_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          95,
+          false,
+          "mod_doc"
+        ],
+        [
+          95,
+          false,
+          "decl_doc"
+        ],
+        [
+          107,
+          false,
+          "decl_doc"
+        ],
+        [
+          222,
+          false,
+          "decl_doc"
+        ],
+        [
+          231,
+          false,
+          "decl_doc"
+        ],
+        [
+          275,
+          false,
+          "decl_doc"
+        ],
+        [
+          283,
+          false,
+          "decl_doc"
+        ],
+        [
+          292,
+          false,
+          "decl_doc"
+        ],
+        [
+          298,
+          false,
+          "decl_doc"
+        ],
+        [
+          308,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ZarembaPowersOf7/Sanity.lean": {
+      "code_sha256": "f6a447d2d7110ea2f70f4bf128eaaac72375eb29d93839815b468a22962a79ba",
+      "code_lines": 313,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          144,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ZarembaPowersOf7/SmallerBounds.lean": {
+      "code_sha256": "079250961ba463c34ab0465ad6975019c2690143f4a2421c1ed15f07e8586ac9",
+      "code_lines": 656,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "mod_doc"
+        ],
+        [
+          81,
+          false,
+          "decl_doc"
+        ],
+        [
+          85,
+          false,
+          "decl_doc"
+        ],
+        [
+          103,
+          false,
+          "decl_doc"
+        ],
+        [
+          120,
+          false,
+          "decl_doc"
+        ],
+        [
+          131,
+          false,
+          "mod_doc"
+        ],
+        [
+          131,
+          false,
+          "decl_doc"
+        ],
+        [
+          135,
+          false,
+          "decl_doc"
+        ],
+        [
+          139,
+          false,
+          "decl_doc"
+        ],
+        [
+          142,
+          false,
+          "decl_doc"
+        ],
+        [
+          151,
+          false,
+          "decl_doc"
+        ],
+        [
+          168,
+          false,
+          "decl_doc"
+        ],
+        [
+          185,
+          false,
+          "decl_doc"
+        ],
+        [
+          189,
+          false,
+          "decl_doc"
+        ],
+        [
+          193,
+          false,
+          "decl_doc"
+        ],
+        [
+          207,
+          false,
+          "decl_doc"
+        ],
+        [
+          218,
+          false,
+          "decl_doc"
+        ],
+        [
+          225,
+          false,
+          "decl_doc"
+        ],
+        [
+          229,
+          false,
+          "decl_doc"
+        ],
+        [
+          235,
+          false,
+          "decl_doc"
+        ],
+        [
+          238,
+          false,
+          "decl_doc"
+        ],
+        [
+          255,
+          false,
+          "mod_doc"
+        ],
+        [
+          255,
+          false,
+          "decl_doc"
+        ],
+        [
+          283,
+          false,
+          "decl_doc"
+        ],
+        [
+          351,
+          false,
+          "decl_doc"
+        ],
+        [
+          525,
+          false,
+          "decl_doc"
+        ],
+        [
+          533,
+          false,
+          "mod_doc"
+        ],
+        [
+          556,
+          false,
+          "decl_doc"
+        ],
+        [
+          581,
+          false,
+          "decl_doc"
+        ],
+        [
+          586,
+          false,
+          "decl_doc"
+        ],
+        [
+          590,
+          false,
+          "decl_doc"
+        ],
+        [
+          604,
+          false,
+          "decl_doc"
+        ],
+        [
+          627,
+          false,
+          "decl_doc"
+        ],
+        [
+          644,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ZarembaPowersOf7/Verify.lean": {
+      "code_sha256": "c93569f454191ef5388e0af98edfc7dc82a78bba8c7833bc020f7a5bccb0d09e",
+      "code_lines": 168,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ZarembaPowersOf7/VerifyDraft2.lean": {
+      "code_sha256": "c93569f454191ef5388e0af98edfc7dc82a78bba8c7833bc020f7a5bccb0d09e",
+      "code_lines": 168,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ZarembaPowersOf7/WitnessesBound5.lean": {
+      "code_sha256": "5ae1f4d4b6cae06aa6a4a4025047882c08b03a14b6fa13ab377495ca8342b8c5",
+      "code_lines": 271,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "mod_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          79,
+          false,
+          "decl_doc"
+        ],
+        [
+          82,
+          false,
+          "decl_doc"
+        ],
+        [
+          92,
+          false,
+          "decl_doc"
+        ],
+        [
+          101,
+          false,
+          "decl_doc"
+        ],
+        [
+          114,
+          false,
+          "mod_doc"
+        ],
+        [
+          114,
+          false,
+          "decl_doc"
+        ],
+        [
+          187,
+          false,
+          "decl_doc"
+        ],
+        [
+          190,
+          false,
+          "decl_doc"
+        ],
+        [
+          194,
+          false,
+          "decl_doc"
+        ],
+        [
+          210,
+          false,
+          "decl_doc"
+        ],
+        [
+          228,
+          false,
+          "mod_doc"
+        ],
+        [
+          228,
+          false,
+          "decl_doc"
+        ],
+        [
+          232,
+          false,
+          "decl_doc"
+        ],
+        [
+          243,
+          false,
+          "decl_doc"
+        ],
+        [
+          251,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "5ab2ab1ddcadb07acb1dec8f8e928354331e3c9db3a73022a3a5c4c228a27e88",
+    "lakefile.toml": "3d1d0116a3137dd5ccc1b354de0b1397a76dff3863c42fab1a9025b57fea80b0"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "ZarembaPowersOf7Sanity.prop2_bound4_powers_of_7_odd_part_le_17_nonvacuous",
+      "ZarembaPowersOf7Sanity.bound5N43Table_pos",
+      "ZarembaPowersOf7Sanity.lemma3_obstruction_t1_nonvacuous",
+      "ZarembaPowersOf7Sanity.prop4_s1_doubling_base_nonvacuous",
+      "ZarembaPowersOf7Sanity.IsS1_pos",
+      "ZarembaPowersOf7Sanity.Mat2N_transpose_neg",
+      "ZarembaPowersOf7Sanity.lemma3_twisted_fold_t1_headD_nonvacuous",
+      "ZarembaPowersOf7Sanity.maxQuot_pos",
+      "ZarembaPowersOf7Sanity.prop2_bound3_powers_of_7_nonvacuous",
+      "ZarembaPowersOf7Sanity.Mat2N_toZ_neg",
+      "ZarembaPowersOf7Sanity.maxList_neg",
+      "ZarembaPowersOf7Sanity.prop2_bound3_doubling_15_nonvacuous",
+      "ZarembaPowersOf7Sanity.thm1_bound5_powers_of_7_with_n86_nonvacuous",
+      "ZarembaPowersOf7Sanity.thm1_bound5_odd_part_le_41_nonvacuous",
+      "ZarembaPowersOf7Sanity.prop4_s1_doubling_nonvacuous",
+      "ZarembaPowersOf7Sanity.Mat2N_toZ_pos",
+      "ZarembaPowersOf7Sanity.prop4_s2_doubling_nonvacuous",
+      "ZarembaPowersOf7Sanity.Mat2Z_mul_neg",
+      "ZarembaPowersOf7Sanity.lemma3_twisted_fold_bound5_t_gt_nonvacuous",
+      "ZarembaPowersOf7Sanity.HasZarembaWitness_neg",
+      "ZarembaPowersOf7Sanity.lemma3_twisted_fold_tail_nonvacuous",
+      "ZarembaPowersOf7Sanity.wordFirstCol_pos",
+      "ZarembaPowersOf7Sanity.thm1_bound5_powers_of_7_nonvacuous",
+      "ZarembaPowersOf7Sanity.IsS2_pos",
+      "ZarembaPowersOf7Sanity.wordMatN_pos",
+      "ZarembaPowersOf7Sanity.Mat2Z_det_neg",
+      "ZarembaPowersOf7Sanity.HasS1Witness_neg",
+      "ZarembaPowersOf7Sanity.Mat2Z_one_neg",
+      "ZarembaPowersOf7Sanity.oddPart_pos",
+      "ZarembaPowersOf7Sanity.prop4_bound6_closure_all_powers_of_7_nonvacuous",
+      "ZarembaPowersOf7Sanity.posWord_eq_canonical_or_other_nonvacuous",
+      "ZarembaPowersOf7Sanity.Mat2Z_M_neg",
+      "ZarembaPowersOf7Sanity.Mat2Z_mul_pos",
+      "ZarembaPowersOf7Sanity.HasS2Witness_neg",
+      "ZarembaPowersOf7Sanity.cfEuclid_pos",
+      "ZarembaPowersOf7Sanity.Mat2Z_transpose_pos",
+      "ZarembaPowersOf7Sanity.Mat2N_mul_pos",
+      "ZarembaPowersOf7Sanity.otherExpansion_valid_nonvacuous",
+      "ZarembaPowersOf7Sanity.foldWord_pos",
+      "ZarembaPowersOf7Sanity.wordMatZ_neg",
+      "ZarembaPowersOf7Sanity.normalizeZeros_pos",
+      "ZarembaPowersOf7Sanity.IsPosWord_pos",
+      "ZarembaPowersOf7Sanity.cfEuclidAux_pos",
+      "ZarembaPowersOf7Sanity.cfVal_neg",
+      "ZarembaPowersOf7Sanity.prop4_bound6_s1_all_powers_of_7_nonvacuous",
+      "ZarembaPowersOf7Sanity.canonicalize_neg",
+      "ZarembaPowersOf7Sanity.normalizeZeros_neg",
+      "ZarembaPowersOf7Sanity.otherExpansion_pos",
+      "ZarembaPowersOf7Sanity.bound5N43Table_neg",
+      "ZarembaPowersOf7Sanity.IsPosWord_neg",
+      "ZarembaPowersOf7Sanity.thm1_bound5_all_le_44_nonvacuous",
+      "ZarembaPowersOf7Sanity.normalizeZerosAux_neg",
+      "ZarembaPowersOf7Sanity.wordMatN_neg",
+      "ZarembaPowersOf7Sanity.wordFirstCol_neg",
+      "ZarembaPowersOf7Sanity.otherExpansion_neg",
+      "ZarembaPowersOf7Sanity.Mat2N_mul_neg",
+      "ZarembaPowersOf7Sanity.prop4_s2_preservation_nonvacuous",
+      "ZarembaPowersOf7Sanity.prop4_s2_doubling_base_nonvacuous",
+      "ZarembaPowersOf7Sanity.prop2_bound2_holds_1_to_6_and_8_nonvacuous",
+      "ZarembaPowersOf7Sanity.Mat2N_M_pos",
+      "ZarembaPowersOf7Sanity.lemma3_classical_fold_nonvacuous",
+      "ZarembaPowersOf7Sanity.maxQuot_neg",
+      "ZarembaPowersOf7Sanity.Mat2Z_one_pos",
+      "ZarembaPowersOf7Sanity.prop2_bound2_ge3_at_7_pow_7_nonvacuous",
+      "ZarembaPowersOf7Sanity.Mat2N_one_pos",
+      "ZarembaPowersOf7Sanity.Mat2N_transpose_pos",
+      "ZarembaPowersOf7Sanity.cfVal_pos",
+      "ZarembaPowersOf7Sanity.Mat2Z_transpose_neg",
+      "ZarembaPowersOf7Sanity.prop2_bound3_powers_of_7_odd_part_le_17_nonvacuous",
+      "ZarembaPowersOf7Sanity.HasS1Witness_pos",
+      "ZarembaPowersOf7Sanity.mergeTrailingOnesRev_neg",
+      "ZarembaPowersOf7Sanity.lemma3_classical_fold_max_nonvacuous",
+      "ZarembaPowersOf7Sanity.IsS2_neg",
+      "ZarembaPowersOf7Sanity.lemma3_no_classical_fold_odd_power_7_nonvacuous",
+      "ZarembaPowersOf7Sanity.IsS1_neg",
+      "ZarembaPowersOf7Sanity.Mat2N_one_neg",
+      "ZarembaPowersOf7Sanity.Mat2Z_det_pos",
+      "ZarembaPowersOf7Sanity.IsCanonical_pos",
+      "ZarembaPowersOf7Sanity.canonicalize_pos",
+      "ZarembaPowersOf7Sanity.prop2_bound4_all_le_16_nonvacuous",
+      "ZarembaPowersOf7Sanity.mergeTrailingOnesRev_pos",
+      "ZarembaPowersOf7Sanity.prop2_bound4_all_le_18_nonvacuous",
+      "ZarembaPowersOf7Sanity.prop2_bound3_doubling_17_nonvacuous",
+      "ZarembaPowersOf7Sanity.prop4_s1_preservation_nonvacuous",
+      "ZarembaPowersOf7Sanity.lemma3_twisted_fold_iff_nonvacuous",
+      "ZarembaPowersOf7Sanity.fold1_bound5_of_head5_last_le4_nonvacuous",
+      "ZarembaPowersOf7Sanity.wordMatZ_pos",
+      "ZarembaPowersOf7Sanity.normalizeZerosAux_pos",
+      "ZarembaPowersOf7Sanity.oddPart_neg",
+      "ZarembaPowersOf7Sanity.prop2_bound3_all_le_18_nonvacuous",
+      "ZarembaPowersOf7Sanity.lemma3_obstruction_bound5_t_nonvacuous",
+      "ZarembaPowersOf7Sanity.Mat2N_M_neg",
+      "ZarembaPowersOf7Sanity.Mat2Z_M_pos",
+      "ZarembaPowersOf7Sanity.prop2_bound3_all_le_14_nonvacuous",
+      "ZarembaPowersOf7Sanity.cfEuclid_neg",
+      "ZarembaPowersOf7Sanity.cfEuclidAux_neg",
+      "ZarembaPowersOf7Sanity.IsCanonical_neg",
+      "ZarembaPowersOf7Sanity.prop2_bound4_powers_of_7_nonvacuous",
+      "ZarembaPowersOf7Sanity.prop2_bound4_odd_part_le_17_nonvacuous",
+      "ZarembaPowersOf7Sanity.HasZarembaWitness_pos",
+      "ZarembaPowersOf7Sanity.HasS2Witness_pos",
+      "ZarembaPowersOf7Sanity.maxList_pos",
+      "ZarembaPowersOf7Sanity.foldWord_neg"
+    ],
+    "nonvacuous_witnesses": 35,
+    "positive_tests": 24,
+    "negative_tests": 24,
+    "errors": []
+  },
+  "declarations_verified": 166,
+  "axioms_stdout_sha256": "c1acd70fc1f3474d7d3aa082169a05a578573711771bca5947f0b0eacab6893e",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -2543,986 +3525,5 @@
         "ZarembaPowersOf7Sanity.wordMatN_neg"
       ]
     }
-  },
-  "target": "ZarembaPowersOf7",
-  "spec_file": "Challenge.lean",
-  "sanity_file": "ZarembaPowersOf7/Sanity.lean",
-  "source_files": 10,
-  "sources_sha256": "ab8fccbde6be638e8015999dcaa00f0956a01b8b141742c9063f74b63be4801f",
-  "per_file_sha256": {
-    "ZarembaPowersOf7.lean": "723b8a636b45265a937b20f699d4f4ce45e512d84a4636bd1da7cddefcc93edb",
-    "ZarembaPowersOf7/Defs.lean": "f8893a162f15fb70bd62cf020055e05ccd5190a7f787672c108ca043de440dcc",
-    "ZarembaPowersOf7/Doubling.lean": "728deef228cf8ee6f29a0ed5a71eeb9d0507611fec54a8da491a26297b14d6cf",
-    "ZarembaPowersOf7/Folding.lean": "356afafb592b3c2ed57ee406821f4519c4f105e39d3dabbab7b0b3007db5e2e0",
-    "ZarembaPowersOf7/PaperDraft2.lean": "8f332a4ed1b387bd705152536c7affe44182f3e82d93a55e5adccbab50aacb6c",
-    "ZarembaPowersOf7/Sanity.lean": "bbc0b393aca3ecc23a4ec3c7b5b807709712dfe7a4d75d29b85ef6be52e97168",
-    "ZarembaPowersOf7/SmallerBounds.lean": "74381d8e6f9bd94060c4331fba4a2ee739f4a2d1cf70802da6ad2db12a6aa99a",
-    "ZarembaPowersOf7/Verify.lean": "7e86e103e34f85301eb77d3bfb968138616689f8953f5f775362c93ecad91d78",
-    "ZarembaPowersOf7/VerifyDraft2.lean": "7e86e103e34f85301eb77d3bfb968138616689f8953f5f775362c93ecad91d78",
-    "ZarembaPowersOf7/WitnessesBound5.lean": "1c47dcc918afaa802eabe4c5803ca7cbe636ea04411259e360eebe2bd20122c3"
-  },
-  "inputs_sha256": {
-    "ZarembaPowersOf7/Verify.lean": "7e86e103e34f85301eb77d3bfb968138616689f8953f5f775362c93ecad91d78",
-    "ZarembaPowersOf7.lean": "723b8a636b45265a937b20f699d4f4ce45e512d84a4636bd1da7cddefcc93edb",
-    "ZarembaPowersOf7/Defs.lean": "f8893a162f15fb70bd62cf020055e05ccd5190a7f787672c108ca043de440dcc",
-    "ZarembaPowersOf7/Doubling.lean": "728deef228cf8ee6f29a0ed5a71eeb9d0507611fec54a8da491a26297b14d6cf",
-    "ZarembaPowersOf7/Folding.lean": "356afafb592b3c2ed57ee406821f4519c4f105e39d3dabbab7b0b3007db5e2e0",
-    "ZarembaPowersOf7/PaperDraft2.lean": "8f332a4ed1b387bd705152536c7affe44182f3e82d93a55e5adccbab50aacb6c",
-    "ZarembaPowersOf7/SmallerBounds.lean": "74381d8e6f9bd94060c4331fba4a2ee739f4a2d1cf70802da6ad2db12a6aa99a",
-    "ZarembaPowersOf7/WitnessesBound5.lean": "1c47dcc918afaa802eabe4c5803ca7cbe636ea04411259e360eebe2bd20122c3",
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "5ab2ab1ddcadb07acb1dec8f8e928354331e3c9db3a73022a3a5c4c228a27e88"
-  },
-  "per_file_code_signatures": {
-    "ZarembaPowersOf7.lean": {
-      "code_sha256": "98fbd6bd2dbaa37c4b13157042e421adca726654c2ae5172d4b7ef17bb4d56de",
-      "code_lines": 7,
-      "doc_slots": [],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ZarembaPowersOf7/Defs.lean": {
-      "code_sha256": "fcba7b0e15b1f724f8b014e7052009feca756ccd0882529bab82d57093b2bec4",
-      "code_lines": 714,
-      "doc_slots": [
-        [
-          6,
-          false,
-          "mod_doc"
-        ],
-        [
-          8,
-          false,
-          "mod_doc"
-        ],
-        [
-          8,
-          false,
-          "decl_doc"
-        ],
-        [
-          14,
-          false,
-          "decl_doc"
-        ],
-        [
-          86,
-          false,
-          "decl_doc"
-        ],
-        [
-          89,
-          false,
-          "decl_doc"
-        ],
-        [
-          92,
-          false,
-          "decl_doc"
-        ],
-        [
-          157,
-          false,
-          "mod_doc"
-        ],
-        [
-          157,
-          false,
-          "decl_doc"
-        ],
-        [
-          162,
-          false,
-          "decl_doc"
-        ],
-        [
-          163,
-          false,
-          "decl_doc"
-        ],
-        [
-          166,
-          false,
-          "decl_doc"
-        ],
-        [
-          169,
-          false,
-          "decl_doc"
-        ],
-        [
-          170,
-          false,
-          "decl_doc"
-        ],
-        [
-          172,
-          false,
-          "decl_doc"
-        ],
-        [
-          174,
-          false,
-          "decl_doc"
-        ],
-        [
-          176,
-          false,
-          "decl_doc"
-        ],
-        [
-          178,
-          false,
-          "decl_doc"
-        ],
-        [
-          182,
-          false,
-          "decl_doc"
-        ],
-        [
-          183,
-          false,
-          "decl_doc"
-        ],
-        [
-          187,
-          false,
-          "decl_doc"
-        ],
-        [
-          189,
-          false,
-          "decl_doc"
-        ],
-        [
-          191,
-          false,
-          "decl_doc"
-        ],
-        [
-          196,
-          false,
-          "decl_doc"
-        ],
-        [
-          197,
-          false,
-          "decl_doc"
-        ],
-        [
-          201,
-          false,
-          "decl_doc"
-        ],
-        [
-          204,
-          false,
-          "decl_doc"
-        ],
-        [
-          205,
-          false,
-          "mod_doc"
-        ],
-        [
-          268,
-          false,
-          "mod_doc"
-        ],
-        [
-          367,
-          false,
-          "decl_doc"
-        ],
-        [
-          399,
-          false,
-          "decl_doc"
-        ],
-        [
-          457,
-          false,
-          "decl_doc"
-        ],
-        [
-          468,
-          false,
-          "mod_doc"
-        ],
-        [
-          586,
-          false,
-          "decl_doc"
-        ],
-        [
-          638,
-          false,
-          "decl_doc"
-        ],
-        [
-          683,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ZarembaPowersOf7/Doubling.lean": {
-      "code_sha256": "7dc9a7e990e65e8646c02a75a2717906f64b1f979360e06a05c7716da784b960",
-      "code_lines": 265,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          5,
-          false,
-          "mod_doc"
-        ],
-        [
-          5,
-          false,
-          "decl_doc"
-        ],
-        [
-          7,
-          false,
-          "decl_doc"
-        ],
-        [
-          27,
-          false,
-          "decl_doc"
-        ],
-        [
-          102,
-          false,
-          "decl_doc"
-        ],
-        [
-          112,
-          false,
-          "decl_doc"
-        ],
-        [
-          117,
-          false,
-          "mod_doc"
-        ],
-        [
-          117,
-          false,
-          "decl_doc"
-        ],
-        [
-          221,
-          false,
-          "decl_doc"
-        ],
-        [
-          231,
-          false,
-          "decl_doc"
-        ],
-        [
-          236,
-          false,
-          "mod_doc"
-        ],
-        [
-          236,
-          false,
-          "decl_doc"
-        ],
-        [
-          240,
-          false,
-          "decl_doc"
-        ],
-        [
-          261,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ZarembaPowersOf7/Folding.lean": {
-      "code_sha256": "bb1080e6b14a7cf46fb99cb26eaf9bf6f708aec897cb94785cb976a7759d2aa6",
-      "code_lines": 773,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          5,
-          false,
-          "mod_doc"
-        ],
-        [
-          157,
-          false,
-          "mod_doc"
-        ],
-        [
-          157,
-          false,
-          "decl_doc"
-        ],
-        [
-          194,
-          false,
-          "decl_doc"
-        ],
-        [
-          307,
-          false,
-          "decl_doc"
-        ],
-        [
-          320,
-          false,
-          "mod_doc"
-        ],
-        [
-          320,
-          false,
-          "decl_doc"
-        ],
-        [
-          485,
-          false,
-          "decl_doc"
-        ],
-        [
-          596,
-          false,
-          "decl_doc"
-        ],
-        [
-          614,
-          false,
-          "decl_doc"
-        ],
-        [
-          662,
-          false,
-          "decl_doc"
-        ],
-        [
-          741,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ZarembaPowersOf7/PaperDraft2.lean": {
-      "code_sha256": "031c5d57b673c582a149d32c1192a361466513af662640f0051a23cb34eac0af",
-      "code_lines": 319,
-      "doc_slots": [
-        [
-          5,
-          false,
-          "mod_doc"
-        ],
-        [
-          7,
-          false,
-          "mod_doc"
-        ],
-        [
-          7,
-          false,
-          "decl_doc"
-        ],
-        [
-          12,
-          false,
-          "decl_doc"
-        ],
-        [
-          20,
-          false,
-          "decl_doc"
-        ],
-        [
-          25,
-          false,
-          "decl_doc"
-        ],
-        [
-          32,
-          false,
-          "decl_doc"
-        ],
-        [
-          35,
-          false,
-          "decl_doc"
-        ],
-        [
-          38,
-          false,
-          "mod_doc"
-        ],
-        [
-          39,
-          false,
-          "decl_doc"
-        ],
-        [
-          43,
-          false,
-          "decl_doc"
-        ],
-        [
-          55,
-          false,
-          "decl_doc"
-        ],
-        [
-          95,
-          false,
-          "mod_doc"
-        ],
-        [
-          95,
-          false,
-          "decl_doc"
-        ],
-        [
-          107,
-          false,
-          "decl_doc"
-        ],
-        [
-          222,
-          false,
-          "decl_doc"
-        ],
-        [
-          231,
-          false,
-          "decl_doc"
-        ],
-        [
-          275,
-          false,
-          "decl_doc"
-        ],
-        [
-          283,
-          false,
-          "decl_doc"
-        ],
-        [
-          292,
-          false,
-          "decl_doc"
-        ],
-        [
-          298,
-          false,
-          "decl_doc"
-        ],
-        [
-          308,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ZarembaPowersOf7/Sanity.lean": {
-      "code_sha256": "f6a447d2d7110ea2f70f4bf128eaaac72375eb29d93839815b468a22962a79ba",
-      "code_lines": 313,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          6,
-          false,
-          "mod_doc"
-        ],
-        [
-          144,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ZarembaPowersOf7/SmallerBounds.lean": {
-      "code_sha256": "079250961ba463c34ab0465ad6975019c2690143f4a2421c1ed15f07e8586ac9",
-      "code_lines": 656,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          5,
-          false,
-          "mod_doc"
-        ],
-        [
-          33,
-          false,
-          "decl_doc"
-        ],
-        [
-          40,
-          false,
-          "decl_doc"
-        ],
-        [
-          51,
-          false,
-          "mod_doc"
-        ],
-        [
-          81,
-          false,
-          "decl_doc"
-        ],
-        [
-          85,
-          false,
-          "decl_doc"
-        ],
-        [
-          103,
-          false,
-          "decl_doc"
-        ],
-        [
-          120,
-          false,
-          "decl_doc"
-        ],
-        [
-          131,
-          false,
-          "mod_doc"
-        ],
-        [
-          131,
-          false,
-          "decl_doc"
-        ],
-        [
-          135,
-          false,
-          "decl_doc"
-        ],
-        [
-          139,
-          false,
-          "decl_doc"
-        ],
-        [
-          142,
-          false,
-          "decl_doc"
-        ],
-        [
-          151,
-          false,
-          "decl_doc"
-        ],
-        [
-          168,
-          false,
-          "decl_doc"
-        ],
-        [
-          185,
-          false,
-          "decl_doc"
-        ],
-        [
-          189,
-          false,
-          "decl_doc"
-        ],
-        [
-          193,
-          false,
-          "decl_doc"
-        ],
-        [
-          207,
-          false,
-          "decl_doc"
-        ],
-        [
-          218,
-          false,
-          "decl_doc"
-        ],
-        [
-          225,
-          false,
-          "decl_doc"
-        ],
-        [
-          229,
-          false,
-          "decl_doc"
-        ],
-        [
-          235,
-          false,
-          "decl_doc"
-        ],
-        [
-          238,
-          false,
-          "decl_doc"
-        ],
-        [
-          255,
-          false,
-          "mod_doc"
-        ],
-        [
-          255,
-          false,
-          "decl_doc"
-        ],
-        [
-          283,
-          false,
-          "decl_doc"
-        ],
-        [
-          351,
-          false,
-          "decl_doc"
-        ],
-        [
-          525,
-          false,
-          "decl_doc"
-        ],
-        [
-          533,
-          false,
-          "mod_doc"
-        ],
-        [
-          556,
-          false,
-          "decl_doc"
-        ],
-        [
-          581,
-          false,
-          "decl_doc"
-        ],
-        [
-          586,
-          false,
-          "decl_doc"
-        ],
-        [
-          590,
-          false,
-          "decl_doc"
-        ],
-        [
-          604,
-          false,
-          "decl_doc"
-        ],
-        [
-          627,
-          false,
-          "decl_doc"
-        ],
-        [
-          644,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ZarembaPowersOf7/Verify.lean": {
-      "code_sha256": "c93569f454191ef5388e0af98edfc7dc82a78bba8c7833bc020f7a5bccb0d09e",
-      "code_lines": 168,
-      "doc_slots": [],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ZarembaPowersOf7/VerifyDraft2.lean": {
-      "code_sha256": "c93569f454191ef5388e0af98edfc7dc82a78bba8c7833bc020f7a5bccb0d09e",
-      "code_lines": 168,
-      "doc_slots": [],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ZarembaPowersOf7/WitnessesBound5.lean": {
-      "code_sha256": "5ae1f4d4b6cae06aa6a4a4025047882c08b03a14b6fa13ab377495ca8342b8c5",
-      "code_lines": 271,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          5,
-          false,
-          "mod_doc"
-        ],
-        [
-          5,
-          false,
-          "decl_doc"
-        ],
-        [
-          12,
-          false,
-          "decl_doc"
-        ],
-        [
-          51,
-          false,
-          "mod_doc"
-        ],
-        [
-          51,
-          false,
-          "decl_doc"
-        ],
-        [
-          79,
-          false,
-          "decl_doc"
-        ],
-        [
-          82,
-          false,
-          "decl_doc"
-        ],
-        [
-          92,
-          false,
-          "decl_doc"
-        ],
-        [
-          101,
-          false,
-          "decl_doc"
-        ],
-        [
-          114,
-          false,
-          "mod_doc"
-        ],
-        [
-          114,
-          false,
-          "decl_doc"
-        ],
-        [
-          187,
-          false,
-          "decl_doc"
-        ],
-        [
-          190,
-          false,
-          "decl_doc"
-        ],
-        [
-          194,
-          false,
-          "decl_doc"
-        ],
-        [
-          210,
-          false,
-          "decl_doc"
-        ],
-        [
-          228,
-          false,
-          "mod_doc"
-        ],
-        [
-          228,
-          false,
-          "decl_doc"
-        ],
-        [
-          232,
-          false,
-          "decl_doc"
-        ],
-        [
-          243,
-          false,
-          "decl_doc"
-        ],
-        [
-          251,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    }
-  },
-  "config_sha256": {
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "5ab2ab1ddcadb07acb1dec8f8e928354331e3c9db3a73022a3a5c4c228a27e88",
-    "lakefile.toml": "3d1d0116a3137dd5ccc1b354de0b1397a76dff3863c42fab1a9025b57fea80b0"
-  },
-  "allow_native_decide": false,
-  "audit": {
-    "ok": true
-  },
-  "sanity": {
-    "ok": true,
-    "file": "Sanity.lean",
-    "spec_file": "Challenge.lean",
-    "theorems": [
-      "ZarembaPowersOf7Sanity.prop2_bound4_powers_of_7_odd_part_le_17_nonvacuous",
-      "ZarembaPowersOf7Sanity.bound5N43Table_pos",
-      "ZarembaPowersOf7Sanity.lemma3_obstruction_t1_nonvacuous",
-      "ZarembaPowersOf7Sanity.prop4_s1_doubling_base_nonvacuous",
-      "ZarembaPowersOf7Sanity.IsS1_pos",
-      "ZarembaPowersOf7Sanity.Mat2N_transpose_neg",
-      "ZarembaPowersOf7Sanity.lemma3_twisted_fold_t1_headD_nonvacuous",
-      "ZarembaPowersOf7Sanity.maxQuot_pos",
-      "ZarembaPowersOf7Sanity.prop2_bound3_powers_of_7_nonvacuous",
-      "ZarembaPowersOf7Sanity.Mat2N_toZ_neg",
-      "ZarembaPowersOf7Sanity.maxList_neg",
-      "ZarembaPowersOf7Sanity.prop2_bound3_doubling_15_nonvacuous",
-      "ZarembaPowersOf7Sanity.thm1_bound5_powers_of_7_with_n86_nonvacuous",
-      "ZarembaPowersOf7Sanity.thm1_bound5_odd_part_le_41_nonvacuous",
-      "ZarembaPowersOf7Sanity.prop4_s1_doubling_nonvacuous",
-      "ZarembaPowersOf7Sanity.Mat2N_toZ_pos",
-      "ZarembaPowersOf7Sanity.prop4_s2_doubling_nonvacuous",
-      "ZarembaPowersOf7Sanity.Mat2Z_mul_neg",
-      "ZarembaPowersOf7Sanity.lemma3_twisted_fold_bound5_t_gt_nonvacuous",
-      "ZarembaPowersOf7Sanity.HasZarembaWitness_neg",
-      "ZarembaPowersOf7Sanity.lemma3_twisted_fold_tail_nonvacuous",
-      "ZarembaPowersOf7Sanity.wordFirstCol_pos",
-      "ZarembaPowersOf7Sanity.thm1_bound5_powers_of_7_nonvacuous",
-      "ZarembaPowersOf7Sanity.IsS2_pos",
-      "ZarembaPowersOf7Sanity.wordMatN_pos",
-      "ZarembaPowersOf7Sanity.Mat2Z_det_neg",
-      "ZarembaPowersOf7Sanity.HasS1Witness_neg",
-      "ZarembaPowersOf7Sanity.Mat2Z_one_neg",
-      "ZarembaPowersOf7Sanity.oddPart_pos",
-      "ZarembaPowersOf7Sanity.prop4_bound6_closure_all_powers_of_7_nonvacuous",
-      "ZarembaPowersOf7Sanity.posWord_eq_canonical_or_other_nonvacuous",
-      "ZarembaPowersOf7Sanity.Mat2Z_M_neg",
-      "ZarembaPowersOf7Sanity.Mat2Z_mul_pos",
-      "ZarembaPowersOf7Sanity.HasS2Witness_neg",
-      "ZarembaPowersOf7Sanity.cfEuclid_pos",
-      "ZarembaPowersOf7Sanity.Mat2Z_transpose_pos",
-      "ZarembaPowersOf7Sanity.Mat2N_mul_pos",
-      "ZarembaPowersOf7Sanity.otherExpansion_valid_nonvacuous",
-      "ZarembaPowersOf7Sanity.foldWord_pos",
-      "ZarembaPowersOf7Sanity.wordMatZ_neg",
-      "ZarembaPowersOf7Sanity.normalizeZeros_pos",
-      "ZarembaPowersOf7Sanity.IsPosWord_pos",
-      "ZarembaPowersOf7Sanity.cfEuclidAux_pos",
-      "ZarembaPowersOf7Sanity.cfVal_neg",
-      "ZarembaPowersOf7Sanity.prop4_bound6_s1_all_powers_of_7_nonvacuous",
-      "ZarembaPowersOf7Sanity.canonicalize_neg",
-      "ZarembaPowersOf7Sanity.normalizeZeros_neg",
-      "ZarembaPowersOf7Sanity.otherExpansion_pos",
-      "ZarembaPowersOf7Sanity.bound5N43Table_neg",
-      "ZarembaPowersOf7Sanity.IsPosWord_neg",
-      "ZarembaPowersOf7Sanity.thm1_bound5_all_le_44_nonvacuous",
-      "ZarembaPowersOf7Sanity.normalizeZerosAux_neg",
-      "ZarembaPowersOf7Sanity.wordMatN_neg",
-      "ZarembaPowersOf7Sanity.wordFirstCol_neg",
-      "ZarembaPowersOf7Sanity.otherExpansion_neg",
-      "ZarembaPowersOf7Sanity.Mat2N_mul_neg",
-      "ZarembaPowersOf7Sanity.prop4_s2_preservation_nonvacuous",
-      "ZarembaPowersOf7Sanity.prop4_s2_doubling_base_nonvacuous",
-      "ZarembaPowersOf7Sanity.prop2_bound2_holds_1_to_6_and_8_nonvacuous",
-      "ZarembaPowersOf7Sanity.Mat2N_M_pos",
-      "ZarembaPowersOf7Sanity.lemma3_classical_fold_nonvacuous",
-      "ZarembaPowersOf7Sanity.maxQuot_neg",
-      "ZarembaPowersOf7Sanity.Mat2Z_one_pos",
-      "ZarembaPowersOf7Sanity.prop2_bound2_ge3_at_7_pow_7_nonvacuous",
-      "ZarembaPowersOf7Sanity.Mat2N_one_pos",
-      "ZarembaPowersOf7Sanity.Mat2N_transpose_pos",
-      "ZarembaPowersOf7Sanity.cfVal_pos",
-      "ZarembaPowersOf7Sanity.Mat2Z_transpose_neg",
-      "ZarembaPowersOf7Sanity.prop2_bound3_powers_of_7_odd_part_le_17_nonvacuous",
-      "ZarembaPowersOf7Sanity.HasS1Witness_pos",
-      "ZarembaPowersOf7Sanity.mergeTrailingOnesRev_neg",
-      "ZarembaPowersOf7Sanity.lemma3_classical_fold_max_nonvacuous",
-      "ZarembaPowersOf7Sanity.IsS2_neg",
-      "ZarembaPowersOf7Sanity.lemma3_no_classical_fold_odd_power_7_nonvacuous",
-      "ZarembaPowersOf7Sanity.IsS1_neg",
-      "ZarembaPowersOf7Sanity.Mat2N_one_neg",
-      "ZarembaPowersOf7Sanity.Mat2Z_det_pos",
-      "ZarembaPowersOf7Sanity.IsCanonical_pos",
-      "ZarembaPowersOf7Sanity.canonicalize_pos",
-      "ZarembaPowersOf7Sanity.prop2_bound4_all_le_16_nonvacuous",
-      "ZarembaPowersOf7Sanity.mergeTrailingOnesRev_pos",
-      "ZarembaPowersOf7Sanity.prop2_bound4_all_le_18_nonvacuous",
-      "ZarembaPowersOf7Sanity.prop2_bound3_doubling_17_nonvacuous",
-      "ZarembaPowersOf7Sanity.prop4_s1_preservation_nonvacuous",
-      "ZarembaPowersOf7Sanity.lemma3_twisted_fold_iff_nonvacuous",
-      "ZarembaPowersOf7Sanity.fold1_bound5_of_head5_last_le4_nonvacuous",
-      "ZarembaPowersOf7Sanity.wordMatZ_pos",
-      "ZarembaPowersOf7Sanity.normalizeZerosAux_pos",
-      "ZarembaPowersOf7Sanity.oddPart_neg",
-      "ZarembaPowersOf7Sanity.prop2_bound3_all_le_18_nonvacuous",
-      "ZarembaPowersOf7Sanity.lemma3_obstruction_bound5_t_nonvacuous",
-      "ZarembaPowersOf7Sanity.Mat2N_M_neg",
-      "ZarembaPowersOf7Sanity.Mat2Z_M_pos",
-      "ZarembaPowersOf7Sanity.prop2_bound3_all_le_14_nonvacuous",
-      "ZarembaPowersOf7Sanity.cfEuclid_neg",
-      "ZarembaPowersOf7Sanity.cfEuclidAux_neg",
-      "ZarembaPowersOf7Sanity.IsCanonical_neg",
-      "ZarembaPowersOf7Sanity.prop2_bound4_powers_of_7_nonvacuous",
-      "ZarembaPowersOf7Sanity.prop2_bound4_odd_part_le_17_nonvacuous",
-      "ZarembaPowersOf7Sanity.HasZarembaWitness_pos",
-      "ZarembaPowersOf7Sanity.HasS2Witness_pos",
-      "ZarembaPowersOf7Sanity.maxList_pos",
-      "ZarembaPowersOf7Sanity.foldWord_neg"
-    ],
-    "nonvacuous_witnesses": 35,
-    "positive_tests": 24,
-    "negative_tests": 24,
-    "errors": []
   }
 }

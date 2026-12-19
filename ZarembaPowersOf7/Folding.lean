@@ -18,14 +18,15 @@ Odd Part 41 and Exponent 43* (Tyler B. Hughes):
    value `[0; F_z(w)] = a/q + (-1)^r / (z q^2)` in lowest terms with denominator `z q^2`, and
    exact maximum partial quotient formula when `a_r ≥ 2`.
 2. **Twisted-fold characterization (Lemma 3(2))**: exact if-and-only-if characterization of
-   expansions `(w, u)` of `A / (z q^2)` (`z ≥ 2`) in terms of `A = a z q - t e` with
-   `1 ≤ t < z / (1 + r_rev)` and `Nat.Coprime t (z * q)`, together with
-   `u₁ = (z q - t q') / (t q) = ⌊z/t - r_rev⌋`.
+   positive extensions `w ++ u` with exact reduced denominator `z q^2` and exact reduced
+   numerator `A` (`z ≥ 2`) in terms of `A = a z q - t e` with `1 ≤ t < z / (1 + r_rev)` and
+   `Nat.Coprime t (z * q)`, together with the natural-number division formula
+   `u₁ = ⌊(z q - t q') / (t q)⌋ = ⌊z/t - r_rev⌋`.
 3. **Unimodular and bound-5 odd-fold obstruction for `z = 7^j`** (`j ≥ 1`):
    - `t = 1` forces `u₁ = 7^j - 1 ≥ 6`;
    - bound 5 (`u₁ ≤ 5`) forces `t > 7^(j - 1)` (hence `t ≥ 2`);
-   - no classical `z`-fold (and hence no composition of classical `z`-folds) reaches any odd
-     power `7^n` with canonical bound `≤ 5`.
+   - no classical `z`-fold (and in particular no composition whose final step is a classical
+     `z`-fold) reaches any odd power `7^n` with canonical bound `≤ 5`.
 -/
 
 @[expose] public section
@@ -234,10 +235,10 @@ theorem wordMatZ_foldWord {w : List ℕ} {z : ℕ} (hw : IsPosWord w) (hz : 1 �
     simp only [Mat2Z.mul, Mat2Z.M, Mat2Z.mk.injEq]
     refine ⟨by ring, by ring, by ring, by ring⟩
 
-/-- **Lemma 3(1) (Classical Mendès France `z`-fold)**: for any expansion `w` (`aᵢ ≥ 1`) of a
-reduced fraction `a / q` (`0 < a < q`, `q ≥ 2`) and any `z ≥ 1`, `foldWord w z` is a positive
-word with denominator `z q²`, numerator `z a q + (-1)^|w|` (coprime to `z q²` and in `(0, z q²)`),
-and exact rational value `a / q + (-1)^|w| / (z q²)`. -/
+/-- **Lemma 3(1) (Classical Mendès France `z`-fold)**: for any positive expansion `w` (`IsPosWord w`)
+with first column `(q, a)` (`q ≥ 2`, from which `0 < a < q` and `Nat.Coprime a q` follow) and any
+`z ≥ 1`, `foldWord w z` is a positive word with denominator `z q²`, numerator `z a q + (-1)^|w|`
+(coprime to `z q²` and in `(0, z q²)`), and exact rational value `a / q + (-1)^|w| / (z q²)`. -/
 theorem lemma3_classical_fold {w : List ℕ} {a q z : ℕ}
     (hw : IsPosWord w) (hq : (wordMatN w).a = q) (ha : (wordMatN w).c = a)
     (hq2 : 2 ≤ q) (hz : 1 ≤ z) :
@@ -369,12 +370,17 @@ theorem lemma3_classical_fold_max {init : List ℕ} {last z : ℕ}
 
 /-! ## Section 3: Lemma 3(2) — Twisted-Fold Characterization & `z = 7^j` Obstruction -/
 
-/-- **Lemma 3(2) (Twisted-fold characterization)**: for `z ≥ 2` and an expansion `w` of `a / q`
-(`q ≥ 2`) with `q' = (wordMatN w).b`, `p' = (wordMatN w).d`, and `e = a q' - p' q = (-1)^{|w|-1}`,
-a fraction `A / (z q²)` admits a positive continued-fraction expansion `w ++ u` (`u ≠ []`) if and
-only if `A = a z q - t e` for some integer `t` with `1 ≤ t`, `t (q + q') < z q` (i.e.
-`t < z / (1 + q'/q)`), and `Nat.Coprime t (z q)`. Moreover, any such `u` has first column
-`(z q - t q', t q)` and first entry `u₁ = (z q - t q') / (t q) = ⌊z/t - q'/q⌋`. -/
+/-- **Lemma 3(2) (Twisted-fold characterization)**: for `z ≥ 2` and a positive expansion `w` with
+exact reduced denominator `q = (wordMatN w).a ≥ 2` and reduced numerator `a = (wordMatN w).c`,
+setting `q' = (wordMatN w).b`, `p' = (wordMatN w).d`, and `e = a q' - p' q = (-1)^{|w|-1}`, there
+exists a positive extension `w ++ u` (`IsPosWord u`) whose exact reduced denominator is
+`(wordMatN (w ++ u)).a = z q²` and exact reduced numerator is `(wordMatN (w ++ u)).c = A`
+(hence necessarily `Nat.Coprime A (z q²)`, not merely an unreduced rational equal to `A / (z q²)`)
+if and only if `A = a z q - t e` for some integer `t` with `1 ≤ t`, `t (q + q') < z q` (i.e.
+`t < z / (1 + q'/q)`), and `Nat.Coprime t (z q)`. (The companion theorem `lemma3_twisted_fold_tail`
+gives the first column `(z q - t q', t q)` and leading entry
+`u₁ = ⌊(z q - t q') / (t q)⌋ = ⌊z/t - q'/q⌋` (natural-number quotient `(z * q - t * q') / (t * q)`)
+of any such tail `u`.) -/
 theorem lemma3_twisted_fold_iff {w : List ℕ} {a q z A : ℕ}
     (hw : IsPosWord w) (hq : (wordMatN w).a = q) (ha : (wordMatN w).c = a)
     (hq2 : 2 ≤ q) (_hz : 2 ≤ z) :
@@ -543,8 +549,9 @@ theorem lemma3_twisted_fold_iff {w : List ℕ} {a q z A : ℕ}
 
 /-- Explicit rational inequality and tail-first-entry formula for Lemma 3(2): for any positive tail
 `u` with `(wordMatN (w ++ u)).a = z * q^2` and `(wordMatN (w ++ u)).c = A` (where `A = a z q - t e`),
-`u` expands `(t q) / (z q - t q')` and has first partial quotient
-`u₁ = (z q - t q') / (t q) = ⌊z/t - q'/q⌋`. -/
+`u` has exact reduced denominator `z q - t q'` and exact reduced numerator `t q`, with first
+partial quotient `u₁ = ⌊(z q - t q') / (t q)⌋ = ⌊z/t - q'/q⌋` (stated in Lean using natural-number
+division `(z * q - t * (wordMatN w).b) / (t * q)`). -/
 theorem lemma3_twisted_fold_tail {w u : List ℕ} {a q z t A : ℕ}
     (_hw : IsPosWord w) (hu : IsPosWord u)
     (hq : (wordMatN w).a = q) (ha : (wordMatN w).c = a) (hq2 : 2 ≤ q)
@@ -817,10 +824,10 @@ theorem mem_canonicalize_foldWord_sub_one {w : List ℕ} {z : ℕ}
             exact hmerge_pres c1 c2 (cs2 ++ (1 + pen) :: (z - 1) :: 1 :: pen :: revRest) (z - 1)
               hc2 (by simp)
 
-/-- **Lemma 3(2), bullet 3 (Odd-power classical-fold obstruction)**: no classical `z`-fold (and
-hence no composition of classical `z`-folds whose final step is a `z`-fold) ending at denominator
-`7^n` with `n` odd can have canonical partial quotients `≤ 5`: its canonical expansion always
-contains an entry `≥ 6`. -/
+/-- **Lemma 3(2), bullet 3 (Odd-power classical-fold obstruction)**: any classical `z`-fold
+ending at denominator `z * q^2 = 7^n` with `n` odd satisfies `6 ≤ maxQuot ... (7^n)` (so its
+canonical expansion always contains an entry `≥ 6`, which in particular rules out any composition
+whose final step is a classical `z`-fold at bound `≤ 5`). -/
 theorem lemma3_no_classical_fold_odd_power_7 {w : List ℕ} {a q z n : ℕ}
     (hw : IsPosWord w) (hq : (wordMatN w).a = q) (ha : (wordMatN w).c = a)
     (hq2 : 2 ≤ q) (hz : 1 ≤ z) (hodd : Odd n)
