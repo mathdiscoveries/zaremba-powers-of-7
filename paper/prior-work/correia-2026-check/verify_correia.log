@@ -1,0 +1,170 @@
+PASS txt c=43 digit line 1 verbatim
+PASS txt c=43 digit line 2 verbatim
+PASS txt c=43 numerator verbatim
+PASS txt c=43 denominator verbatim
+PASS txt c=45 digit line 1 verbatim
+PASS txt c=45 digit line 2 verbatim
+PASS txt c=45 numerator verbatim
+PASS txt c=45 denominator verbatim
+PASS seed c=43 denominator is 7^43
+PASS seed c=43 0 < a < 7^43
+PASS seed c=43 gcd(a, 7^43) = 1 :: gcd=1
+PASS seed c=43 Euclid word equals printed word
+PASS seed c=43 printed word evaluates to a/7^43 (matrix)
+PASS seed c=43 printed word evaluates to a/7^43 (bottom-up)
+PASS seed c=43 length :: L=100
+PASS seed c=43 max partial quotient <= 5 :: max=5 min=1
+PASS seed c=43 endpoints :: (3, 3)
+PASS seed c=43 is S1 at bound 5 (our definition)
+PASS seed c=43 search identity a = z q b + eps t :: m=17 z=7^9 t=6564170 eps=-1
+PASS c=43 j=1 n=86 fold hypotheses 2 <= a_1, a_L <= 4 on parent :: a_1=3 a_L=3 L=100
+PASS c=43 j=1 n=86 folded word has denominator 7^86
+PASS c=43 j=1 n=86 numerator recurrence A q + (-1)^L
+PASS c=43 j=1 n=86 bottom-up evaluation agrees
+PASS c=43 j=1 n=86 0 < A < 7^86 and gcd = 1
+PASS c=43 j=1 n=86 Euclid on (A, 7^86) recovers folded word
+PASS c=43 j=1 n=86 length 2L :: L=200
+PASS c=43 j=1 n=86 max partial quotient <= 5 :: max=5 min=1
+PASS c=43 j=1 n=86 inserted pair is (a_L + 1, a_L - 1) :: [4, 2]
+PASS c=43 j=1 n=86 endpoints both equal seed first digit :: (3, 3)
+PASS c=43 j=1 n=86 is S1 at bound 5 (our definition)
+PASS c=43 j=2 n=172 fold hypotheses 2 <= a_1, a_L <= 4 on parent :: a_1=3 a_L=3 L=200
+PASS c=43 j=2 n=172 folded word has denominator 7^172
+PASS c=43 j=2 n=172 numerator recurrence A q + (-1)^L
+PASS c=43 j=2 n=172 bottom-up evaluation agrees
+PASS c=43 j=2 n=172 0 < A < 7^172 and gcd = 1
+PASS c=43 j=2 n=172 Euclid on (A, 7^172) recovers folded word
+PASS c=43 j=2 n=172 length 2L :: L=400
+PASS c=43 j=2 n=172 max partial quotient <= 5 :: max=5 min=1
+PASS c=43 j=2 n=172 inserted pair is (a_L + 1, a_L - 1) :: [4, 2]
+PASS c=43 j=2 n=172 endpoints both equal seed first digit :: (3, 3)
+PASS c=43 j=2 n=172 is S1 at bound 5 (our definition)
+PASS c=43 j=3 n=344 fold hypotheses 2 <= a_1, a_L <= 4 on parent :: a_1=3 a_L=3 L=400
+PASS c=43 j=3 n=344 folded word has denominator 7^344
+PASS c=43 j=3 n=344 numerator recurrence A q + (-1)^L
+PASS c=43 j=3 n=344 bottom-up evaluation agrees
+PASS c=43 j=3 n=344 0 < A < 7^344 and gcd = 1
+PASS c=43 j=3 n=344 Euclid on (A, 7^344) recovers folded word
+PASS c=43 j=3 n=344 length 2L :: L=800
+PASS c=43 j=3 n=344 max partial quotient <= 5 :: max=5 min=1
+PASS c=43 j=3 n=344 inserted pair is (a_L + 1, a_L - 1) :: [4, 2]
+PASS c=43 j=3 n=344 endpoints both equal seed first digit :: (3, 3)
+PASS c=43 j=3 n=344 is S1 at bound 5 (our definition)
+PASS c=43 j=4 n=688 fold hypotheses 2 <= a_1, a_L <= 4 on parent :: a_1=3 a_L=3 L=800
+PASS c=43 j=4 n=688 folded word has denominator 7^688
+PASS c=43 j=4 n=688 numerator recurrence A q + (-1)^L
+PASS c=43 j=4 n=688 bottom-up evaluation agrees
+PASS c=43 j=4 n=688 0 < A < 7^688 and gcd = 1
+PASS c=43 j=4 n=688 Euclid on (A, 7^688) recovers folded word
+PASS c=43 j=4 n=688 length 2L :: L=1600
+PASS c=43 j=4 n=688 max partial quotient <= 5 :: max=5 min=1
+PASS c=43 j=4 n=688 inserted pair is (a_L + 1, a_L - 1) :: [4, 2]
+PASS c=43 j=4 n=688 endpoints both equal seed first digit :: (3, 3)
+PASS c=43 j=4 n=688 is S1 at bound 5 (our definition)
+PASS c=43 j=5 n=1376 fold hypotheses 2 <= a_1, a_L <= 4 on parent :: a_1=3 a_L=3 L=1600
+PASS c=43 j=5 n=1376 folded word has denominator 7^1376
+PASS c=43 j=5 n=1376 numerator recurrence A q + (-1)^L
+PASS c=43 j=5 n=1376 bottom-up evaluation agrees
+PASS c=43 j=5 n=1376 0 < A < 7^1376 and gcd = 1
+PASS c=43 j=5 n=1376 Euclid on (A, 7^1376) recovers folded word
+PASS c=43 j=5 n=1376 length 2L :: L=3200
+PASS c=43 j=5 n=1376 max partial quotient <= 5 :: max=5 min=1
+PASS c=43 j=5 n=1376 inserted pair is (a_L + 1, a_L - 1) :: [4, 2]
+PASS c=43 j=5 n=1376 endpoints both equal seed first digit :: (3, 3)
+PASS c=43 j=5 n=1376 is S1 at bound 5 (our definition)
+PASS c=43 j=6 n=2752 fold hypotheses 2 <= a_1, a_L <= 4 on parent :: a_1=3 a_L=3 L=3200
+PASS c=43 j=6 n=2752 folded word has denominator 7^2752
+PASS c=43 j=6 n=2752 numerator recurrence A q + (-1)^L
+PASS c=43 j=6 n=2752 bottom-up evaluation agrees
+PASS c=43 j=6 n=2752 0 < A < 7^2752 and gcd = 1
+PASS c=43 j=6 n=2752 Euclid on (A, 7^2752) recovers folded word
+PASS c=43 j=6 n=2752 length 2L :: L=6400
+PASS c=43 j=6 n=2752 max partial quotient <= 5 :: max=5 min=1
+PASS c=43 j=6 n=2752 inserted pair is (a_L + 1, a_L - 1) :: [4, 2]
+PASS c=43 j=6 n=2752 endpoints both equal seed first digit :: (3, 3)
+PASS c=43 j=6 n=2752 is S1 at bound 5 (our definition)
+PASS seed c=45 denominator is 7^45
+PASS seed c=45 0 < a < 7^45
+PASS seed c=45 gcd(a, 7^45) = 1 :: gcd=1
+PASS seed c=45 Euclid word equals printed word
+PASS seed c=45 printed word evaluates to a/7^45 (matrix)
+PASS seed c=45 printed word evaluates to a/7^45 (bottom-up)
+PASS seed c=45 length :: L=109
+PASS seed c=45 max partial quotient <= 5 :: max=5 min=1
+PASS seed c=45 endpoints :: (4, 3)
+PASS seed c=45 is S1 at bound 5 (our definition)
+PASS seed c=45 search identity a = z q b + eps t :: m=18 z=7^9 t=27885311 eps=1
+PASS c=45 j=1 n=90 fold hypotheses 2 <= a_1, a_L <= 4 on parent :: a_1=4 a_L=3 L=109
+PASS c=45 j=1 n=90 folded word has denominator 7^90
+PASS c=45 j=1 n=90 numerator recurrence A q + (-1)^L
+PASS c=45 j=1 n=90 bottom-up evaluation agrees
+PASS c=45 j=1 n=90 0 < A < 7^90 and gcd = 1
+PASS c=45 j=1 n=90 Euclid on (A, 7^90) recovers folded word
+PASS c=45 j=1 n=90 length 2L :: L=218
+PASS c=45 j=1 n=90 max partial quotient <= 5 :: max=5 min=1
+PASS c=45 j=1 n=90 inserted pair is (a_L + 1, a_L - 1) :: [4, 2]
+PASS c=45 j=1 n=90 endpoints both equal seed first digit :: (4, 4)
+PASS c=45 j=1 n=90 is S1 at bound 5 (our definition)
+PASS c=45 j=2 n=180 fold hypotheses 2 <= a_1, a_L <= 4 on parent :: a_1=4 a_L=4 L=218
+PASS c=45 j=2 n=180 folded word has denominator 7^180
+PASS c=45 j=2 n=180 numerator recurrence A q + (-1)^L
+PASS c=45 j=2 n=180 bottom-up evaluation agrees
+PASS c=45 j=2 n=180 0 < A < 7^180 and gcd = 1
+PASS c=45 j=2 n=180 Euclid on (A, 7^180) recovers folded word
+PASS c=45 j=2 n=180 length 2L :: L=436
+PASS c=45 j=2 n=180 max partial quotient <= 5 :: max=5 min=1
+PASS c=45 j=2 n=180 inserted pair is (a_L + 1, a_L - 1) :: [5, 3]
+PASS c=45 j=2 n=180 endpoints both equal seed first digit :: (4, 4)
+PASS c=45 j=2 n=180 is S1 at bound 5 (our definition)
+PASS c=45 j=3 n=360 fold hypotheses 2 <= a_1, a_L <= 4 on parent :: a_1=4 a_L=4 L=436
+PASS c=45 j=3 n=360 folded word has denominator 7^360
+PASS c=45 j=3 n=360 numerator recurrence A q + (-1)^L
+PASS c=45 j=3 n=360 bottom-up evaluation agrees
+PASS c=45 j=3 n=360 0 < A < 7^360 and gcd = 1
+PASS c=45 j=3 n=360 Euclid on (A, 7^360) recovers folded word
+PASS c=45 j=3 n=360 length 2L :: L=872
+PASS c=45 j=3 n=360 max partial quotient <= 5 :: max=5 min=1
+PASS c=45 j=3 n=360 inserted pair is (a_L + 1, a_L - 1) :: [5, 3]
+PASS c=45 j=3 n=360 endpoints both equal seed first digit :: (4, 4)
+PASS c=45 j=3 n=360 is S1 at bound 5 (our definition)
+PASS c=45 j=4 n=720 fold hypotheses 2 <= a_1, a_L <= 4 on parent :: a_1=4 a_L=4 L=872
+PASS c=45 j=4 n=720 folded word has denominator 7^720
+PASS c=45 j=4 n=720 numerator recurrence A q + (-1)^L
+PASS c=45 j=4 n=720 bottom-up evaluation agrees
+PASS c=45 j=4 n=720 0 < A < 7^720 and gcd = 1
+PASS c=45 j=4 n=720 Euclid on (A, 7^720) recovers folded word
+PASS c=45 j=4 n=720 length 2L :: L=1744
+PASS c=45 j=4 n=720 max partial quotient <= 5 :: max=5 min=1
+PASS c=45 j=4 n=720 inserted pair is (a_L + 1, a_L - 1) :: [5, 3]
+PASS c=45 j=4 n=720 endpoints both equal seed first digit :: (4, 4)
+PASS c=45 j=4 n=720 is S1 at bound 5 (our definition)
+PASS c=45 j=5 n=1440 fold hypotheses 2 <= a_1, a_L <= 4 on parent :: a_1=4 a_L=4 L=1744
+PASS c=45 j=5 n=1440 folded word has denominator 7^1440
+PASS c=45 j=5 n=1440 numerator recurrence A q + (-1)^L
+PASS c=45 j=5 n=1440 bottom-up evaluation agrees
+PASS c=45 j=5 n=1440 0 < A < 7^1440 and gcd = 1
+PASS c=45 j=5 n=1440 Euclid on (A, 7^1440) recovers folded word
+PASS c=45 j=5 n=1440 length 2L :: L=3488
+PASS c=45 j=5 n=1440 max partial quotient <= 5 :: max=5 min=1
+PASS c=45 j=5 n=1440 inserted pair is (a_L + 1, a_L - 1) :: [5, 3]
+PASS c=45 j=5 n=1440 endpoints both equal seed first digit :: (4, 4)
+PASS c=45 j=5 n=1440 is S1 at bound 5 (our definition)
+PASS c=45 j=6 n=2880 fold hypotheses 2 <= a_1, a_L <= 4 on parent :: a_1=4 a_L=4 L=3488
+PASS c=45 j=6 n=2880 folded word has denominator 7^2880
+PASS c=45 j=6 n=2880 numerator recurrence A q + (-1)^L
+PASS c=45 j=6 n=2880 bottom-up evaluation agrees
+PASS c=45 j=6 n=2880 0 < A < 7^2880 and gcd = 1
+PASS c=45 j=6 n=2880 Euclid on (A, 7^2880) recovers folded word
+PASS c=45 j=6 n=2880 length 2L :: L=6976
+PASS c=45 j=6 n=2880 max partial quotient <= 5 :: max=5 min=1
+PASS c=45 j=6 n=2880 inserted pair is (a_L + 1, a_L - 1) :: [5, 3]
+PASS c=45 j=6 n=2880 endpoints both equal seed first digit :: (4, 4)
+PASS c=45 j=6 n=2880 is S1 at bound 5 (our definition)
+PASS lemma sweep: identity on all reduced a/q, q <= 400 :: cases=48677 bad=0
+PASS lemma sweep: S1 closure on S1 words with q <= 400 :: cases=4147 bad=0
+PASS lemma sweep: all S1 bound-5 words of length 2..7 :: words=35154 bad=0
+PASS necessity: a_L = 5 creates entry 6
+PASS necessity: a_L = 1 creates entry 0
+PASS necessity: a_1 = 1 gives non-canonical last entry 1
+PASS necessity: a_1 = 5 fails on the second fold
+checks=169 failed=0

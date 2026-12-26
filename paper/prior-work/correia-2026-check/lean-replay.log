@@ -1,0 +1,11 @@
+'SevenRays.s1_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenRays.seed43_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenRays.seed45_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenRays.ray43' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenRays.ray45' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenRays.seed43_euclid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenRays.seed45_euclid' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	1m51.559s
+user	0m2.263s
+sys	0m5.878s

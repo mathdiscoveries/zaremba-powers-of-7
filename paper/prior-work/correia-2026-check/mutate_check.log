@@ -1,0 +1,12 @@
+PASS c=43 numerator + 7: rc=1
+PASS c=43 numerator + 1: rc=1
+PASS c=43 numerator * 7 mod q: rc=1
+PASS c=43 last digit bumped: rc=1
+PASS c=43 endpoints swapped: rc=1
+PASS c=45 numerator + 7: rc=1
+PASS c=45 numerator + 1: rc=1
+PASS c=45 numerator * 7 mod q: rc=1
+PASS c=45 last digit bumped: rc=1
+PASS c=45 endpoints swapped: rc=1
+PASS clean: rc=0
+mutation failures=0

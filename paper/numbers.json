@@ -1,0 +1,1877 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "box_matches_tables",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s1_odd_parts_consecutive",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s1_c1_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s1_c1_doubling",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s1_c3_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s1_c3_doubling",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s1_c5_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s1_c5_doubling",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s1_c7_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s1_c7_doubling",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s1_c9_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s1_c9_doubling",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s1_c11_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s1_c11_doubling",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s1_c13_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s1_c13_doubling",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s1_c15_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s1_c15_doubling",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s1_c17_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s1_c17_doubling",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s1_c19_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s1_c19_doubling",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s1_c21_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s1_c21_doubling",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s1_c23_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s1_c23_doubling",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s1_c25_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s1_c25_doubling",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s1_c27_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s1_c27_doubling",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s1_c29_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s1_c29_doubling",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s1_c31_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s1_c31_doubling",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s1_c31_two_step",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s1_c33_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s1_c33_doubling",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s1_c33_two_step",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s1_c35_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s1_c35_doubling",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s1_c35_two_step",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s1_c37_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s1_c37_doubling",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s1_c37_two_step",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s1_c39_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s1_c39_doubling",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s1_c39_two_step",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s1_c41_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s1_c41_doubling",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s1_c41_two_step",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s1_komatsu_range_contiguous",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s1_search_range_contiguous",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s1_nearfold_range_contiguous",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s1_twostep_range_contiguous",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s1_hist_total",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n43_373084134902175310658617589772064157_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n43_373084134902175310658617589764542493_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n43_373084134902175310658617589760454475_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n43_373084134902175310658617589794893823_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n43_373084134902175310658617589798516507_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n43_373620542170367167107454431406937883_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n43_373620542170367167107454431402501836_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n43_373620542170367167107454431396403034_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n43_373620542170367167107454431426202259_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n43_373620542170367167107454431427538815_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n43_373620542170367167107454431428675324_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n43_373620542170367167107454431433969633_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n43_373672440331216950662882611459055180_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n43_373672440331254500584233202494990686_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n43_373672440331254500584233202492830929_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n43_373672440331254500584233202486238312_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n43_373672440331254500584233202483214416_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n43_373672440331254500584233202519428478_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n43_373980041109336670465608978187855243_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n43_373980041109336670465608978169701658_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n43_373980041109336670465608978216157499_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n43_373980041109374220386959569206642512_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n43_373980041109374220386959569203523508_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n43_373980041109374220386959569227033344_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n43_373980041109374220386959569228897229_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n43_374723283383599454688621061206123032_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n43_374723283383599454688621061217905758_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n43_374723283383599454688621061221509300_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n43_374723283383599454688621061223013107_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n43_374723283383599454688621061189890037_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n43_375759731325638313531304976649596344_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n43_375759731325638313531304976611978220_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n43_375759731325638313531304976609177785_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n43_375759731325638313531304976609009679_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n43_373414464801816218593428615940034735_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n43_374706615361103556585496094570006044_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n43_374883523690453311195046466086580471_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n43_375437735437232614496169626113851031_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n43_377249246423569241502235871836806018_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n43_377340162909729093873275691645178388_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n43_378159547741143982060504320712518049_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n43_378272814530123369418509469492680861_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n43_378637616930736313613299671584095915_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n43_378985751308964668400397016134843619_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n43_380708618721344656563041105056116253_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n43_380708618721344656563041105056468748_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n43_380826052515957741194320059239105922_valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n43_all_start_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n43_len_odd_count",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n86_fold_0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n86_fold_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n86_fold_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n86_fold_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n86_fold_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n86_fold_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n86_fold_6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n86_fold_7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n86_fold_8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n86_fold_9",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n86_fold_10",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n86_fold_11",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n86_fold_12",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n86_fold_13",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n86_fold_14",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n86_fold_15",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n86_fold_16",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n86_fold_17",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n86_fold_18",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n86_fold_19",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n86_fold_20",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n86_fold_21",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n86_fold_22",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n86_fold_23",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n86_fold_24",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n86_fold_25",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n86_fold_26",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n86_fold_27",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n86_fold_28",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n86_fold_29",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n86_fold_30",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n86_fold_31",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n86_fold_32",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n86_fold_33",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n86_fold_34",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n86_fold_35",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n86_fold_36",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n86_fold_37",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n86_fold_38",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n86_fold_39",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n43_hist_total",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s1_less_weight_on_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s1_more_weight_on_3_4_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n43_less_weight_on_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n43_more_weight_on_3_4_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "b4_c1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "b4_c3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "b4_c5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "b4_c7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "b4_c9",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "b4_c11",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "b4_c13",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "b4_c15",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "b4_c17",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "komatsu_seed_5_7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "komatsu_seed_30_49",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "komatsu_seed_doubles",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "b3_c3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "b3_c5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "b3_c7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "b3_c9",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "b3_c11",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "b3_c13",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "b3_c15",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "b3_c17",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "komatsu_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "komatsu_30",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "komatsu_1469",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "komatsu_1471",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "komatsu_3531870",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "komatsu_3531872",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "komatsu_199",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "komatsu_9861",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "komatsu_475635",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "komatsu_23670145",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "komatsu_1141612802",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "census_7_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "convention_check_7_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "census_7_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "convention_check_7_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "census_7_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "convention_check_7_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "census_7_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "convention_check_7_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "census_7_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "convention_check_7_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "census_7_6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "convention_check_7_6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "census_7_7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "convention_check_7_7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "convention_check_7_8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bound2_scan_7_8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bound6_closure",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "sweeps_complete",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_f7_c1_denominator",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_f7_c3_denominator",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_f7_c5_denominator",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_f7_c7_denominator",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_f7_c9_denominator",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_f7_c11_denominator",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_f7_c13_denominator",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_f7_c15_denominator",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_f7_c17_denominator",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_f7_c19_denominator",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_f7_c21_denominator",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_f7_c23_denominator",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_f7_c25_denominator",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_f7_c27_denominator",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_f7_c29_denominator",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_f7_c31_denominator",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_f7_c33_denominator",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_f7_c35_denominator",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_f7_c37_denominator",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_f7_c39_denominator",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_f7_c41_denominator",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_n43_373084134902175310658617589772064157_coprime",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_n43_373084134902175310658617589764542493_coprime",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_n43_373084134902175310658617589760454475_coprime",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_n43_373084134902175310658617589794893823_coprime",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_n43_373084134902175310658617589798516507_coprime",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_n43_373620542170367167107454431406937883_coprime",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_n43_373620542170367167107454431402501836_coprime",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_n43_373620542170367167107454431396403034_coprime",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_n43_373620542170367167107454431426202259_coprime",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_n43_373620542170367167107454431427538815_coprime",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_n43_373620542170367167107454431428675324_coprime",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_n43_373620542170367167107454431433969633_coprime",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_n43_373672440331216950662882611459055180_coprime",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_n43_373672440331254500584233202494990686_coprime",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_n43_373672440331254500584233202492830929_coprime",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_n43_373672440331254500584233202486238312_coprime",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_n43_373672440331254500584233202483214416_coprime",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_n43_373672440331254500584233202519428478_coprime",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_n43_373980041109336670465608978187855243_coprime",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_n43_373980041109336670465608978169701658_coprime",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_n43_373980041109336670465608978216157499_coprime",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_n43_373980041109374220386959569206642512_coprime",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_n43_373980041109374220386959569203523508_coprime",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_n43_373980041109374220386959569227033344_coprime",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_n43_373980041109374220386959569228897229_coprime",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_n43_374723283383599454688621061206123032_coprime",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_n43_374723283383599454688621061217905758_coprime",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_n43_374723283383599454688621061221509300_coprime",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_n43_374723283383599454688621061223013107_coprime",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_n43_374723283383599454688621061189890037_coprime",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_n43_375759731325638313531304976649596344_coprime",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_n43_375759731325638313531304976611978220_coprime",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_n43_375759731325638313531304976609177785_coprime",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_n43_375759731325638313531304976609009679_coprime",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_n43_373414464801816218593428615940034735_coprime",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_n43_374706615361103556585496094570006044_coprime",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_n43_374883523690453311195046466086580471_coprime",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_n43_375437735437232614496169626113851031_coprime",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_n43_377249246423569241502235871836806018_coprime",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_n43_377340162909729093873275691645178388_coprime",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_n43_378159547741143982060504320712518049_coprime",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_n43_378272814530123369418509469492680861_coprime",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_n43_378637616930736313613299671584095915_coprime",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_n43_378985751308964668400397016134843619_coprime",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_n43_380708618721344656563041105056116253_coprime",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_n43_380708618721344656563041105056468748_coprime",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mut_n43_380826052515957741194320059239105922_coprime",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mutations_all_caught",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "correia2026_c43_s1_and_two_folds",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "correia2026_c45_s1_and_two_folds",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bound3_extra_c15_s2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bound3_extra_c17_s1",
+      "ok": true
+    }
+  ],
+  "input_params": [
+    {
+      "key": "b6_nmax",
+      "note": "input_param: closure range",
+      "raw": "64"
+    },
+    {
+      "key": "census_nmax",
+      "note": "input_param: census range",
+      "raw": "7"
+    },
+    {
+      "key": "fold_qmax",
+      "note": "input_param: largest q, folds",
+      "raw": "40"
+    },
+    {
+      "key": "fold_zmax",
+      "note": "input_param: largest z, folds",
+      "raw": "9"
+    },
+    {
+      "key": "tf_qmax",
+      "note": "input_param: largest q, twists",
+      "raw": "25"
+    },
+    {
+      "key": "tf_zmax",
+      "note": "input_param: largest z, twists",
+      "raw": "7"
+    }
+  ],
+  "schema": "paper-numbers-v1",
+  "tables": {
+    "exhaustive_table": "1 & $6$ & 1 & 4 & $4$ & $4$ & $0.66667$ \\\\\n2 & $42$ & 4 & 8 & $13$ & $16$ & $0.38095$ \\\\\n3 & $294$ & 4 & 12 & $31$ & $55$ & $0.18707$ \\\\\n4 & $2{,}058$ & 1 & 36 & $102$ & $216$ & $0.10496$ \\\\\n5 & $14{,}406$ & 5 & 52 & $271$ & $784$ & $0.05442$ \\\\\n6 & $100{,}842$ & 1 & 162 & $968$ & $3{,}054$ & $0.03029$ \\\\\n7 & $705{,}894$ & \\textbf{0} & 278 & $3{,}337$ & $11{,}693$ & $0.01656$ \\\\",
+    "n43_table": "Route $a$ (shortest of 34) & $7^{17}$ & $7^{9}$ & $20{,}490{,}173$ & $90$ & $(5, 2)$ & \\texttt{373620542170367167107454431396403034} \\\\\nRoute $b$ (shortest of 13) & $7^{18}$ & $7^{7}$ & $587{,}998$ & $97$ & $(5, 4)$ & \\texttt{378637616930736313613299671584095915} \\\\",
+    "s1_witnesses_table": "1 & Komatsu range (S1) & 2 & $(3, 2)$ & 3 & \\texttt{2} \\\\\n3 & Komatsu range (S1) & 5 & $(4, 4)$ & 4 & \\texttt{72} \\\\\n5 & Komatsu range (S1) & 9 & $(4, 2)$ & 5 & \\texttt{3469} \\\\\n7 & Komatsu range (S1) & 13 & $(4, 3)$ & 5 & \\texttt{187440} \\\\\n9 & Komatsu range (S1) & 22 & $(4, 3)$ & 5 & \\texttt{8453376} \\\\\n11 & Komatsu range (S1) & 23 & $(4, 2)$ & 5 & \\texttt{410505146} \\\\\n13 & Random search & 32 & $(3, 3)$ & 5 & \\texttt{25426309987} \\\\\n15 & Random search & 38 & $(4, 4)$ & 4 & \\texttt{995852075430} \\\\\n17 & Random search & 41 & $(3, 2)$ & 5 & \\texttt{73173037382640} \\\\\n19 & Random search & 46 & $(2, 2)$ & 5 & \\texttt{4402150398387787} \\\\\n21 & Random search & 51 & $(2, 2)$ & 5 & \\texttt{207554712365340118} \\\\\n23 & Near-fold probe & 49 & $(4, 2)$ & 5 & \\texttt{6170059067117542465} \\\\\n25 & Near-fold probe & 59 & $(4, 2)$ & 5 & \\texttt{288665623902836712685} \\\\\n27 & Near-fold probe & 68 & $(2, 3)$ & 5 & \\texttt{25474718333286523242163} \\\\\n29 & Near-fold probe & 69 & $(3, 2)$ & 5 & \\texttt{872922286595579805281859} \\\\\n31 & Two-step fold ($m=6$; $343, 7$) & 61 & $(3, 2)$ & 5 & \\texttt{41397447227219683289779486} \\\\\n33 & Two-step fold ($m=6$; $343, 343$) & 73 & $(4, 4)$ & 5 & \\texttt{1665414111637194325590308939} \\\\\n35 & Two-step fold ($m=7$; $343, 7$) & 73 & $(3, 2)$ & 5 & \\texttt{118903299791246734296535922530} \\\\\n37 & Two-step fold ($m=7$; $343, 343$) & 83 & $(4, 4)$ & 5 & \\texttt{3897277329654900988945994676548} \\\\\n39 & Two-step fold ($m=8$; $49, 343$) & 90 & $(3, 2)$ & 5 & \\texttt{263487412404315666951444803889837} \\\\\n41 & Two-step fold ($m=8$; $343, 343$) & 90 & $(2, 2)$ & 5 & \\texttt{15859035814871362026134566648355513} \\\\",
+    "small_bounds_table": "1 & 2 & \\texttt{2} & $1^*$ & 3, 7 & \\texttt{5} ($7^1$), \\texttt{30} ($7^2$) \\\\\n3 & 6 & \\texttt{90} & 3 & 9 & \\texttt{198} \\\\\n5 & 12 & \\texttt{4397} & 5 & 15 & \\texttt{9423} \\\\\n7 & 20 & \\texttt{229435} & 7 & 20 & \\texttt{459782} \\\\\n9 & 21 & \\texttt{15353104} & 9 & 26 & \\texttt{23244491} \\\\\n11 & 29 & \\texttt{895227286} & 11 & 31 & \\texttt{1205149989} \\\\\n13 & 37 & \\texttt{42583757710} & 13 & 44 & \\texttt{59478693243} \\\\\n15 & 39 & \\texttt{1271091970240} & 15 & 44 & \\texttt{2934154380156} \\\\\n17 & 43 & \\texttt{96358713938786} & 17 & 43 & \\texttt{96358713938786} \\\\\n\\midrule\n\\multicolumn{3}{@{}l}{\\emph{Lean:} $c \\le 17$; \\emph{next:} $19$} & \\multicolumn{3}{l@{}}{\\emph{Lean:} $c \\le 17$; \\emph{next:} $19$} \\\\"
+  },
+  "values": {
+    "b2_count8": {
+      "auxiliary": false,
+      "key": "b2_count8",
+      "note": "Bound-2 numerators of 7^8",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "b2_list8": {
+      "auxiliary": false,
+      "key": "b2_list8",
+      "note": "The bound-2 numerators of 7^8",
+      "ratio": null,
+      "raw": "2119048, 2202689, 3562112, 3645753",
+      "tex": "2{,}119{,}048, 2{,}202{,}689, 3{,}562{,}112, 3{,}645{,}753",
+      "word": null
+    },
+    "b3_extra_15_len": {
+      "auxiliary": false,
+      "key": "b3_extra_15_len",
+      "note": "Canonical word length of bound-3 witness for 7^15",
+      "ratio": null,
+      "raw": "44",
+      "tex": "44",
+      "word": "forty-four"
+    },
+    "b3_extra_15_num": {
+      "auxiliary": false,
+      "key": "b3_extra_15_num",
+      "note": "Bound-3 S2 numerator for 7^15 (proved in Lean 4)",
+      "ratio": null,
+      "raw": "2934154380156",
+      "tex": "2{,}934{,}154{,}380{,}156",
+      "word": null
+    },
+    "b3_extra_17_len": {
+      "auxiliary": false,
+      "key": "b3_extra_17_len",
+      "note": "Canonical word length of bound-3 witness for 7^17",
+      "ratio": null,
+      "raw": "43",
+      "tex": "43",
+      "word": "forty-three"
+    },
+    "b3_extra_17_num": {
+      "auxiliary": false,
+      "key": "b3_extra_17_num",
+      "note": "Bound-3 S1 numerator for 7^17 (proved in Lean 4)",
+      "ratio": null,
+      "raw": "96358713938786",
+      "tex": "96{,}358{,}713{,}938{,}786",
+      "word": null
+    },
+    "b3_lean_frontier": {
+      "auxiliary": false,
+      "key": "b3_lean_frontier",
+      "note": "Lean-verified odd-part frontier at bound 3",
+      "ratio": null,
+      "raw": "17",
+      "tex": "17",
+      "word": "seventeen"
+    },
+    "b4_lean_frontier": {
+      "auxiliary": false,
+      "key": "b4_lean_frontier",
+      "note": "Lean-verified odd-part frontier at bound 4",
+      "ratio": null,
+      "raw": "17",
+      "tex": "17",
+      "word": "seventeen"
+    },
+    "b6_nmax": {
+      "auxiliary": false,
+      "key": "b6_nmax",
+      "note": "input_param: closure range",
+      "ratio": null,
+      "raw": "64",
+      "tex": "64",
+      "word": "sixty-four"
+    },
+    "b6_ratio": {
+      "auxiliary": false,
+      "key": "b6_ratio",
+      "note": "Exponents with a bound-6 S1 witness from 2/7",
+      "ratio": "64 of 64",
+      "raw": "64/64",
+      "tex": "64 of 64",
+      "word": null
+    },
+    "census_nmax": {
+      "auxiliary": false,
+      "key": "census_nmax",
+      "note": "input_param: census range",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "ep52": {
+      "auxiliary": false,
+      "key": "ep52",
+      "note": "Endpoint pair (5, 2)",
+      "ratio": null,
+      "raw": "20",
+      "tex": "20",
+      "word": "twenty"
+    },
+    "ep53": {
+      "auxiliary": false,
+      "key": "ep53",
+      "note": "Endpoint pair (5, 3)",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "ep54": {
+      "auxiliary": false,
+      "key": "ep54",
+      "note": "Endpoint pair (5, 4)",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "ep55": {
+      "auxiliary": false,
+      "key": "ep55",
+      "note": "Endpoint pair (5, 5)",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "fold_cases": {
+      "auxiliary": false,
+      "key": "fold_cases",
+      "note": "Classical-fold sweep cases",
+      "ratio": null,
+      "raw": "8802",
+      "tex": "8802",
+      "word": "eight thousand eight hundred two"
+    },
+    "fold_qmax": {
+      "auxiliary": false,
+      "key": "fold_qmax",
+      "note": "input_param: largest q, folds",
+      "ratio": null,
+      "raw": "40",
+      "tex": "40",
+      "word": "forty"
+    },
+    "fold_zmax": {
+      "auxiliary": false,
+      "key": "fold_zmax",
+      "note": "input_param: largest z, folds",
+      "ratio": null,
+      "raw": "9",
+      "tex": "9",
+      "word": "nine"
+    },
+    "gk_p1": {
+      "auxiliary": false,
+      "key": "gk_p1",
+      "note": "Gauss-Kuzmin share of 1 given digits 1..5 (percent)",
+      "ratio": null,
+      "raw": "53.4",
+      "tex": "53.4",
+      "word": null
+    },
+    "komatsu_c_hi": {
+      "auxiliary": false,
+      "key": "komatsu_c_hi",
+      "note": "Largest odd part built by method komatsu-range",
+      "ratio": null,
+      "raw": "11",
+      "tex": "11",
+      "word": "eleven"
+    },
+    "mut_coprime": {
+      "auxiliary": false,
+      "key": "mut_coprime",
+      "note": "Coprimality faults caught",
+      "ratio": "21 of 21",
+      "raw": "21/21",
+      "tex": "21 of 21",
+      "word": null
+    },
+    "mut_f7": {
+      "auxiliary": false,
+      "key": "mut_f7",
+      "note": "F_7 folds creating entry 6",
+      "ratio": "21 of 21",
+      "raw": "21/21",
+      "tex": "21 of 21",
+      "word": null
+    },
+    "mut_n43": {
+      "auxiliary": false,
+      "key": "mut_n43",
+      "note": "Shifted n = 43 numerators breaking bound 5",
+      "ratio": "47 of 47",
+      "raw": "47/47",
+      "tex": "47 of 47",
+      "word": null
+    },
+    "mut_s1": {
+      "auxiliary": false,
+      "key": "mut_s1",
+      "note": "Shifted S1 numerators breaking bound 5 or S1",
+      "ratio": "20 of 20",
+      "raw": "20/20",
+      "tex": "20 of 20",
+      "word": null
+    },
+    "n43_count": {
+      "auxiliary": false,
+      "key": "n43_count",
+      "note": "Bound-5 witnesses for 7^43",
+      "ratio": null,
+      "raw": "47",
+      "tex": "47",
+      "word": "forty-seven"
+    },
+    "n43_len_max": {
+      "auxiliary": false,
+      "key": "n43_len_max",
+      "note": "Longest n = 43 witness",
+      "ratio": null,
+      "raw": "111",
+      "tex": "111",
+      "word": "one hundred eleven"
+    },
+    "n43_len_min": {
+      "auxiliary": false,
+      "key": "n43_len_min",
+      "note": "Shortest n = 43 witness",
+      "ratio": null,
+      "raw": "90",
+      "tex": "90",
+      "word": "ninety"
+    },
+    "n43_p1": {
+      "auxiliary": false,
+      "key": "n43_p1",
+      "note": "Percent of n = 43 quotients equal to 1",
+      "ratio": null,
+      "raw": "43.9",
+      "tex": "43.9",
+      "word": null
+    },
+    "n43_q_total": {
+      "auxiliary": false,
+      "key": "n43_q_total",
+      "note": "Partial quotients over n = 43",
+      "ratio": null,
+      "raw": "4632",
+      "tex": "4632",
+      "word": "four thousand six hundred thirty-two"
+    },
+    "n43_s1": {
+      "auxiliary": false,
+      "key": "n43_s1",
+      "note": "S1 witnesses among the n = 43 witnesses",
+      "ratio": "0 of 47",
+      "raw": "0/47",
+      "tex": "0 of 47",
+      "word": null
+    },
+    "n86_count": {
+      "auxiliary": false,
+      "key": "n86_count",
+      "note": "n = 43 witnesses folding to 7^86",
+      "ratio": null,
+      "raw": "40",
+      "tex": "40",
+      "word": "forty"
+    },
+    "n_komatsu": {
+      "auxiliary": false,
+      "key": "n_komatsu",
+      "note": "Expansions for powers of 7 printed in Komatsu (2005)",
+      "ratio": null,
+      "raw": "11",
+      "tex": "11",
+      "word": "eleven"
+    },
+    "n_s1": {
+      "auxiliary": false,
+      "key": "n_s1",
+      "note": "S1 bound-5 witnesses (odd c <= 41)",
+      "ratio": null,
+      "raw": "21",
+      "tex": "21",
+      "word": "twenty-one"
+    },
+    "nearfold_c_hi": {
+      "auxiliary": false,
+      "key": "nearfold_c_hi",
+      "note": "Largest odd part built by method near-fold",
+      "ratio": null,
+      "raw": "29",
+      "tex": "29",
+      "word": "twenty-nine"
+    },
+    "nearfold_c_lo": {
+      "auxiliary": false,
+      "key": "nearfold_c_lo",
+      "note": "Smallest odd part built by method near-fold",
+      "ratio": null,
+      "raw": "23",
+      "tex": "23",
+      "word": "twenty-three"
+    },
+    "route_a_count": {
+      "auxiliary": false,
+      "key": "route_a_count",
+      "note": "Witnesses on route a",
+      "ratio": null,
+      "raw": "34",
+      "tex": "34",
+      "word": "thirty-four"
+    },
+    "route_a_parents": {
+      "auxiliary": false,
+      "key": "route_a_parents",
+      "note": "Distinct parent numerators on route a",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "route_b_count": {
+      "auxiliary": false,
+      "key": "route_b_count",
+      "note": "Witnesses on route b",
+      "ratio": null,
+      "raw": "13",
+      "tex": "13",
+      "word": "thirteen"
+    },
+    "route_b_parents": {
+      "auxiliary": false,
+      "key": "route_b_parents",
+      "note": "Distinct parent numerators on route b",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "s1_c_max": {
+      "auxiliary": false,
+      "key": "s1_c_max",
+      "note": "Largest odd part with an S1 witness",
+      "ratio": null,
+      "raw": "41",
+      "tex": "41",
+      "word": "forty-one"
+    },
+    "s1_p1": {
+      "auxiliary": false,
+      "key": "s1_p1",
+      "note": "Percent of S1 quotients equal to 1",
+      "ratio": null,
+      "raw": "42.3",
+      "tex": "42.3",
+      "word": null
+    },
+    "s1_q_total": {
+      "auxiliary": false,
+      "key": "s1_q_total",
+      "note": "Partial quotients over S1 witnesses",
+      "ratio": null,
+      "raw": "997",
+      "tex": "997",
+      "word": "nine hundred ninety-seven"
+    },
+    "s1_twostep_count": {
+      "auxiliary": false,
+      "key": "s1_twostep_count",
+      "note": "Rows built by two-step twisted folds",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "search_c_hi": {
+      "auxiliary": false,
+      "key": "search_c_hi",
+      "note": "Largest odd part built by method search",
+      "ratio": null,
+      "raw": "21",
+      "tex": "21",
+      "word": "twenty-one"
+    },
+    "search_c_lo": {
+      "auxiliary": false,
+      "key": "search_c_lo",
+      "note": "Smallest odd part built by method search",
+      "ratio": null,
+      "raw": "13",
+      "tex": "13",
+      "word": "thirteen"
+    },
+    "shape_cases": {
+      "auxiliary": false,
+      "key": "shape_cases",
+      "note": "S1/S2 preservation cases",
+      "ratio": null,
+      "raw": "900",
+      "tex": "900",
+      "word": "nine hundred"
+    },
+    "small_bounds_first_uncovered": {
+      "auxiliary": false,
+      "key": "small_bounds_first_uncovered",
+      "note": "Least odd part not covered by our bound-3/bound-4 constructions",
+      "ratio": null,
+      "raw": "19",
+      "tex": "19",
+      "word": "nineteen"
+    },
+    "tf_cases": {
+      "auxiliary": false,
+      "key": "tf_cases",
+      "note": "Twisted-fold sweep cases",
+      "ratio": null,
+      "raw": "4158",
+      "tex": "4158",
+      "word": "four thousand one hundred fifty-eight"
+    },
+    "tf_qmax": {
+      "auxiliary": false,
+      "key": "tf_qmax",
+      "note": "input_param: largest q, twists",
+      "ratio": null,
+      "raw": "25",
+      "tex": "25",
+      "word": "twenty-five"
+    },
+    "tf_zmax": {
+      "auxiliary": false,
+      "key": "tf_zmax",
+      "note": "input_param: largest z, twists",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "twostep_c_lo": {
+      "auxiliary": false,
+      "key": "twostep_c_lo",
+      "note": "Smallest odd part built by method two-step",
+      "ratio": null,
+      "raw": "31",
+      "tex": "31",
+      "word": "thirty-one"
+    },
+    "units7": {
+      "auxiliary": false,
+      "key": "units7",
+      "note": "Units modulo 7^7",
+      "ratio": null,
+      "raw": "705894",
+      "tex": "705{,}894",
+      "word": "seven hundred five thousand eight hundred ninety-four"
+    },
+    "units8": {
+      "auxiliary": false,
+      "key": "units8",
+      "note": "Units modulo 7^8",
+      "ratio": null,
+      "raw": "4941258",
+      "tex": "4{,}941{,}258",
+      "word": null
+    }
+  }
+}
